@@ -1,3 +1,4 @@
+import StayGuide from './StayGuide.jsx';
 import React,{useEffect,useState} from 'react';
 import {CalendarDays,ChevronLeft,ChevronRight,Hotel,List,Train} from 'lucide-react';
 
@@ -76,7 +77,8 @@ export default function App(){
    <section className="appendix"><h2>餐食規劃</h2>{[...events(d.date).filter(r=>/早餐|午餐|晚餐|下午茶|蘋果派/.test(r[3])).map(r=>r[3]),...plannedMeals.map(r=>[r[1],r[2],r[4]].filter(Boolean).join(' · ')),...meals.map(r=>[r[6],r[0],r[4]].filter(Boolean).join(' · '))].map((name,i)=><p key={i}>{name}</p>)}{rows(5).length>0&&<details><summary>候選餐廳</summary>{rows(5).map((r,i)=><p key={i}><a href={maps(r[1]||r[0])}>{r[0]}</a> · {r[2]}</p>)}</details>}</section>
    <section className="appendix"><h2>冬季交通與天候</h2><p><a href="https://www.jma.go.jp/bosai/warning/">日本氣象廳警報</a> · <a href="https://www.road-info-prvs.mlit.go.jp/roadinfo/pc/">國土交通省道路資訊</a></p></section>
  </>}
- {(tab==='hotels'||tab==='transport')&&<><h2>{tab==='hotels'?'住宿':'交通'}</h2>{rows(tab==='hotels'?3:2).length?rows(tab==='hotels'?3:2).map((r,i)=><details className="appendix" key={i}><summary>{r.slice(0,3).filter(Boolean).join(' · ')}</summary><p>{r.slice(3).filter(Boolean).join(' · ')}</p></details>):<p>{empty}</p>}</>}
+ {tab==='hotels'&&<StayGuide stays={rows(3)} travelers={rows(9)} empty={empty}/>}
+ {(tab==='transport')&&<><h2>{tab==='hotels'?'住宿':'交通'}</h2>{rows(tab==='hotels'?3:2).length?rows(tab==='hotels'?3:2).map((r,i)=><details className="appendix" key={i}><summary>{r.slice(0,3).filter(Boolean).join(' · ')}</summary><p>{r.slice(3).filter(Boolean).join(' · ')}</p></details>):<p>{empty}</p>}</>}
  </main>
  </div>;
 }

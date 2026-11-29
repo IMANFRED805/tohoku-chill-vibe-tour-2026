@@ -557,7 +557,22 @@
       "",
       "Dormy Inn 青森",
       "",
-      "已確認"
+      "已確認",
+      "Dormy Inn Aomori Natural Hot Spring",
+      "2 Chome-5-1 Shinmachi, Aomori, 030-0801, Japan",
+      "https://maps.app.goo.gl/xFgYhFFYzhT9vLS78",
+      "15:00",
+      "11:00",
+      "5:00",
+      "",
+      "Y",
+      "",
+      "Y",
+      "",
+      "",
+      "",
+      "Y",
+      "N"
     ],
     [
       "2026-12-24",
@@ -565,7 +580,22 @@
       "",
       "星野集團 界 津輕",
       "",
-      "已確認"
+      "已確認",
+      "Hoshino Resorts KAI Tsugaru",
+      "Kamibotanmori-36-1 Owani, Minamitsugaru District, Aomori 038-0211, Japan",
+      "https://maps.app.goo.gl/wZsFTk9RJ1xBe4Gm7",
+      "14:30",
+      "11:00",
+      "",
+      "",
+      "Y",
+      "Y",
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
     ],
     [
       "2026-12-25",
@@ -573,7 +603,22 @@
       "",
       "星野集團 青森屋",
       "青森屋 by 星野リゾート",
-      "已確認"
+      "已確認",
+      "Aomoriya by Hoshino Resorts",
+      "56 Furumagiyama, Misawa, Aomori 033-8688, Japan",
+      "https://maps.app.goo.gl/SKa3EAyAyGwnawBT6",
+      "15:00",
+      "12:00",
+      "22:00",
+      "",
+      "Y",
+      "Y",
+      "Y",
+      "Y",
+      "",
+      "",
+      "Y",
+      "N"
     ],
     [
       "2026-12-27",
@@ -581,7 +626,22 @@
       "",
       "星野集團 奧入瀨溪流酒店",
       "奥入瀬渓流ホテル by 星野リゾート",
-      "已確認"
+      "已確認",
+      "Oirase Keiryu Hotel by Hoshino Resorts",
+      "Tochikubo-231 Okuse, Towada, Aomori 034-0301, Japan",
+      "https://maps.app.goo.gl/9cFpZKBVvxtMfDym9",
+      "15:00",
+      "12:00",
+      "23:59",
+      "Azumashi Japanese-Style Room with Semi-Open Bath",
+      "Y",
+      "Y",
+      "Y",
+      "Y",
+      "",
+      "",
+      "Y",
+      "N"
     ],
     [
       "2026-12-29",
@@ -589,7 +649,22 @@
       "",
       "花心亭白濱飯店",
       "花心亭しらはま",
-      "已確認"
+      "已確認",
+      "Kashintei Shirahama",
+      "Haruyama-145-15 Tazawako Tazawa, Semboku, Akita 014-1204, Japan",
+      "https://maps.app.goo.gl/7zAr4AyvU4JSW7us6",
+      "15:00",
+      "10:00",
+      "18:00",
+      "【田澤湖側】和風現代雙床房",
+      "Y",
+      "Y",
+      "Y",
+      "Y",
+      "",
+      "",
+      "Y",
+      "N"
     ],
     [
       "2026-12-30",
@@ -597,7 +672,22 @@
       "",
       "草木ももとせ Airbnb",
       "草木ももとせ",
-      "已確認"
+      "已確認",
+      "",
+      "Iwasaki-83 Iwasaki, Yuzawa, Akita 012-0801, Japan",
+      "https://maps.app.goo.gl/CaRSsi4iqjk3HkK27",
+      "15:00",
+      "11:00",
+      "19:00",
+      "",
+      "",
+      "",
+      "",
+      "Y",
+      "Y",
+      "Y",
+      "N",
+      "Y"
     ],
     [
       "2026-12-31",
@@ -605,7 +695,22 @@
       "",
       "銀山莊",
       "銀山温泉・仙峡の宿 銀山荘",
-      "已確認"
+      "已確認",
+      "Ginzan-so",
+      "85 Ginzanshinhata, Obanazawa, Yamagata 999-4333, Japan",
+      "https://maps.app.goo.gl/18JFdpvaKmTHu4BN7",
+      "15:00",
+      "10:00",
+      "19:00",
+      "附半露天浴池的客房",
+      "Y",
+      "Y",
+      "Y",
+      "Y\n有銀山莊和古勢起屋別館的住宿旅客用的免費停車場。\n到旅館有一定的距離，到達停車場後請致電聯繫，將前往接送。\n另外，停車場的地點距離銀山莊約200m左右。",
+      "N",
+      "N",
+      "Y",
+      "N"
     ],
     [
       "2027-01-01",
@@ -613,7 +718,22 @@
       "",
       "里士滿東京押上高級飯店",
       "リッチモンドホテルプレミア東京スコーレ",
-      "已確認"
+      "已確認",
+      "Richmond Hotel Premier Tokyo Schole",
+      "1 Chome-10-3 Oshiage, Sumida City, Tokyo 131-0045, Japan",
+      "https://maps.app.goo.gl/2AmpXEQxZsRwbAnT6",
+      "14:00",
+      "11:00",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
     ]
   ],
   "4": [
@@ -736,5 +856,19 @@
       "待辦"
     ]
   ],
-  "8": []
+  "8": [],
+  "9": [
+    [
+      "YH"
+    ],
+    [
+      "Melissa"
+    ],
+    [
+      "CM"
+    ],
+    [
+      "YJ"
+    ]
+  ]
 }

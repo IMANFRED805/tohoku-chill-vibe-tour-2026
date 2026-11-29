@@ -17,7 +17,7 @@ export const schema = {
     [
       "03 住宿",
       "住宿ID",
-      "入住日期 退房日期 城市 中文名稱 日文名稱 狀態"
+      "入住日期 退房日期 城市 中文名稱 日文名稱 狀態 英文名稱 地址 Google Maps 入住時間 退房時間 最晚入住 房型 早餐 晚餐 溫泉 停車 洗衣 烘衣 電梯 廚房"
     ]
   ],
   "4": [
@@ -48,6 +48,7 @@ export const schema = {
       "項目 類別 待辦狀態"
     ]
   ],
+  "9": [["16 同行旅客","旅客ID","顯示名稱"]],
   "8": [
     [
       "17 每日餐食",
@@ -59,7 +60,7 @@ export const schema = {
 export function project(workbook) {
   return Object.fromEntries(Object.entries(schema).map(([page, tabs]) => [page, tabs.flatMap(([tab, id, list]) => {
     const [headers, ...rows] = workbook[tab] ?? [];
-    const fields = list.split(' ');
+    const fields = list.match(/Google Maps|[^ ]+/g);
     if (!headers || [id, '公開範圍', ...fields].some(key => headers.filter(h => h === key).length !== 1)) {
       throw new Error('Unexpected columns: ' + tab);
     }
