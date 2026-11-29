@@ -4,18 +4,13 @@ export const schema = {
       "01 每日行程",
       "行程ID",
       "日期 開始時間 城市 名稱 日文名稱 狀態"
-    ],
-    [
-      "17 每日餐食",
-      "餐食ID",
-      "day_id 餐別 覓食區域 狀態"
     ]
   ],
   "2": [
     [
       "02 交通",
       "交通ID",
-      "日期 類型 起點 終點 班次 出發時間 抵達時間 狀態"
+      "日期 類型 起點 終點 班次 出發時間 抵達時間 狀態 同行範圍"
     ]
   ],
   "3": [
@@ -36,7 +31,14 @@ export const schema = {
     [
       "05 美食",
       "美食ID",
-      "名稱 日文名稱 地區 料理類型 狀態"
+      "名稱 日文名稱 地區 料理類型 狀態 預計用餐日期 餐別"
+    ]
+  ],
+  "6": [
+    [
+      "07 冬季自駕",
+      "自駕ID",
+      "日期 起點 終點 雪胎 四輪驅動 ETC 距離km 冬季車程分鐘 狀態"
     ]
   ],
   "7": [
@@ -44,6 +46,13 @@ export const schema = {
       "10 行前準備",
       "待辦ID",
       "項目 類別 待辦狀態"
+    ]
+  ],
+  "8": [
+    [
+      "17 每日餐食",
+      "餐食ID",
+      "day_id 餐別 覓食區域 美食ID 狀態"
     ]
   ]
 };
@@ -54,9 +63,23 @@ export function project(workbook) {
     if (!headers || [id, '公開範圍', ...fields].some(key => headers.filter(h => h === key).length !== 1)) {
       throw new Error('Unexpected columns: ' + tab);
     }
-    const approved = rows.filter(row => row[headers.indexOf('公開範圍')] === '已核准公開');
+    const approved = rows.filter(row => row[headers.indexOf('公開範圍')] === '公開');
     const ids = approved.map(row => row[headers.indexOf(id)]);
     if (ids.some(value => !value) || new Set(ids).size !== ids.length) throw new Error('Invalid approved IDs: ' + tab);
-    return approved.map(row => fields.map(field => String(row[headers.indexOf(field)] ?? '')).filter(Boolean));
+    return approved.map(row => fields.map(field => clean(tab, field, row[headers.indexOf(field)], row[headers.indexOf(id)])));
   })]));
+}
+
+const safeNames = {
+  "I007": "分組入住｜Dormy Inn 青森／界 津輕",
+  "I009": "青森站大樓 LOVINA 逛街、晚餐或採買",
+  "I025": "分組活動｜雪鞋散步",
+  "I026": "分組活動｜下午茶",
+  "I045": "分組交通｜往東京，車票待訂",
+  "I047": "分組交通｜前往仙台空港",
+  "I048": "分組航班｜仙台→名古屋國內線"
+};
+function clean(tab, field, value, id) {
+  return tab === '01 每日行程' && field === '名稱' && Object.hasOwn(safeNames,id)
+    ? safeNames[id] : String(value ?? '').trim();
 }
