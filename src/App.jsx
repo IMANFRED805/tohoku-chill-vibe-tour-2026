@@ -1,62 +1,82 @@
 import React,{useEffect,useState} from 'react';
-import {AnimatePresence,motion} from 'motion/react';
-import {ArrowRight,BedDouble,CalendarDays,ChevronLeft,ChevronRight,Clock3,Hotel,List,Train,AlertTriangle} from 'lucide-react';
+import {CalendarDays,ChevronLeft,ChevronRight,Hotel,List,Train} from 'lucide-react';
 
-const calendar=Array.from({length:11},(_,i)=>new Date(Date.UTC(2026,11,24+i)));
-const dateText=date=>new Intl.DateTimeFormat('zh-TW',{month:'numeric',day:'numeric',timeZone:'Asia/Tokyo'}).format(date);
-const weekday=date=>new Intl.DateTimeFormat('zh-TW',{weekday:'short',timeZone:'Asia/Tokyo'}).format(date);
-const dayNumber=i=>String(i+1).padStart(2,'0');
-const navigation=[['summary','Summary','Overview',List],['hotels','住宿','Stay',Hotel],['transport','交通','Transport',Train],['daily','每日行程','Itinerary',CalendarDays]];
-const places={'青森':[40.82,140.74],'盛岡':[39.70,141.15],'仙台':[38.26,140.87],'山形':[38.25,140.34],'秋田':[39.72,140.10]};
-function WeatherPanel(){
-  const [place,setPlace]=useState('青森');
+const days=[
+ ['青森','抵達青森',['青森','成田']],
+ ['三澤','青森屋入住',['三澤','青森']],
+ ['三澤','青森屋的一天',['三澤']],
+ ['奧入瀨','前往奧入瀨溪流',['奧入瀨','三澤']],
+ ['奧入瀨','雪鞋散步與下午茶',['奧入瀨']],
+ ['十和田・田澤湖','湖畔與溫泉',['奧入瀨','田澤湖']],
+ ['秋田','自駕與民宿採買',['田澤湖','湯澤']],
+ ['銀山溫泉','銀山莊跨年夜',['湯澤','銀山溫泉']],
+ ['仙台・分組移動','仙台還車與分組移動',['銀山溫泉','仙台','東京','名古屋']],
+ ['東京','東京停留',['東京']],
+ ['東京・成田','前往成田機場',['東京','成田']],
+].map(([city,theme,locations],i)=>({city,theme,locations,date:new Date(Date.UTC(2026,11,24+i)).toISOString().slice(0,10)}));
+const dateText=date=>date.slice(5).replace('-','/');
+const number=i=>String(i+1).padStart(2,'0');
+const nav=[['summary','行程總覽',List],['hotels','住宿',Hotel],['transport','交通',Train],['daily','每日行程',CalendarDays]];
+const maps=label=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(label+' 日本');
+const names=rows=>rows.map(r=>r[3]||r[4]).filter(Boolean).join('／');
+const places={'青森':[40.82,140.74],'盛岡':[39.70,141.15],'仙台':[38.26,140.87],'山形':[38.25,140.34],'秋田':[39.72,140.10],'三澤':[40.68,141.37],'奧入瀨':[40.58,140.98],'田澤湖':[39.72,140.66],'湯澤':[39.16,140.49],'銀山溫泉':[38.57,140.53],'東京':[35.71,139.80],'成田':[35.77,140.39],'名古屋':[35.18,136.91]};
+function WeatherPanel({locations,date}){
+  const [place,setPlace]=useState(locations[0]);
   const [text,setText]=useState('');
   useEffect(()=>{
     const controller=new AbortController();
     const [latitude,longitude]=places[place];
-    const query=new URLSearchParams({latitude,longitude,timezone:'Asia/Tokyo',current:'temperature_2m,apparent_temperature',daily:'snowfall_sum,sunrise,sunset',forecast_days:1});
-    fetch('https://api.open-meteo.com/v1/forecast?'+query,{signal:controller.signal}).then(r=>{if(!r.ok)throw Error();return r.json()}).then(({current:c,daily:d})=>setText(`即時 ${c.temperature_2m}°C · 體感 ${c.apparent_temperature}°C · 降雪 ${d.snowfall_sum[0]} cm · 日出 ${d.sunrise[0].slice(11)} · 日落 ${d.sunset[0].slice(11)}`)).catch(()=>{if(!controller.signal.aborted)setText('暫時無法取得即時天氣')});
+    const query=new URLSearchParams({latitude,longitude,timezone:'Asia/Tokyo',daily:'temperature_2m_min,temperature_2m_max,apparent_temperature_min,snowfall_sum,sunrise,sunset',start_date:date,end_date:date});
+    fetch('https://api.open-meteo.com/v1/forecast?'+query,{signal:controller.signal}).then(r=>{if(!r.ok)throw Error();return r.json()}).then(({daily:d})=>setText(d?.temperature_2m_max?.[0]==null?'該日尚無可用預報':`${d.temperature_2m_min[0]}–${d.temperature_2m_max[0]}°C · 最低體感 ${d.apparent_temperature_min[0]}°C · 降雪 ${d.snowfall_sum[0]} cm · 日出 ${d.sunrise[0].slice(11)} · 日落 ${d.sunset[0].slice(11)}`)).catch(()=>{if(!controller.signal.aborted)setText('該日尚無可用預報')});
     return ()=>controller.abort();
-  },[place]);
-  return <div className="absolute top-3 right-3 max-w-56 rounded-xl bg-white/90 px-3 py-2 text-xs shadow-sm"><select aria-label="即時天氣地點" value={place} onChange={event=>{setText('');setPlace(event.target.value)}}>{Object.keys(places).map(name=><option key={name}>{name}</option>)}</select><p aria-live="polite">{text||'查詢中…'}</p></div>;
+  },[place,date]);
+  return <div className="weather"><select aria-label="即時天氣地點" value={place} onChange={event=>{setText('');setPlace(event.target.value)}}>{locations.map(name=><option key={name}>{name}</option>)}</select><p aria-live="polite">{text||'查詢中…'}</p></div>;
 }
-function onDate(value,date){
-  const parsed=String(value??'').match(/^(?:(\d{4})[-/])?(\d{1,2})[-/](\d{1,2})(?:\/\d{4})?$/);
-  return parsed && Number(parsed[2])===date.getUTCMonth()+1 && Number(parsed[3])===date.getUTCDate() && (!parsed[1]||Number(parsed[1])===date.getUTCFullYear());
-}
+
 export default function App(){
-  const [tab,setTab]=useState('summary');
-  const [day,setDay]=useState(0);
-  const [picker,setPicker]=useState(false);
-  const [data,setData]=useState(null);
-  const [failed,setFailed]=useState(false);
-  useEffect(()=>{fetch('/trip.json').then(r=>{if(!r.ok)throw Error();return r.json()}).then(setData).catch(()=>setFailed(true));},[]);
-  function selectDay(index){setDay(index);setTab('daily');setPicker(false);}
-  const date=calendar[day];
-  const events=(data?.[1]??[]).filter(row=>onDate(row[0],date));
-  const transit=(data?.[2]??[]).filter(row=>onDate(row[0],date));
-  const meals=(data?.[5]??[]).filter(row=>onDate(row[5],date));
-  const mealPlans=(data?.[8]??[]).filter(row=>row[0]==='D'+dayNumber(day));
-  const stay=(data?.[3]??[]).filter(row=>row[0] && row[1] && row[0]<=date.toISOString().slice(0,10) && row[1]>date.toISOString().slice(0,10));
-  const empty=failed?'暫時無法讀取行程':data?'目前沒有可共用的資料':'讀取行程中…';
-  return <div className="min-h-screen bg-ita-cream text-gray-900"><div className="max-w-3xl mx-auto px-4 py-8 md:py-12">
-    <header className="-mx-4 -mt-8 mb-6 md:mx-0 md:-mt-12 md:mb-8 bg-[#e0e9ed] text-ita-green px-6 py-14 text-center"><h1 className="text-4xl md:text-6xl font-serif font-black">東北蘋果高級溫泉之旅</h1><p className="mt-3">2026.12.24 – 2027.01.03 · 暫定</p></header>
-    <nav aria-label="主要導覽" className="grid grid-cols-4 gap-2 mb-4 sticky top-2 z-30 bg-ita-cream/90 backdrop-blur-md py-2">{navigation.map(([key,name,sub,Icon])=><button key={key} aria-pressed={tab===key} onClick={()=>{setTab(key);setPicker(false)}} className={`rounded-2xl border px-1 py-2 text-xs sm:text-sm font-bold ${tab===key?'bg-ita-green text-white':'bg-white text-ita-green border-gray-100'}`}><Icon className="w-4 h-4 mx-auto mb-1"/>{name}<small className="block opacity-80">{sub}</small></button>)}</nav>
-    {tab==='daily'&&<section className="mb-7 scroll-mt-24"><div className="bg-white border border-gray-100 rounded-2xl shadow-sm p-2 flex items-center gap-2">
-      <button aria-label="前一天" disabled={day===0} onClick={()=>selectDay(day-1)} className="w-10 h-10 rounded-xl bg-gray-50 grid place-items-center disabled:opacity-25"><ChevronLeft/></button>
-      <button aria-expanded={picker} onClick={()=>setPicker(!picker)} className="flex-1 min-w-0 rounded-xl py-2 px-3"><span className="block text-xs uppercase tracking-widest text-ita-gold font-bold">Day {dayNumber(day)}</span><b>{dateText(date)} · {weekday(date)}</b><small className="block text-gray-500">點我選擇其他日期</small></button>
-      <button aria-label="後一天" disabled={day===calendar.length-1} onClick={()=>selectDay(day+1)} className="w-10 h-10 rounded-xl bg-gray-50 grid place-items-center disabled:opacity-25"><ChevronRight/></button>
-    </div><AnimatePresence>{picker&&<motion.div initial={{opacity:0,y:-8}} animate={{opacity:1,y:0}} exit={{opacity:0,y:-8}} className="mt-3 bg-white rounded-3xl border border-gray-100 shadow-xl p-4"><div className="flex justify-between mb-4"><b>全部日期</b><button onClick={()=>setPicker(false)}>收起</button></div><div className="grid grid-cols-3 sm:grid-cols-4 gap-2">{calendar.map((d,i)=><button type="button" key={i} onClick={()=>selectDay(i)} className={`rounded-xl border px-2 py-2.5 text-left ${i===day?'bg-ita-green text-white':'bg-gray-50'}`}><small className="block">Day {dayNumber(i)}</small><b>{dateText(d)}</b><small className="block">{weekday(d)}</small></button>)}</div></motion.div>}</AnimatePresence></section>}
-    <AnimatePresence mode="wait"><motion.main key={tab} initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} className="space-y-5">
-      {tab==='summary'?<><h2 className="text-3xl font-serif font-bold text-ita-green">行程總覽</h2>{calendar.map((d,i)=><button key={i} onClick={()=>selectDay(i)} className="w-full text-left bg-white rounded-2xl p-4 border border-gray-200 grid grid-cols-[82px_1fr_auto] gap-3 items-center"><span className="font-bold">{dateText(d)}<small className="block text-ita-gold">{weekday(d)}</small><small className="block text-gray-500">Day {i+1}</small></span><b className="text-ita-green">{(data?.[1]??[]).find(row=>onDate(row[0],d))?.slice(2,5).filter(Boolean).join(' · ')??empty}</b><ArrowRight className="w-4 h-4 text-gray-400"/></button>)}</>:tab==='daily'?<>
-        <div className="relative h-56 md:h-72 rounded-3xl overflow-hidden shadow-lg bg-linear-to-t from-[#293e48] to-[#a9bdc7]"><WeatherPanel/><div className="absolute bottom-0 p-5 text-white"><div className="text-xs uppercase">Day {dayNumber(day)} · {dateText(date)} · {weekday(date)}</div><h2 className="text-3xl font-serif font-black">每日行程</h2></div></div>
-        <div className="grid grid-cols-3 gap-2">{[[Clock3,'交通','transport'],[BedDouble,'住宿','hotels'],[AlertTriangle,'提醒',null]].map(([Icon,label,key])=><div key={label} className="min-w-0 rounded-2xl bg-white border border-gray-100 shadow-sm p-3"><b className="flex gap-1 text-xs text-ita-gold"><Icon className="w-4 h-4"/>{label}</b>{key?<button onClick={()=>setTab(key)} className="text-sm mt-2 text-left">{label==='交通'&&transit.length?transit.length+' 筆交通':label==='住宿'&&stay.length?stay.map(row=>row[3]||row[4]).filter(Boolean).join('／'):'查看詳情'}</button>:<a className="text-sm mt-2 block underline" href="https://www.jma.go.jp/bosai/warning/">氣象警報</a>}</div>)}</div>
-        <h3 className="text-xl font-serif font-bold text-ita-green">行程時間軸</h3>
-        {events.length?<ol className="border-l border-ita-gold ml-3 pl-5 space-y-4">{events.map((row,i)=><li key={i} className="rounded-2xl bg-white border border-gray-100 p-4"><details><summary className="cursor-pointer font-bold">{row.slice(1,4).filter(Boolean).join(' · ')}</summary><p className="mt-2">{row.slice(4).filter(Boolean).join(' · ')}</p></details></li>)}</ol>:<p>{empty}</p>}
-        {(meals.length>0||mealPlans.length>0)&&<section className="rounded-2xl bg-amber-50 p-4"><h3 className="font-bold">餐食規劃</h3><ul>{meals.map((r,i)=><li key={'food'+i}>{[r[6],r[0],r[4]].filter(Boolean).join(' · ')}</li>)}{mealPlans.map((r,i)=><li key={'meal'+i}>{[r[1],r[2],r[4]].filter(Boolean).join(' · ')}</li>)}</ul></section>}
-      </>:<><h2 className="text-3xl font-serif font-bold text-ita-green">{tab==='hotels'?'住宿':'交通'}</h2>{(data?.[tab==='hotels'?3:2]??[]).length?(data[tab==='hotels'?3:2]).map((row,i)=><details key={i} className="bg-white rounded-2xl border border-gray-100 p-4"><summary className="font-bold cursor-pointer">{row.slice(0,3).filter(Boolean).join(' · ')}</summary><p className="mt-2">{row.slice(3).filter(Boolean).join(' · ')}</p></details>):<p>{empty}</p>}</>}
-      {tab==='summary'&&[[4,'景點'],[5,'美食'],[6,'冬季自駕'],[7,'行前準備']].map(([key,label])=><details key={key} className="bg-white rounded-2xl border border-gray-100 p-4"><summary className="font-bold cursor-pointer text-ita-green">{label}</summary><ul className="mt-2 space-y-2">{(data?.[key]??[]).map((row,i)=><li key={i}>{row.filter(Boolean).join(' · ')}</li>)}</ul></details>)}
-    </motion.main></AnimatePresence>
-    <footer className="mt-10 border-t border-gray-200 py-4 flex flex-wrap gap-3 text-sm text-ita-green"><a href="https://www.jma.go.jp/bosai/warning/">日本氣象廳警報</a><a href="https://www.road-info-prvs.mlit.go.jp/roadinfo/pc/">國土交通省道路資訊</a></footer>
-  </div></div>;
+ const [tab,setTab]=useState('summary');
+ const [day,setDay]=useState(0);
+ const [picker,setPicker]=useState(false);
+ const [data,setData]=useState(null);
+ const [failed,setFailed]=useState(false);
+ useEffect(()=>{fetch('/trip.json').then(r=>{if(!r.ok)throw Error();return r.json()}).then(setData).catch(()=>setFailed(true));},[]);
+ function open(key){setTab(key);setPicker(false);window.scrollTo(0,0);}
+ function selectDay(i){setDay(i);open('daily');}
+ const d=days[day];
+ const rows=key=>data?.[key]??[];
+ const events=date=>rows(1).filter(r=>r[0]===date);
+ const stays=date=>rows(3).filter(r=>r[0]&&r[1]&&r[0]<=date&&date<r[1]);
+ const transit=rows(2).filter(r=>r[0]===d.date);
+ const meals=rows(5).filter(r=>[d.date,dateText(d.date),dateText(d.date).replace(/^0/,'')].includes(r[5]));
+ const plannedMeals=rows(8).filter(r=>r[0]==='D'+number(day));
+ const empty=failed?'暫時無法讀取行程':data?'目前沒有可共用的資料':'讀取行程中…';
+ return <div className="journal">
+ {tab==='summary'?<header className="cover">
+   <p className="series">Chill Vibe Travel Journal</p>
+   <img className="banner" src="/snow-country.webp" alt="雪林、溫泉旅宿與青森蘋果的冬日示意插畫"/>
+   <h1>東北蘋果高級溫泉之旅</h1>
+   <p className="dates">2026.12.24 – 2027.01.03</p>
+   <p className="facts">11 天 · 4 位旅客 · 自駕與鐵道</p>
+ </header>:<header className="masthead"><button onClick={()=>open('summary')}>東北蘋果高級溫泉之旅</button></header>}
+ <nav aria-label="主要導覽" className="journal-nav">{nav.map(([key,label,Icon])=><button aria-pressed={tab===key} key={key} onClick={()=>open(key)}><Icon size={17}/>{label}</button>)}</nav>
+ <main>
+ {tab==='summary'&&<>
+   <section className="route"><h2>東北旅程路線</h2><p>青森 · 三澤 · 奧入瀨 · 十和田 · 田澤湖 · 秋田 · 銀山溫泉 · 仙台</p><small>仙台後分組移動</small></section>
+   <h2>每日行程總覽</h2>
+   <ol className="day-list">{days.map((item,i)=><li key={item.date}><button onClick={()=>selectDay(i)}><span className="day-index"><small>Day {number(i)}</small><strong>{dateText(item.date)}</strong></span><span className="day-copy"><small>{item.city}</small><strong>{item.theme}</strong><span>{events(item.date).filter(r=>!(/飯店早餐|午餐待定|晚餐待定|午餐？/.test(r[3]))).slice(0,3).map(r=>r[3]).join('／')||empty}</span>{names(stays(item.date))&&<span className="stay-note">住宿 · {names(stays(item.date))}</span>}</span><ChevronRight size={16}/></button></li>)}</ol>
+   {[[4,'景點'],[5,'美食'],[6,'冬季自駕'],[7,'行前準備']].map(([key,label])=><details className="appendix" key={key}><summary>{label}</summary><ul>{rows(key).map((r,i)=><li key={i}>{r.filter(Boolean).join(' · ')}</li>)}</ul></details>)}
+ </>}
+ {tab==='daily'&&<>
+   <section className="day-controls"><button aria-label="前一天" disabled={!day} onClick={()=>selectDay(day-1)}><ChevronLeft/></button><button aria-expanded={picker} onClick={()=>setPicker(!picker)}>Day {number(day)} · {dateText(d.date)} <small>選擇日期</small></button><button aria-label="後一天" disabled={day===days.length-1} onClick={()=>selectDay(day+1)}><ChevronRight/></button></section>
+   {picker&&<div className="picker">{days.map((item,i)=><button aria-pressed={day===i} key={item.date} onClick={()=>selectDay(i)}>Day {number(i)}<small>{dateText(item.date)} · {item.city}</small></button>)}</div>}
+   <section className="day-heading"><p className="series">Day {number(day)} · {dateText(d.date)}</p><p className="city">{d.city}</p><h1>{d.theme}</h1><figure className="art-slot" aria-label="每日插畫預留位置"><span>每日插畫待補</span></figure><WeatherPanel key={d.date} locations={d.locations} date={d.date}/></section>
+   <section className="day-notes"><div><h2>交通</h2>{transit.length?transit.map((r,i)=><p key={i}>{r[2]} → {r[3]} {[r[4],r[5],r[8]].filter(Boolean).join(' · ')}</p>):<p>當日交通請見時間軸</p>}</div><div><h2>住宿</h2>{stays(d.date).length?stays(d.date).map((r,i)=><p key={i}><a href={maps(r[4]||r[3])}>{r[3]||r[4]}</a></p>):<p>當晚無住宿資料</p>}</div></section>
+   <h2>行程時間軸</h2>
+   {events(d.date).length?<ol className="timeline">{events(d.date).map((r,i)=>{const spot=rows(4).find(s=>r[3]?.includes(s[0]));return <li key={i}><span className="event-time">{r[1]||'時間未定'}</span><div><h3>{r[3]}</h3><p>{[r[4],r[5]].filter(Boolean).join(' · ')}</p>{spot&&<p>{[spot[2],spot[3]].filter(Boolean).join(' · ')} · <a href={maps(spot[1]||spot[0])}>Google Maps</a></p>}</div></li>})}</ol>:<p>{empty}</p>}
+   <section className="appendix"><h2>餐食規劃</h2>{[...events(d.date).filter(r=>/早餐|午餐|晚餐|下午茶|蘋果派/.test(r[3])).map(r=>r[3]),...plannedMeals.map(r=>[r[1],r[2],r[4]].filter(Boolean).join(' · ')),...meals.map(r=>[r[6],r[0],r[4]].filter(Boolean).join(' · '))].map((name,i)=><p key={i}>{name}</p>)}{rows(5).length>0&&<details><summary>候選餐廳</summary>{rows(5).map((r,i)=><p key={i}><a href={maps(r[1]||r[0])}>{r[0]}</a> · {r[2]}</p>)}</details>}</section>
+   <section className="appendix"><h2>冬季交通與天候</h2><p><a href="https://www.jma.go.jp/bosai/warning/">日本氣象廳警報</a> · <a href="https://www.road-info-prvs.mlit.go.jp/roadinfo/pc/">國土交通省道路資訊</a></p></section>
+ </>}
+ {(tab==='hotels'||tab==='transport')&&<><h2>{tab==='hotels'?'住宿':'交通'}</h2>{rows(tab==='hotels'?3:2).length?rows(tab==='hotels'?3:2).map((r,i)=><details className="appendix" key={i}><summary>{r.slice(0,3).filter(Boolean).join(' · ')}</summary><p>{r.slice(3).filter(Boolean).join(' · ')}</p></details>):<p>{empty}</p>}</>}
+ </main>
+ </div>;
 }
