@@ -2,12 +2,13 @@ import React from 'react';
 import {mapLink} from './StayGuide.jsx';
 
 const photos={F010:'壽司和生魚片',F011:'季節割烹小菜',F012:'七輪海鮮與仙貝湯',F013:'鱈魚拌蛋、貝燒味噌和魷魚小菜',F014:'帆立貝定食',F015:'海鮮與牛肉鐵板燒'};
+export const dinnerGuideId='aomori-dinner-selection';
 export const isDinnerCandidate=row=>row[4]==='候選'&&row[5]==='2026-12-24'&&row[6]==='晚餐'&&row[14]==='青森晚餐提案'&&Boolean(row[16]);
 
 export default function DinnerGuide({foods}){
  if(!foods.length)return null;
- return <section className="dinner-guide" aria-labelledby="dinner-title">
-  <h3 id="dinner-title">青森晚餐提案 <span>｜Dinner Selection</span></h3>
+ return <details id={dinnerGuideId} className="meal-selection dinner-guide" tabIndex={-1}>
+  <summary><strong>青森晚餐提案 <span>｜Dinner Selection</span></strong><small>{foods.length} 家餐廳・比較料理與價位</small></summary>
   <p className="dinner-lead">今晚想吃什麼？</p>
   <p>青森的第一個夜晚，從津輕海峽的魚貨、七輪炭烤，到在地人熟悉的鄉土料理，挑一間喜歡的餐廳，為雪國之旅揭開序幕。</p>
   <p className="dinner-meta">2026/12/24（四） · 建議 19:00–19:30 · YH、Melissa</p>
@@ -42,5 +43,5 @@ export default function DinnerGuide({foods}){
     </div>
    </article>;
   })}
- </section>;
+ </details>;
 }

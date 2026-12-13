@@ -1,9 +1,9 @@
 import StayGuide,{mapLink,stayAnchor} from './StayGuide.jsx';
 import FoodGuide,{appleGuide,isAppleCandidate} from './FoodGuide.jsx';
-import DinnerGuide,{isDinnerCandidate} from './DinnerGuide.jsx';
+import DinnerGuide,{dinnerGuideId,isDinnerCandidate} from './DinnerGuide.jsx';
 import PrepChecklist from './PrepChecklist.jsx';
 import React,{useEffect,useState} from 'react';
-import {CalendarDays,ChevronLeft,ChevronRight,Hotel,Info,List,MapPin,Train} from 'lucide-react';
+import {CalendarDays,Clock3,ChevronLeft,ChevronRight,Hotel,Info,List,MapPin,Train} from 'lucide-react';
 
 const days=[
  ['青森','抵達青森',['青森','成田']],
@@ -21,7 +21,30 @@ const days=[
 const dateText=date=>date.slice(5).replace('-','/');
 const number=i=>String(i+1).padStart(2,'0');
 const nav=[['summary','行程總覽',List],['daily','每日行程',CalendarDays],['hotels','住宿',Hotel],['transport','交通',Train],['info','旅遊資訊',Info]];
-const isDayOneAnchor=anchor=>anchor===appleGuide.id||anchor==='day-01'||/^dinner-F\d+$/.test(anchor);
+const isDayOneAnchor=anchor=>anchor===appleGuide.id||anchor===dinnerGuideId||anchor==='day-01'||/^dinner-F\d+$/.test(anchor);
+const dayOneRoutes=[['mine','Y 區的路線'],['friends','Marisa、CM、YJ 的路線']];
+const dayTwoPlans=[['A','Plan A','八甲田會合'],['B','Plan B','市區接送']];
+const formatDuration=minutes=>[minutes>=60&&`${Math.floor(minutes/60)} 小時`,minutes%60>0&&`${minutes%60} 分鐘`].filter(Boolean).join(' ');
+function useSavedChoice(key,choices){
+ const [choice,setChoice]=useState(()=>{
+   try{
+     const saved=window.localStorage.getItem(key);
+     return choices.some(([value])=>value===saved)?saved:choices[0][0];
+   }catch{return choices[0][0];}
+ });
+ function choose(value){
+   setChoice(value);
+   try{window.localStorage.setItem(key,value);}catch{}
+ }
+ return [choice,choose];
+}
+function RouteSwitch({choices,value,onChoose,label,controls}){
+ return <div className="route-switch" role="group" aria-label={label}>
+  {choices.map(([key,title,description])=><button type="button" key={key} aria-pressed={key===value} aria-controls={controls} onClick={()=>onChoose(key)}>
+   <strong>{title}</strong>{description&&<small>{description}</small>}
+  </button>)}
+ </div>;
+}
 const hakkodaLinks=[
  ['八甲田纜車運行・山頂風速與能見度','https://hakkoda-ropeway.jp/'],
  ['八甲田山即時遠景｜ABA 青森朝日放送','https://www.aba-net.com/livecamera/'],
@@ -100,6 +123,8 @@ export default function App(){
  const [tab,setTab]=useState(()=>isDayOneAnchor(anchor)||anchor==='day-02'?'daily':anchor.startsWith('stay-')?'hotels':'summary');
  const [day,setDay]=useState(()=>anchor==='day-02'?1:0);
  const [picker,setPicker]=useState(false);
+ const [route,chooseRoute]=useSavedChoice('tohoku-day-01-route',dayOneRoutes);
+ const [plan,choosePlan]=useSavedChoice('tohoku-day-02-plan',dayTwoPlans);
  const [data,setData]=useState(null);
  const [failed,setFailed]=useState(false);
  useEffect(()=>{fetch('/trip.json').then(r=>{if(!r.ok)throw Error();return r.json()}).then(setData).catch(()=>setFailed(true));},[]);
@@ -116,6 +141,8 @@ export default function App(){
  useEffect(()=>{
    if(!anchor||!data)return;
    const target=document.getElementById(anchor);
+   const mealPanel=target?.closest('details.meal-selection');
+   if(mealPanel)mealPanel.open=true;
    target?.focus({preventScroll:true});
    target?.scrollIntoView({block:'start'});
  },[tab,anchor,data]);
@@ -138,6 +165,7 @@ export default function App(){
  const splitDay=dailyEvents.some(r=>r[6]?.lane);
  const planRows=dailyEvents.filter(r=>r[6]?.plan).sort((a,b)=>a[6].order-b[6].order);
  const commonPlan=planRows.filter(r=>r[6].plan==='共通');
+ const visibleMeals=planRows.length?planRows.filter(r=>r[6].plan==='共通'||r[6].plan===plan):dailyEvents;
  const appleCandidates=rows(5).filter(isAppleCandidate);
  const meals=rows(5).filter(r=>!isAppleCandidate(r)&&!isDinnerCandidate(r)&&[d.date,dateText(d.date),dateText(d.date).replace(/^0/,'')].includes(r[5]));
  const plannedMeals=rows(8).filter(r=>r[0]==='D'+number(day));
@@ -145,12 +173,14 @@ export default function App(){
  function renderTimeline(items){
    return <ol className="timeline">{items.map((r,i)=>{
      const spot=rows(4).find(s=>r[3]?.includes(s[0]));
-     const end=r[6]?.end;
+     const {end,minutes,durationNote}=r[6]??{};
      const options=rows(10).filter(option=>option[0]===r[6]?.transfer);
-     return <li key={i}><span className="event-time">{r[1]||'時間未定'}{end&&<small>→ {end}</small>}</span><div><h3>{r[3]}</h3><p>{[r[4],r[5]].filter(Boolean).join(' · ')}</p>{spot&&<p>{[spot[2],spot[3]].filter(Boolean).join(' · ')} · <a href={maps(spot[1]||spot[0])}>Google Maps</a></p>}
+     const mealLink=day===0&&(/蘋果甜點候選/.test(r[3])?appleGuide.id:/青森站附近晚餐/.test(r[3])?dinnerGuideId:null);
+     return <li key={i}><span className="event-time">{r[1]||'時間未定'}{end&&<small>→ {end}</small>}</span><div><h3>{r[3]}</h3><p>{[r[4],r[5]].filter(Boolean).join(' · ')}</p>{(minutes||durationNote)&&<p className="event-duration"><Clock3 size={15} aria-hidden="true"/><span>{minutes&&formatDuration(minutes)}{minutes&&durationNote&&' · '}{durationNote}</span></p>}{spot&&<p>{[spot[2],spot[3]].filter(Boolean).join(' · ')} · <a href={maps(spot[1]||spot[0])}>Google Maps</a></p>}
+       {mealLink&&<p><a href={`#${mealLink}`}>查看候選店家</a></p>}
        {options.length>0&&<details className="transfer-options"><summary>{r[6].transfer==='G005'?'Skyliner 候選班次':'新青森 → 青森站交通選項'}</summary>
-         <dl>{options.map(([,name,departure,arrival,note,url])=><div key={name}>
-           <dt>{name}{departure&&<span>{departure} → {arrival}</span>}</dt>
+         <dl>{options.map(([,name,departure,arrival,note,url,minutes])=><div key={name}>
+           <dt>{name}{departure&&<span>{departure} → {arrival}{minutes>0&&` · ${formatDuration(minutes)}`}</span>}</dt>
            <dd>{note}{url?.startsWith('https://')&&<> <a href={url}>官方資訊</a></>}</dd>
          </div>)}</dl>
        </details>}
@@ -186,23 +216,28 @@ export default function App(){
      return <p key={target}><a href={`#${target}`} onClick={event=>openLink(event,'hotels',target)}>{name}</a><a className="day-stay-map" href={mapLink(r[8],r[7]||r[4]||name)} aria-label={`${name} Google Maps`}><MapPin size={16} aria-hidden="true"/></a></p>;
    }):<p>當晚無住宿資料</p>}</div></section>
    <h2>行程時間軸</h2>
-   {splitDay?<div className="timeline-lanes">{[['mine','我的路線'],['friends','朋友的路線']].map(([lane,label])=><section key={lane} className="timeline-lane"><h3>{label}</h3>{renderTimeline(dailyEvents.filter(row=>row[6]?.lane===lane))}</section>)}</div>:planRows.length>0?<>
+   {splitDay?<>
+    <RouteSwitch choices={dayOneRoutes} value={route} onChoose={chooseRoute} label="選擇 Day 1 路線" controls="day-one-route"/>
+    <section key={route} className="timeline-lane" id="day-one-route" aria-label={dayOneRoutes.find(([key])=>key===route)[1]}>
+     {renderTimeline(dailyEvents.filter(row=>row[6]?.lane===route))}
+    </section>
+   </>:planRows.length>0?<>
     <details className="appendix hakkoda-check"><summary>出發前看八甲田路況、纜車與即時影像</summary>
      <p>先看纜車是否運行、山頂能見度和道路管制。運休或雪況不適合上山，就走 Plan B。即時遠景從青森市區拍攝，山頂狀況以纜車官方回報為準。</p>
      <ul>{hakkodaLinks.map(([label,url])=><li key={url}><a href={url}>{label}</a></li>)}</ul>
     </details>
+    <RouteSwitch choices={dayTwoPlans} value={plan} onChoose={choosePlan} label="選擇 Day 2 方案" controls="day-two-plan"/>
     {renderTimeline(commonPlan.filter(r=>r[6].order<2))}
-    <div className="timeline-lanes hakkoda-plans">{[['A','Plan A｜兩組到八甲田會合'],['B','Plan B｜留在市區等接送']].map(([plan,label])=><section key={plan} className="timeline-lane">
-     <h3>{label}</h3>
+    <section key={plan} className="timeline-lane hakkoda-plans" id="day-two-plan" aria-label={`Plan ${plan}`}>
      {plan==='A'&&<p className="plan-note">市區組去程巴士須事前預約。09:20 是候選班次。</p>}
      {renderTimeline(planRows.filter(row=>row[6].plan===plan))}
-    </section>)}</div>
+    </section>
     <h3 className="plan-next">會合後一起前往青森屋</h3>
     {renderTimeline(commonPlan.filter(r=>r[6].order>=2))}
    </>:dailyEvents.length?renderTimeline(dailyEvents):<p>{empty}</p>}
    <section className="appendix"><h2>餐食規劃</h2>
-    {[...dailyEvents.filter(r=>/早餐|午餐|晚餐|下午茶|蘋果派/.test(r[3])&&!(day===0&&/蘋果甜點候選/.test(r[3]))).map(r=>r[3]),...plannedMeals.map(r=>[r[1],r[2],r[4]].filter(Boolean).join(' · '))].map((name,i)=><p key={i}>{name}</p>)}
-    {day===0&&<FoodGuide foods={appleCandidates} apple expanded={anchor===appleGuide.id}/>}
+    {[...visibleMeals.filter(r=>/早餐|午餐|晚餐|下午茶|蘋果派/.test(r[3])&&!(day===0&&/蘋果甜點候選|青森站附近晚餐/.test(r[3]))).map(r=>r[3]),...plannedMeals.map(r=>[r[1],r[2],r[4]].filter(Boolean).join(' · '))].map((name,i)=><p key={i}>{name}</p>)}
+    {day===0&&<FoodGuide foods={appleCandidates} apple/>}
     {day===0&&<DinnerGuide foods={rows(5).filter(isDinnerCandidate)}/>}
     <FoodGuide key={d.date} foods={meals}/>
    </section>

@@ -59,6 +59,7 @@ export const schema = {
   ]
 };
 const transferGroups={T002:'G005',T012:'G006'};
+const toMinutes=time=>/^\d{2}:\d{2}$/.test(time)?Number(time.slice(0,2))*60+Number(time.slice(3)):NaN;
 export function project(workbook) {
   const [travelerTab, , travelerField] = schema[9][0];
   const [travelerHeaders = [], ...travelerRows] = workbook[travelerTab] ?? [];
@@ -82,15 +83,24 @@ export function project(workbook) {
         const isTransferOption = Object.values(transferGroups).includes(group) && row[headers.indexOf('狀態')] === '候選';
         if (isTransferOption !== (page === '10')) return [];
       }
+      if(page==='10'&&['G005','G006'].includes(values[0])){
+        const duration=toMinutes(values[3])-toMinutes(values[2]);
+        if(duration>0)values.push(duration);
+      }
+      const isFirstTwoDays=page==='1'&&['2026-12-24','2026-12-25'].includes(values[0]);
+      const duration=isFirstTwoDays?{
+        minutes:Number(row[headers.indexOf('移動分鐘')])||undefined,
+        durationNote:String(row[headers.indexOf('移動時長補充')]??'').trim()||undefined
+      }:{};
       if (page === '1' && values[0] === '2026-12-24') {
         const travelers = String(row[headers.indexOf('適用旅客ID')] ?? '').split(',').map(code => code.trim()).filter(Boolean);
         if (!travelers.length) return [];
         const transfer = transferGroups[row[headers.indexOf('交通ID')]];
-        values.push({ lane: travelers.includes('P001') ? 'mine' : 'friends', end: String(row[headers.indexOf('結束時間')] ?? '').trim(), transfer });
+        values.push({ ...duration, lane: travelers.includes('P001') ? 'mine' : 'friends', end: String(row[headers.indexOf('結束時間')] ?? '').trim(), transfer });
       }
       if (page === '1' && values[0] === '2026-12-25') {
         const plan=row[headers.indexOf('行程方案')];
-        if(['A','B','共通'].includes(plan))values.push({plan,order:Number(row[headers.indexOf('順序')]),end:String(row[headers.indexOf('結束時間')]??'').trim()});
+        if(['A','B','共通'].includes(plan))values.push({...duration,plan,order:Number(row[headers.indexOf('順序')]),end:String(row[headers.indexOf('結束時間')]??'').trim()});
       }
       if (page === '3') {
         const names = String(row[headers.indexOf('備註')] ?? '').split(/[&＆\r\n]+/).map(name => name.trim()).filter(Boolean);

@@ -3,7 +3,7 @@ import {MapPin} from 'lucide-react';
 import {mapLink} from './StayGuide.jsx';
 
 export const appleGuide={id:'aomori-apple-desserts',title:'12/24｜青森蘋果甜點候選'};
-export const isAppleCandidate=row=>row[4]==='候選'&&row[5]==='2026-12-24'&&Boolean(row[14]);
+export const isAppleCandidate=row=>row[4]==='候選'&&row[5]==='2026-12-24'&&['青森站・新町・海邊','新青森站'].includes(row[14]);
 
 function foodCard(row){
  const [name,ja,area,,,,,dish,description,hours,dateHours,map,source,location]=row;
@@ -19,11 +19,11 @@ function foodCard(row){
  </details>;
 }
 
-export default function FoodGuide({foods,apple=false,expanded=false}){
+export default function FoodGuide({foods,apple=false}){
  if(!foods.length)return null;
  const groups=apple?Object.groupBy(foods,row=>row[14]):null;
- return <details className="meal-options" id={apple?appleGuide.id:undefined} tabIndex={apple?-1:undefined} open={expanded||undefined}>
-  <summary>{apple?appleGuide.title:'當日美食選擇'}</summary>
+ return <details className={apple?"meal-options meal-selection apple-guide":"meal-options"} id={apple?appleGuide.id:undefined} tabIndex={apple?-1:undefined}>
+  <summary>{apple?<><strong>{appleGuide.title}</strong><small>{foods.length} 家甜點店・依地區瀏覽</small></>:'當日美食選擇'}</summary>
   {apple?['青森站・新町・海邊','新青森站'].map(location=>groups[location]?.length>0&&<section className="food-group" key={location}>
    <h3>{location}</h3>{groups[location].map(foodCard)}
   </section>):foods.map(foodCard)}
