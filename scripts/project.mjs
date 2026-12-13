@@ -49,6 +49,7 @@ export const schema = {
     ]
   ],
   "9": [["16 同行旅客","旅客ID","顯示名稱"]],
+  "10": [["02 交通","交通ID","交通群組ID 班次 出發時間 抵達時間 備註 官方連結"]],
   "8": [
     [
       "17 每日餐食",
@@ -57,6 +58,7 @@ export const schema = {
     ]
   ]
 };
+const transferGroups={T002:'G005',T012:'G006'};
 export function project(workbook) {
   const [travelerTab, , travelerField] = schema[9][0];
   const [travelerHeaders = [], ...travelerRows] = workbook[travelerTab] ?? [];
@@ -75,10 +77,16 @@ export function project(workbook) {
     if (ids.some(value => !value) || new Set(ids).size !== ids.length) throw new Error('Invalid approved IDs: ' + tab);
     return approved.flatMap(row => {
       const values = fields.map(field => clean(tab, field, row[headers.indexOf(field)], row[headers.indexOf(id)]));
+      if (page === '2' || page === '10') {
+        const group = row[headers.indexOf('交通群組ID')];
+        const isTransferOption = Object.values(transferGroups).includes(group) && row[headers.indexOf('狀態')] === '候選';
+        if (isTransferOption !== (page === '10')) return [];
+      }
       if (page === '1' && values[0] === '2026-12-24') {
         const travelers = String(row[headers.indexOf('適用旅客ID')] ?? '').split(',').map(code => code.trim()).filter(Boolean);
         if (!travelers.length) return [];
-        values.push({ lane: travelers.includes('P001') ? 'mine' : 'friends', end: String(row[headers.indexOf('結束時間')] ?? '').trim() });
+        const transfer = transferGroups[row[headers.indexOf('交通ID')]];
+        values.push({ lane: travelers.includes('P001') ? 'mine' : 'friends', end: String(row[headers.indexOf('結束時間')] ?? '').trim(), transfer });
       }
       if (page === '3') {
         const names = String(row[headers.indexOf('備註')] ?? '').split(/[&＆\r\n]+/).map(name => name.trim()).filter(Boolean);

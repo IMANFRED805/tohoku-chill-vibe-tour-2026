@@ -21,7 +21,8 @@
       "暫定",
       {
         "lane": "mine",
-        "end": ""
+        "end": "",
+        "transfer": "G005"
       }
     ],
     [
@@ -93,7 +94,8 @@
       "暫定",
       {
         "lane": "mine",
-        "end": ""
+        "end": "",
+        "transfer": "G006"
       }
     ],
     [
@@ -579,6 +581,17 @@
       "部分同行"
     ],
     [
+      "2026-12-24",
+      "鐵路",
+      "新青森",
+      "青森站",
+      "JR 奧羽本線",
+      "",
+      "",
+      "暫定",
+      "個人"
+    ],
+    [
       "",
       "租車",
       "青森機場",
@@ -995,6 +1008,88 @@
     ],
     [
       "YJ"
+    ]
+  ],
+  "10": [
+    [
+      "G005",
+      "Skyliner 28 號",
+      "13:02",
+      "13:43",
+      "落地到發車只有 27 分鐘，僅供參考。",
+      "https://www.keisei.co.jp/keisei/tetudou/skyliner/jp/traffic/skyliner_timetable_1213.php"
+    ],
+    [
+      "G005",
+      "Skyliner 130 號",
+      "13:22",
+      "14:09",
+      "出關趕得上就優先搭；京成上野到 JR 上野新幹線發車相隔 41 分鐘。",
+      "https://www.keisei.co.jp/keisei/tetudou/skyliner/jp/traffic/skyliner_timetable_1213.php"
+    ],
+    [
+      "G005",
+      "Skyliner 32 號",
+      "13:42",
+      "14:23",
+      "備選；抵達京成上野後，到新幹線發車相隔 27 分鐘。",
+      "https://www.keisei.co.jp/keisei/tetudou/skyliner/jp/traffic/skyliner_timetable_1213.php"
+    ],
+    [
+      "G005",
+      "Skyliner 34 號",
+      "14:02",
+      "14:43",
+      "轉乘只剩 7 分鐘，不列入接 14:50 新幹線的計畫。",
+      "https://www.keisei.co.jp/keisei/tetudou/skyliner/jp/traffic/skyliner_timetable_1213.php"
+    ],
+    [
+      "G006",
+      "奧羽本線快速",
+      "18:16",
+      "18:23",
+      "首選；17:54 抵達後有 22 分鐘轉乘。",
+      "https://timetables.jreast.co.jp/2612/train/045/046751.html"
+    ],
+    [
+      "G006",
+      "特急 つがる 43 號",
+      "18:32",
+      "18:38",
+      "只搭新青森到青森這一段，普通車自由席可只用乘車券。",
+      "https://timetables.jreast.co.jp/2612/train/005/008191.html"
+    ],
+    [
+      "G006",
+      "奧羽本線普通車",
+      "18:52",
+      "18:58",
+      "較晚的在來線備選。",
+      "https://timetables.jreast.co.jp/2612/train/045/046761.html"
+    ],
+    [
+      "G006",
+      "計程車",
+      "",
+      "",
+      "帶行李或遇到列車延誤時，可從新青森站直接搭到飯店。",
+      "https://aomori-tourism.com/access/detail_8027.html"
+    ],
+    [
+      "G006",
+      "市營巴士",
+      "",
+      "",
+      "南口 1 號站牌有往市中心的車；出發前確認當晚班次和下車站。",
+      "https://www.city.aomori.aomori.jp/koutsu/noriba_location-system_jikokuhyou/1002332.html"
+    ],
+    [
+      "G005",
+      "Face Check in Go",
+      "",
+      "",
+      "在京成官網購票後註冊臉部資訊，再到指定閘門刷臉出票。",
+      "https://www.keisei.co.jp/keisei/tetudou/skyliner/e-ticket/zht/usage/"
     ]
   ]
 }

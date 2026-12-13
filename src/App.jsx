@@ -100,7 +100,15 @@ export default function App(){
    return <ol className="timeline">{items.map((r,i)=>{
      const spot=rows(4).find(s=>r[3]?.includes(s[0]));
      const end=r[6]?.end;
-     return <li key={i}><span className="event-time">{r[1]||'時間未定'}{end&&<small>→ {end}</small>}</span><div><h3>{r[3]}</h3><p>{[r[4],r[5]].filter(Boolean).join(' · ')}</p>{spot&&<p>{[spot[2],spot[3]].filter(Boolean).join(' · ')} · <a href={maps(spot[1]||spot[0])}>Google Maps</a></p>}</div></li>;
+     const options=rows(10).filter(option=>option[0]===r[6]?.transfer);
+     return <li key={i}><span className="event-time">{r[1]||'時間未定'}{end&&<small>→ {end}</small>}</span><div><h3>{r[3]}</h3><p>{[r[4],r[5]].filter(Boolean).join(' · ')}</p>{spot&&<p>{[spot[2],spot[3]].filter(Boolean).join(' · ')} · <a href={maps(spot[1]||spot[0])}>Google Maps</a></p>}
+       {options.length>0&&<details className="transfer-options"><summary>{r[6].transfer==='G005'?'Skyliner 候選班次':'新青森 → 青森站交通選項'}</summary>
+         <dl>{options.map(([,name,departure,arrival,note,url])=><div key={name}>
+           <dt>{name}{departure&&<span>{departure} → {arrival}</span>}</dt>
+           <dd>{note}{url?.startsWith('https://')&&<> <a href={url}>官方資訊</a></>}</dd>
+         </div>)}</dl>
+       </details>}
+     </div></li>;
    })}</ol>;
  }
  return <div className="journal">
