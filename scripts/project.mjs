@@ -65,10 +65,11 @@ const toMinutes=time=>/^\d{2}:\d{2}$/.test(time)?Number(time.slice(0,2))*60+Numb
 export function project(workbook) {
   const [travelerTab, , travelerField] = schema[9][0];
   const [travelerHeaders = [], ...travelerRows] = workbook[travelerTab] ?? [];
-  const publicTravelerNames = travelerRows
-    .filter(row => row[travelerHeaders.indexOf('公開範圍')] === '公開')
+  const publicTravelers=travelerRows.filter(row=>row[travelerHeaders.indexOf('公開範圍')]==='公開');
+  const publicTravelerNames = publicTravelers
     .map(row => String(row[travelerHeaders.indexOf(travelerField)] ?? '').trim())
     .filter(Boolean);
+  const namesById=new Map(publicTravelers.map(row=>[row[travelerHeaders.indexOf('旅客ID')],row[travelerHeaders.indexOf(travelerField)]]));
   return Object.fromEntries(Object.entries(schema).map(([page, tabs]) => [page, tabs.flatMap(([tab, id, list]) => {
     const [headers, ...rows] = workbook[tab] ?? [];
     const fields = list.match(/Google Maps|[^ ]+/g);
@@ -89,9 +90,9 @@ export function project(workbook) {
         const duration=toMinutes(values[3])-toMinutes(values[2]);
         if(duration>0)values.push(duration);
       }
-      const isFirstThreeDays=page==='1'&&['2026-12-24','2026-12-25','2026-12-26'].includes(values[0]);
+      const includeTiming=page==='1'&&['2026-12-24','2026-12-25','2026-12-26','2026-12-27'].includes(values[0]);
       const eventMeta={};
-      if(isFirstThreeDays){
+      if(includeTiming){
         const type=row[headers.indexOf('類型')];
         const durationNote=String(row[headers.indexOf('移動時長補充')]??'').trim();
         eventMeta.order=Number(row[headers.indexOf('順序')]);
@@ -103,7 +104,8 @@ export function project(workbook) {
       if (page === '1') {
         const spotIds=String(row[headers.indexOf('景點ID')]??'').split(/[,、\n]/).map(value=>value.trim()).filter(Boolean);
         if(spotIds.length)eventMeta.spotIds=spotIds;
-        if(values[0]==='2026-12-26')eventMeta.weatherNote=String(row[headers.indexOf('雨雪備案')]??'').trim()||undefined;
+        if(['2026-12-26','2026-12-27'].includes(values[0]))eventMeta.weatherNote=String(row[headers.indexOf('雨雪備案')]??'').trim()||undefined;
+        if(values[0]==='2026-12-27')eventMeta.foodId=String(row[headers.indexOf('美食ID')]??'').trim()||undefined;
       }
       if (page === '1' && values[0] === '2026-12-24') {
         const travelers = String(row[headers.indexOf('適用旅客ID')] ?? '').split(',').map(code => code.trim()).filter(Boolean);
@@ -116,7 +118,7 @@ export function project(workbook) {
         if(['A','B','共通'].includes(plan))values.push({...eventMeta,plan,end:String(row[headers.indexOf('結束時間')]??'').trim()});
       }
       if(page==='1'&&values.length===6&&Object.keys(eventMeta).length){
-        if(values[0]==='2026-12-26')eventMeta.end=String(row[headers.indexOf('結束時間')]??'').trim();
+        if(includeTiming)eventMeta.end=String(row[headers.indexOf('結束時間')]??'').trim();
         values.push(eventMeta);
       }
       if (page === '3') {
@@ -130,13 +132,17 @@ export function project(workbook) {
         const fields=['午餐營業','午餐預算','午餐亮點','午餐推薦料理'];
         values.push(Object.fromEntries(fields.map(field=>[field,String(row[headers.indexOf(field)]??'').trim()])));
       }
+      if(page==='8'&&values[0]==='D04'){
+        const travelers=String(row[headers.indexOf('適用旅客ID')]??'').split(',').map(id=>namesById.get(id.trim())).filter(Boolean);
+        values.push({travelers});
+      }
       if(page==='4'){
-        const fields=['類型','特色','歷史文化','Highlights','停留分鐘','營業時間','門票','預約需求','官方連結','Google Maps','照片','照片來源','冬季注意事項'];
+        const fields=['類型','特色','歷史文化','Highlights','停留分鐘','營業時間','門票','預約需求','官方連結','Google Maps','照片','照片來源','照片署名','冬季注意事項'];
         values.push({id:row[headers.indexOf(id)],...Object.fromEntries(fields.map(field=>[field,String(row[headers.indexOf(field)]??'').trim()]))});
       }
       if (page === '5') {
         values.push(row[headers.indexOf(id)]);
-        if(values[14]==='青森晚餐提案'||values[14].startsWith('八戶午餐・')||values[14].startsWith('青森午餐・')){
+        if(values[14]==='青森晚餐提案'||values[14].startsWith('八戶午餐・')||values[14].startsWith('青森午餐・')||values[5]==='2026-12-27'){
           const fields=['Tabelog評價','價格區間','訂位方式','價位星級','特色標籤','亮點','食べログ連結','吸菸資訊','快速選擇'];
           if(values[14].startsWith('八戶午餐・'))fields.push('料理照片');
           values.push(Object.fromEntries(fields.map(field=>[field,String(row[headers.indexOf(field)]??'').trim()])));

@@ -1,7 +1,7 @@
 import StayGuide,{mapLink,stayAnchor} from './StayGuide.jsx';
 import FoodGuide,{appleGuide,isAppleCandidate} from './FoodGuide.jsx';
 import DinnerGuide,{dinnerGuideId,isDinnerCandidate} from './DinnerGuide.jsx';
-import {AttractionGuide,ResortOptions,LunchGuide,AomoriLunchGuide,SharedShopping,attractionAnchor,lunchGuideId,aomoriLunchGuideId,isLunchCandidate} from './DayGuides.jsx';
+import {AttractionGuide,ResortOptions,LunchGuide,AomoriLunchGuide,SharedShopping,ItineraryDining,attractionAnchor,lunchGuideId,aomoriLunchGuideId,isLunchCandidate} from './DayGuides.jsx';
 import PrepChecklist from './PrepChecklist.jsx';
 import React,{useEffect,useState} from 'react';
 import {CalendarDays,ChevronLeft,ChevronRight,Hotel,Info,List,MapPin,Train} from 'lucide-react';
@@ -10,7 +10,7 @@ const days=[
  ['青森','抵達青森',['青森','成田']],
  ['八甲田・青森・三澤','八甲田雪景與青森屋',['八甲田山麓','青森','三澤']],
  ['八戶・三澤','八戶海岸與青森祭典',['八戶','三澤']],
- ['奧入瀨','前往奧入瀨溪流',['奧入瀨','三澤']],
+ ['十和田・奧入瀨','現代藝術與奧入瀨雪國之旅',['十和田市','奧入瀨','三澤']],
  ['奧入瀨','雪鞋散步與下午茶',['奧入瀨']],
  ['十和田・田澤湖','湖畔與溫泉',['奧入瀨','田澤湖']],
  ['秋田','自駕與民宿採買',['田澤湖','湯澤']],
@@ -75,7 +75,7 @@ const travelLinks=[
 ];
 const maps=label=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(label+' 日本');
 const names=rows=>rows.map(r=>r[3]||r[4]).filter(Boolean).join('／');
-const places={'八甲田山麓':[40.678,140.827],'八戶':[40.51,141.49],'青森':[40.82,140.74],'盛岡':[39.70,141.15],'仙台':[38.26,140.87],'山形':[38.25,140.34],'秋田':[39.72,140.10],'三澤':[40.68,141.37],'奧入瀨':[40.58,140.98],'田澤湖':[39.72,140.66],'湯澤':[39.16,140.49],'銀山溫泉':[38.57,140.53],'東京':[35.71,139.80],'成田':[35.77,140.39],'名古屋':[35.18,136.91]};
+const places={'十和田市':[40.61,141.21],'八甲田山麓':[40.678,140.827],'八戶':[40.51,141.49],'青森':[40.82,140.74],'盛岡':[39.70,141.15],'仙台':[38.26,140.87],'山形':[38.25,140.34],'秋田':[39.72,140.10],'三澤':[40.68,141.37],'奧入瀨':[40.58,140.98],'田澤湖':[39.72,140.66],'湯澤':[39.16,140.49],'銀山溫泉':[38.57,140.53],'東京':[35.71,139.80],'成田':[35.77,140.39],'名古屋':[35.18,136.91]};
 function weatherCondition(code){
   if(code===0)return ['☀️','晴天'];
   if(code===1||code===2)return ['🌤️','晴時多雲'];
@@ -207,6 +207,9 @@ export default function App(){
    aomoriLunch.unshift(lunch);
  }
  const cityDesserts=appleCandidates.filter(row=>row[14]==='青森站・新町・海邊');
+ const findFood=id=>rows(5).find(row=>row[15]===id);
+ const itineraryLunch=day===3?dailyEvents.filter(row=>row[6]?.foodId).map(event=>({row:findFood(event[6].foodId),status:event[5]})).filter(item=>item.row):[];
+ const groupDinners=day===3?plannedMeals.filter(row=>row[1]==='晚餐'&&row[5]?.travelers).map(row=>({row:findFood(row[3]),travelers:row[5].travelers,status:row[4]})).filter(item=>item.row):[];
  const empty=failed?'暫時無法讀取行程':data?'目前沒有可共用的資料':'讀取行程中…';
  function renderTimeline(items){
    return <ol className="timeline">{items.map((r,i)=>{
@@ -218,7 +221,9 @@ export default function App(){
      const status=eventPlan&&(['暫定','已確認'].includes(r[5])||(r[5]==='候選'&&!meal))?'':r[5];
      const eventDetail=[r[4],status].filter(Boolean).join(' · ');
      const options=rows(10).filter(option=>option[0]===r[6]?.transfer);
-     const mealLink=day===0
+     const mealLink=day===3
+      ? r[6]?.foodId?'day-04-lunch':/分組晚餐/.test(r[3])?'day-04-dinner':null
+      : day===0
       ? /蘋果甜點候選/.test(r[3])?appleGuide.id:/青森站附近晚餐/.test(r[3])?dinnerGuideId:null
       : day===1&&(/山麓餐廳|青森地方特色午餐/.test(r[3]))?aomoriLunchGuideId
       : day===1&&/蘋果甜點與伴手禮/.test(r[3])?'day-02-desserts'
@@ -234,7 +239,7 @@ export default function App(){
        <h3>{driving&&<span className="driving-icon" role="img" aria-label="開車">🚗</span>}{r[3]}</h3>
        {eventDetail&&<p>{eventDetail}</p>}{spot&&<p>{[spot[2],spot[3]].filter(Boolean).join(' · ')} · <a href={maps(spot[1]||spot[0])}>Google Maps</a></p>}
        {linked.length>0&&<div className="dinner-links">{linked.map(([name,,,,info])=><a key={info.id} href={`#${attractionAnchor(dayId,info.id)}`}>{info['類型']==='館內活動'?'查看館內活動':linked.length===1?'查看景點導覽':name}</a>)}</div>}
-       {mealLink&&<p><a href={`#${mealLink}`}>{mealLink==='day-02-desserts'?'查看蘋果甜點候選':'查看候選店家'}</a></p>}
+       {mealLink&&<p><a href={`#${mealLink}`}>{mealLink==='day-02-desserts'?'查看蘋果甜點候選':day===3?'查看用餐與訂位資訊':'查看候選店家'}</a></p>}
        {options.length>0&&<details className="transfer-options"><summary>{r[6].transfer==='G005'?'Skyliner 候選班次':'新青森 → 青森站交通選項'}</summary>
          <dl>{options.map(([,name,departure,arrival,note,url,minutes])=><div key={name}>
            <dt>{name}{departure&&<span>{departure} → {arrival}{minutes>0&&` · ${formatDuration(minutes)}`}</span>}</dt>
@@ -253,7 +258,7 @@ export default function App(){
    <p className="facts">11 天 · 4 位旅客 · 自駕與鐵道</p>
  </header>:<header className="masthead"><button onClick={()=>open('summary')}>東北蘋果高級溫泉之旅</button></header>}
  <nav aria-label="主要導覽" className="journal-nav">{nav.map(([key,label,Icon])=><button aria-pressed={tab===key} key={key} onClick={()=>open(key)}><Icon size={17}/>{label}</button>)}</nav>
- <main className={tab==='daily'&&day<3?'daily-transport':undefined}>
+ <main className={tab==='daily'&&day<4?'daily-transport':undefined}>
  {tab==='summary'&&<>
    <section className="route"><h2>東北旅程路線</h2><p>青森 · 三澤 · 奧入瀨 · 十和田 · 田澤湖 · 秋田 · 銀山溫泉 · 仙台</p><small>仙台後分組移動</small></section>
    <h2>每日行程總覽</h2>
@@ -308,12 +313,14 @@ export default function App(){
    <ResortOptions spots={resorts} day={dayId}/>
    {day<2&&<SharedShopping spot={sharedMarket} shopping={rows(11)} culture={rows(12)} id={`${dayId}-shopping`}/>}
    <section className="appendix"><h2>餐食規劃</h2>
-    {[...visibleMeals.filter(r=>/早餐|午餐|晚餐|下午茶|蘋果派/.test(r[3])&&!(day===0&&/蘋果甜點候選|青森站附近晚餐/.test(r[3]))).map(r=>r[3]),...plannedMeals.filter(r=>!r[5]).map(r=>[r[1],r[2],r[4]].filter(Boolean).join(' · '))].map((name,i)=><p key={i}>{name}</p>)}
+    {[...visibleMeals.filter(r=>/早餐|午餐|晚餐|下午茶|蘋果派/.test(r[3])&&!(day===3&&/分組晚餐/.test(r[3]))&&!(day===0&&/蘋果甜點候選|青森站附近晚餐/.test(r[3]))).map(r=>r[3]),...plannedMeals.filter(r=>!r[5]).map(r=>[r[1],r[2],r[4]].filter(Boolean).join(' · '))].map((name,i)=><p key={i}>{name}</p>)}
     {day===0&&<FoodGuide foods={appleCandidates} apple/>}
     {day===0&&<DinnerGuide foods={rows(5).filter(isDinnerCandidate)}/>}
     {day===1&&<><FoodGuide foods={cityDesserts} apple shared/><AomoriLunchGuide foods={aomoriLunch} plan={plan}/></>}
     {day===2&&<LunchGuide foods={lunchCandidates}/>}
-    <FoodGuide key={d.date} foods={meals}/>
+    <ItineraryDining id="day-04-lunch" title="十和田午餐｜司バラ焼き大衆食堂" options={itineraryLunch}/>
+    <ItineraryDining id="day-04-dinner" title="奧入瀨溪流酒店｜分組晚餐" options={groupDinners}/>
+    <FoodGuide key={d.date} foods={day===3?meals.filter(row=>row[6]!=='晚餐'&&!itineraryLunch.some(item=>item.row[15]===row[15])):meals}/>
    </section>
  </>}
  {tab==='hotels'&&<StayGuide stays={rows(3)} travelers={rows(9)} empty={empty}/>}

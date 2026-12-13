@@ -136,3 +136,6 @@
 .visibility-guide dt{font-weight:700}
 .visibility-guide dd{margin:0}
 .aomori-quick{font-size:.85rem}
+
+.itinerary-dining-card{padding:10px 0;border-top:1px solid var(--line)}
+.itinerary-dining-card:first-of-type{border-top:0}

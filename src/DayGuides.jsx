@@ -18,7 +18,7 @@ export function AttractionGuide({spots,day}){
    return <article className="attraction-card" key={info.id} id={attractionAnchor(day,info.id)} tabIndex={-1}>
     {info['照片']?.startsWith('https://')&&<figure>
      <img src={info['照片']} alt={name} loading="lazy" width={640} height={400}/>
-     {info['照片來源']&&<figcaption><a href={info['照片來源']}>照片來源</a></figcaption>}
+     {info['照片來源']&&<figcaption><a href={info['照片來源']}>{info['照片署名']||'照片來源'}</a></figcaption>}
     </figure>}
     <div>
      <p className="dinner-type">{info['類型']}{rowStatus==='選配'?' · 選配':''}</p>
@@ -98,5 +98,30 @@ export function SharedShopping({spot,shopping,culture,id}){
   <p>{info['營業時間']}</p>
   <p>{info['冬季注意事項']}</p>
   <div className="dinner-links"><a href={mapLink(info['Google Maps'],name+' 青森')}>Google Maps</a><a href={info['官方連結']}>A-FACTORY 官方網站</a></div>
+ </details>;
+}
+
+export function ItineraryDining({id,title,options}){
+ if(!options.length)return null;
+ return <details id={id} className="meal-selection dinner-guide" tabIndex={-1}>
+  <summary><strong>{title}</strong></summary>
+  {options.map(({row,travelers=[],status})=>{
+   const [name,ja,area,type,,,,dish,description,hours,holiday,map,official,address,,foodId,info]=row;
+   return <article className="itinerary-dining-card" key={foodId}>
+    {travelers.length>0&&<p className="dinner-type">{travelers.join('、')}</p>}
+    <h3>{name}</h3>
+    <p className="dinner-meta">{[type,status].filter(Boolean).join(' · ')}</p>
+    {description&&<p>{description}</p>}
+    {dish&&<p><strong>招牌料理</strong> · {dish}</p>}
+    {hours&&<p>{hours}</p>}
+    {holiday&&<p>{holiday}</p>}
+    {info?.['訂位方式']&&<p>{info['訂位方式']}</p>}
+    <div className="dinner-links">
+     <a href={mapLink(map,`${ja||name} ${address||area}`)}>Google Maps</a>
+     {official?.startsWith('https://')&&<a href={official}>店家官方資訊</a>}
+     {info?.['食べログ連結']?.startsWith('https://')&&<a href={info['食べログ連結']}>食べログ</a>}
+    </div>
+   </article>;
+  })}
  </details>;
 }
