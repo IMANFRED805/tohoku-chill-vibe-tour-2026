@@ -1,5 +1,7 @@
 import StayGuide,{mapLink,stayAnchor} from './StayGuide.jsx';
 import FoodGuide,{appleGuide,isAppleCandidate} from './FoodGuide.jsx';
+import DinnerGuide,{isDinnerCandidate} from './DinnerGuide.jsx';
+import PrepChecklist from './PrepChecklist.jsx';
 import React,{useEffect,useState} from 'react';
 import {CalendarDays,ChevronLeft,ChevronRight,Hotel,Info,List,MapPin,Train} from 'lucide-react';
 
@@ -19,7 +21,7 @@ const days=[
 const dateText=date=>date.slice(5).replace('-','/');
 const number=i=>String(i+1).padStart(2,'0');
 const nav=[['summary','行程總覽',List],['daily','每日行程',CalendarDays],['hotels','住宿',Hotel],['transport','交通',Train],['info','旅遊資訊',Info]];
-const isDayOneAnchor=anchor=>anchor===appleGuide.id||anchor==='day-01';
+const isDayOneAnchor=anchor=>anchor===appleGuide.id||anchor==='day-01'||/^dinner-F\d+$/.test(anchor);
 const travelLinks=[
  ['東北・冬季','日本氣象廳警報','https://www.jma.go.jp/bosai/warning/'],
  ['東北・冬季','國土交通省道路資訊','https://www.road-info-prvs.mlit.go.jp/roadinfo/pc/'],
@@ -127,7 +129,7 @@ export default function App(){
  const dailyEvents=events(d.date);
  const splitDay=dailyEvents.some(r=>r[6]?.lane);
  const appleCandidates=rows(5).filter(isAppleCandidate);
- const meals=rows(5).filter(r=>!isAppleCandidate(r)&&[d.date,dateText(d.date),dateText(d.date).replace(/^0/,'')].includes(r[5]));
+ const meals=rows(5).filter(r=>!isAppleCandidate(r)&&!isDinnerCandidate(r)&&[d.date,dateText(d.date),dateText(d.date).replace(/^0/,'')].includes(r[5]));
  const plannedMeals=rows(8).filter(r=>r[0]==='D'+number(day));
  const empty=failed?'暫時無法讀取行程':data?'目前沒有可共用的資料':'讀取行程中…';
  function renderTimeline(items){
@@ -178,15 +180,17 @@ export default function App(){
    <section className="appendix"><h2>餐食規劃</h2>
     {[...dailyEvents.filter(r=>/早餐|午餐|晚餐|下午茶|蘋果派/.test(r[3])&&!(day===0&&/蘋果甜點候選/.test(r[3]))).map(r=>r[3]),...plannedMeals.map(r=>[r[1],r[2],r[4]].filter(Boolean).join(' · '))].map((name,i)=><p key={i}>{name}</p>)}
     {day===0&&<FoodGuide foods={appleCandidates} apple expanded={anchor===appleGuide.id}/>}
+    {day===0&&<DinnerGuide foods={rows(5).filter(isDinnerCandidate)}/>}
     <FoodGuide key={d.date} foods={meals}/>
    </section>
  </>}
  {tab==='hotels'&&<StayGuide stays={rows(3)} travelers={rows(9)} empty={empty}/>}
  {tab==='info'&&<section className="travel-info">
    <h1>旅遊資訊</h1>
-   {[[4,'景點'],[6,'冬季自駕'],[7,'行前準備']].map(([key,label])=><details className="appendix" key={key}>
+   {[[4,'景點'],[6,'冬季自駕']].map(([key,label])=><details className="appendix" key={key}>
     <summary>{label}</summary>{rows(key).length?<ul>{rows(key).map((r,i)=><li key={i}>{r.filter(Boolean).join(' · ')}</li>)}</ul>:<p>{empty}</p>}
    </details>)}
+   <PrepChecklist items={rows(7)} empty={empty}/>
    <section className="appendix travel-links"><h2>交通與天候</h2>
     {Object.entries(Object.groupBy(travelLinks,row=>row[0])).map(([region,links])=><section key={region}>
      <h3>{region}</h3><ul>{links.map(([,label,url])=><li key={url}><a href={url}>{label}</a></li>)}</ul>

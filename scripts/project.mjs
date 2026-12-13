@@ -45,7 +45,7 @@ export const schema = {
     [
       "10 行前準備",
       "待辦ID",
-      "項目 類別 待辦狀態"
+      "項目 類別 待辦狀態 清單類型"
     ]
   ],
   "9": [["16 同行旅客","旅客ID","顯示名稱"]],
@@ -93,7 +93,14 @@ export function project(workbook) {
         // Roster order conveys neither room assignments nor who paid.
         values.push([...new Set(publicTravelerNames)].filter(name => names.includes(name)),row[headers.indexOf(id)]);
       }
-      if (page === '5') values.push(row[headers.indexOf(id)]);
+      if (page === '5') {
+        values.push(row[headers.indexOf(id)]);
+        if(values[14]==='青森晚餐提案'){
+          const fields=['Tabelog評價','價格區間','訂位方式','價位星級','特色標籤','亮點','食べログ連結','吸菸資訊','快速選擇'];
+          values.push(Object.fromEntries(fields.map(field=>[field,String(row[headers.indexOf(field)]??'').trim()])));
+        }
+      }
+      if (page === '7') values.push(row[headers.indexOf(id)]);
       return [values];
     });
   })]));
