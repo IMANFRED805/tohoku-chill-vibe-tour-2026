@@ -1,4 +1,6 @@
 import React,{useState} from 'react';
+import TripPhoto from './TripPhoto.jsx';
+import TimelineStatus,{isCancelled} from './TimelineStatus.jsx';
 import {Bath,CarFront,MapPin,Utensils,WashingMachine,ArrowUpDown,CookingPot,Wind} from 'lucide-react';
 
 const facility=value=>({Y:'有',N:'無',YES:'有',NO:'無',TRUE:'有',FALSE:'無'}[String(value).trim().toUpperCase()]??value);
@@ -24,7 +26,7 @@ export default function StayGuide({stays,travelers,empty,guest,chooseGuest}){
  const [localGuest,setLocalGuest]=useState('');
  const active=guest??localGuest;
  const setActive=chooseGuest??setLocalGuest;
- const visibleStays=stays.filter(row=>!active||guestsForStay(row).includes(active));
+ const visibleStays=stays.filter(row=>!isCancelled(row[5])&&(!active||guestsForStay(row).includes(active)));
  visibleStays.sort((a,b)=>a[0].localeCompare(b[0])||a[1].localeCompare(b[1]));
  const groups=Object.entries(Object.groupBy(visibleStays,row=>JSON.stringify(row.slice(0,2))));
  return <div className="stay-guide">
@@ -35,7 +37,7 @@ export default function StayGuide({stays,travelers,empty,guest,chooseGuest}){
    {items.map((row,index)=>{
      const name=row[3]||row[4]||row[6]||'旅宿名稱待確認';
      return <article className="stay-entry" key={name+index} id={stayAnchor(row)} tabIndex={-1}>
-      <figure><img src="/snow-country.webp" alt="" loading="lazy"/><figcaption>雪國旅宿示意</figcaption></figure>
+      <TripPhoto ownerId={row[22]}/>
       <div>{row[2]&&<p className="stay-kicker">{row[2]}</p>}<h3>{name}</h3><StayInfo row={row} foldAmenities/></div>
      </article>;
    })}
@@ -43,7 +45,7 @@ export default function StayGuide({stays,travelers,empty,guest,chooseGuest}){
  </div>;
 }
 
-export function StayInfo({row,foldAmenities=false}){
+export function StayInfo({row,foldAmenities=false,showPhoto=false}){
  const Amenities=foldAmenities?'details':'div';
  const [arrival,departure,,zh,ja,status,en,address,map,checkIn,checkOut,latest,room]=row;
  const guests=guestsForStay(row);
@@ -53,13 +55,14 @@ export function StayInfo({row,foldAmenities=false}){
    .filter(([,value])=>value);
  const availableAmenities=amenities.filter(([, ,column])=>row[column]);
  return <>
-   {status&&status!=='已確認'&&<p className="stay-meta"><strong>住宿狀態：{status}</strong></p>}
+   {showPhoto&&<TripPhoto ownerId={row[22]}/>}
+   <TimelineStatus status={status}/>
    {meals&&<p className="stay-meta">{meals}</p>}
    {guests.length>0&&<p className="stay-meta">入住旅客 · {guests.join('、')}</p>}
    {(details.length>0||availableAmenities.length>0)&&<Amenities className="stay-details">{foldAmenities&&<summary>住宿詳情</summary>}
     {details.length>0&&<dl>{details.map(([label,value])=><div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>}
     {availableAmenities.length>0&&<ul className="stay-amenities">{availableAmenities.map(([Icon,label,i])=><li key={label}><Icon size={17} aria-hidden="true"/><span>{label} · {facility(row[i].split('\n')[0])}</span></li>)}</ul>}
    </Amenities>}
-   <a className="stay-map" href={mapLink(map,address||ja||name)}><MapPin size={16} aria-hidden="true"/>Google Maps</a>
+   <a className="stay-map" href={mapLink(map,address||ja||zh||en)}><MapPin size={16} aria-hidden="true"/>Google Maps</a>
  </>;
 }

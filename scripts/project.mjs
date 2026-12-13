@@ -70,7 +70,7 @@ export function project(workbook) {
     .map(row => String(row[travelerHeaders.indexOf(travelerField)] ?? '').trim())
     .filter(Boolean);
   const namesById=new Map(publicTravelers.map(row=>[row[travelerHeaders.indexOf('旅客ID')],row[travelerHeaders.indexOf(travelerField)]]));
-  return Object.fromEntries(Object.entries(schema).map(([page, tabs]) => [page, tabs.flatMap(([tab, id, list]) => {
+  const publicData=Object.fromEntries(Object.entries(schema).map(([page, tabs]) => [page, tabs.flatMap(([tab, id, list]) => {
     const [headers, ...rows] = workbook[tab] ?? [];
     const fields = list.match(/Google Maps|[^ ]+/g);
     if (!headers || [id, '公開範圍', ...fields].some(key => headers.filter(h => h === key).length !== 1)) {
@@ -119,6 +119,8 @@ export function project(workbook) {
         if(pendingGuests.length)eventMeta.pendingGuests=pendingGuests;
         const publicNote=String(row[headers.indexOf('公開補充')]??'').trim();
         if(publicNote)eventMeta.publicNote=publicNote;
+        const statusReason=String(row[headers.indexOf('公開待確認事項')]??'').trim();
+        if(statusReason)eventMeta.statusReason=statusReason;
         eventMeta.foodId=String(row[headers.indexOf('美食ID')]??'').trim()||undefined;
         eventMeta.stayId=String(row[headers.indexOf('住宿ID')]??'').trim()||undefined;
         eventMeta.transportId=String(row[headers.indexOf('交通ID')]??'').trim()||undefined;
@@ -144,6 +146,7 @@ export function project(workbook) {
       }
       if(page==='11'&&row[headers.indexOf(id)]!=='SH001')return [];
       if(page==='12'&&row[headers.indexOf(id)]!=='LC022')return [];
+      if(page==='12')values.push(row[headers.indexOf(id)]);
       if(page==='8'&&values[0]==='D02'&&values[2]==='青森市（Plan B）'){
         const fields=['午餐營業','午餐預算','午餐亮點','午餐推薦料理'];
         values.push(Object.fromEntries(fields.map(field=>[field,String(row[headers.indexOf(field)]??'').trim()])));
@@ -153,21 +156,64 @@ export function project(workbook) {
         values.push({travelers,bookingNote:String(row[headers.indexOf('晚餐備註')]??'').trim()||undefined});
       }
       if(page==='4'){
-        const fields=['類型','特色','歷史文化','Highlights','停留分鐘','營業時間','門票','預約需求','官方連結','Google Maps','照片','照片來源','照片署名','冬季注意事項','集合位置','裝備提醒'];
+        const fields=['類型','特色','歷史文化','Highlights','停留分鐘','營業時間','門票','預約需求','官方連結','Google Maps','冬季注意事項','集合位置','裝備提醒'];
         values.push({id:row[headers.indexOf(id)],...Object.fromEntries(fields.map(field=>[field,String(row[headers.indexOf(field)]??'').trim()]))});
       }
       if (page === '5') {
         values.push(row[headers.indexOf(id)]);
-        if(values[14]==='青森晚餐提案'||values[14].startsWith('八戶午餐・')||values[14].startsWith('青森午餐・')||values[5]==='2026-12-27'){
-          const fields=['Tabelog評價','價格區間','訂位方式','價位星級','特色標籤','亮點','食べログ連結','吸菸資訊','快速選擇'];
-          if(values[14].startsWith('八戶午餐・'))fields.push('料理照片');
-          values.push(Object.fromEntries(fields.map(field=>[field,String(row[headers.indexOf(field)]??'').trim()])));
-        }
+        const fields=['Tabelog評價','價格區間','訂位方式','價位星級','特色標籤','亮點','食べログ連結','吸菸資訊','快速選擇'];
+        values.push(Object.fromEntries(fields.map(field=>[field,String(row[headers.indexOf(field)]??'').trim()])));
       }
       if (page === '7' || page === '9') values.push(row[headers.indexOf(id)]);
       return [values];
     });
   })]));
+  publicData[13]=projectImageIndex(workbook['14 圖片索引'],publicData);
+  return publicData;
+}
+
+function imageUrl(value){
+  if(/^\/(?!\/)[a-z0-9/_-]+\.(webp|png|jpe?g|avif)$/i.test(value))return value;
+  try{
+    const url=new URL(value);
+    if(url.protocol==='https:'&&!url.username&&!url.password)return url.href;
+  }catch{}
+  return '';
+}
+
+export function projectImageIndex(tab,publicData){
+  const [headers=[],...rows]=tab??[];
+  if(!headers.length)return {};
+  const fields=['image_key','owner_id','用途','目前網址','自訂網址','位置','狀態','公開範圍'];
+  if(fields.some(field=>headers.filter(header=>header===field).length!==1))throw new Error('Unexpected columns: 14 圖片索引');
+  const owners=new Set([
+    ...publicData[3].map(row=>row[22]),
+    ...publicData[4].map(row=>row[4]?.id),
+    ...publicData[5].map(row=>row[15]),
+    ...publicData[12].map(row=>row[3]),
+  ].filter(Boolean));
+  const index={};
+  const imageKeys=new Set();
+  for(const row of rows){
+    const get=field=>String(row[headers.indexOf(field)]??'').trim();
+    const owner=get('owner_id');
+    const purpose=get('用途');
+    const status=get('狀態');
+    if(get('公開範圍')!=='公開'||!owners.has(owner)||!['料理照','代表照'].includes(purpose))continue;
+    if(!['已查核','來源待確認','待補'].includes(status))continue;
+    const key=get('image_key');
+    if(!key||imageKeys.has(key)||index[owner]?.[purpose])throw new Error('Duplicate approved image: '+owner+' '+purpose);
+    imageKeys.add(key);
+    const src=status==='已查核'||status==='待補'?imageUrl(get('自訂網址')||get('目前網址')):'';
+    const source=imageUrl(get('圖片來源'));
+    if(!src&&!source)continue;
+    index[owner]??={};
+    index[owner][purpose]={
+      src,source,alt:get('Alt Text'),credit:get('圖片署名'),
+      license:get('授權資訊'),licenseUrl:imageUrl(get('授權連結')),
+    };
+  }
+  return index;
 }
 
 const safeNames = {

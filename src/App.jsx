@@ -6,6 +6,8 @@ import {TimelineStay,TimelineTransport} from './TimelineTravel.jsx';
 import {TimelineDetailMemory} from './TimelineDetail.jsx';
 import TripNavigation,{DateNavigation,TravelerPicker} from './TripNavigation.jsx';
 import PrepChecklist from './PrepChecklist.jsx';
+import TimelineStatus,{isCancelled} from './TimelineStatus.jsx';
+import TripPhoto,{TripPhotoProvider} from './TripPhoto.jsx';
 import React,{useEffect,useLayoutEffect,useRef,useState} from 'react';
 import {CalendarDays,ChevronRight,Hotel,Info,List,Train} from 'lucide-react';
 
@@ -186,8 +188,9 @@ export default function App(){
  }
  const d=days[day];
  const rows=key=>data?.[key]??[];
- const events=date=>rows(1).filter(r=>r[0]===date);
- const stays=date=>rows(3).filter(r=>r[0]&&r[1]&&r[0]<=date&&date<r[1]);
+ const events=date=>rows(1).filter(r=>r[0]===date&&!isCancelled(r[5]));
+ const stays=date=>rows(3).filter(r=>!isCancelled(r[5])&&r[0]&&r[1]&&r[0]<=date&&date<r[1]);
+ const images=data?.['13'];
  const roster=new Map(rows(9).map(([name,id])=>[id,name]));
  const dayOneRoutes=dayOneGroups.map(([key,ids,fallback])=>{
    const names=ids.map(id=>roster.get(id)).filter(Boolean);
@@ -223,7 +226,7 @@ export default function App(){
  const visibleStays=stays(d.date).filter(row=>traveler==='all'||row[21]?.includes(roster.get(traveler)));
  const topStays=visibleStays.filter(stay=>!visibleEvents.some(row=>stayForEvent(row)===stay));
  const appleCandidates=rows(5).filter(isAppleCandidate);
- const meals=rows(5).filter(r=>!isAppleCandidate(r)&&!isDinnerCandidate(r)&&!isLunchCandidate(r)&&[d.date,dateText(d.date),dateText(d.date).replace(/^0/,'')].includes(r[5]));
+ const meals=rows(5).filter(r=>!isCancelled(r[4])&&!isAppleCandidate(r)&&!isDinnerCandidate(r)&&!isLunchCandidate(r)&&[d.date,dateText(d.date),dateText(d.date).replace(/^0/,'')].includes(r[5]));
  const plannedMeals=rows(8).filter(r=>r[0]==='D'+number(day));
  const lunchOverride=plannedMeals.find(r=>r[3]==='F014')?.[5];
  const osanai=rows(5).find(r=>r[15]==='F014');
@@ -237,30 +240,31 @@ export default function App(){
    aomoriLunch.unshift(lunch);
  }
  const cityDesserts=appleCandidates.filter(row=>row[14]==='青森站・新町・海邊');
- const findFood=id=>rows(5).find(row=>row[15]===id);
- const itineraryLunch=day===3?dailyEvents.filter(row=>row[6]?.foodId).map(event=>({row:findFood(event[6].foodId),status:event[5]})).filter(item=>item.row):[];
- const groupDinners=plannedMeals.filter(row=>row[1]==='晚餐'&&row[5]?.travelers&&(traveler==='all'||row[5].travelers.includes(roster.get(traveler)))).map(row=>({row:findFood(row[3]),travelers:row[5].travelers,status:row[4],bookingNote:row[5].bookingNote})).filter(item=>item.row);
+ const findFood=id=>rows(5).find(row=>row[15]===id&&!isCancelled(row[4]));
+ const itineraryLunch=day===3?visibleEvents.filter(row=>row[6]?.foodId).map(event=>({row:findFood(event[6].foodId),status:event[5]})).filter(item=>item.row):[];
+ const groupDinners=plannedMeals.filter(row=>row[1]==='晚餐'&&!isCancelled(row[4])&&row[5]?.travelers&&(traveler==='all'||row[5].travelers.includes(roster.get(traveler)))).map(row=>({row:findFood(row[3]),travelers:row[5].travelers,status:row[4],bookingNote:row[5].bookingNote})).filter(item=>item.row);
  const empty=failed?'暫時無法讀取行程':data?'目前沒有可共用的資料':'讀取行程中…';
  const dinnerFoods=rows(5).filter(isDinnerCandidate);
  const extraMeals=meals.filter(row=>!itineraryLunch.some(item=>item.row[15]===row[15])&&!plannedMeals.some(item=>item[3]===row[15]));
  function renderEventExtras(row){
    const meta=row[6]??{};
    const id=meta.id;
-   const linked=(meta.spotIds??[]).map(key=>spotById.get(key)).filter(Boolean);
+   const linked=(meta.spotIds??[]).map(key=>spotById.get(key)).filter(spot=>spot&&!isCancelled(spot[3]));
    const fallback=linked.length?null:rows(4).find(spot=>row[3]?.includes(spot[0]));
    const hasDesserts=id==='I006'||id==='I008'||id==='I058';
    const hasDinner=id==='I009'||(id==='I007'&&traveler==='all');
    const kind=/午餐/.test(row[3])?'午餐':/晚餐/.test(row[3])?'晚餐':/下午茶/.test(row[3])?'下午茶':null;
    const generic=kind&&visibleEvents.find(item=>item[6]?.meal&&item[3].includes(kind))===row?extraMeals.filter(item=>item[6]===kind):[];
    const stay=stayForEvent(row);
+   const linkedFood=findFood(meta.foodId);
    return <>
-    {(linked.length?linked:fallback?[fallback]:[]).map(spot=><AttractionDetail key={spot[4]?.id??spot[0]} spot={spot} day={dayId} eventSuffix={id==='I085'?id:undefined} fallbackSpot={day===4?spotById.get('A016'):undefined}/>)}
+    {(linked.length?linked:fallback?[fallback]:[]).map(spot=><AttractionDetail key={spot[4]?.id??spot[0]} spot={spot} day={dayId} eventSuffix={id==='I085'?id:undefined}/>)}
     {hasDesserts&&<FoodGuide foods={id==='I058'?cityDesserts:appleCandidates} apple shared={id==='I058'}/>}
     {hasDesserts&&<SharedShopping spot={sharedMarket} shopping={rows(11)} culture={rows(12)} id={`${dayId}-shopping`}/>}
     {hasDinner&&<DinnerGuide foods={dinnerFoods}/>}
     {(id==='I067'||id==='I014')&&<AomoriLunchGuide foods={aomoriLunch} plan={plan}/>}
     {id==='I017'&&<LunchGuide foods={lunchCandidates}/>}
-    {meta.foodId&&day===3&&<ItineraryDining id="day-04-lunch" title="司バ拉焼き大衆食堂・用餐與訂位" options={itineraryLunch}/>}
+    {linkedFood&&id!=='I067'&&<ItineraryDining id={day===3?"day-04-lunch":`${dayId}-meal-${id}`} title={`${linkedFood[0]}・用餐資訊`} options={[{row:linkedFood}]}/>}
     {(id==='I022'||id==='I027')&&<ItineraryDining id={`${dayId}-dinner`} title="奧入瀨溪流酒店晚餐" options={groupDinners}/>}
     {generic.length>0&&<FoodGuide foods={generic} title={`${kind}選擇`}/>}
     {stay&&<TimelineStay stay={stay} eventId={id}/>}
@@ -269,34 +273,44 @@ export default function App(){
  }
  function renderTimeline(items){
    return <ol className="timeline">{items.map((r,i)=>{
-     const {id,end,minutes,durationNote,driving,meal,plan:eventPlan,guests,pendingGuests,publicNote}=r[6]??{};
+     const {id,end,minutes,durationNote,driving,plan:eventPlan,guests,pendingGuests,publicNote,statusReason,spotIds}=r[6]??{};
      const sharedTimes=r[1].split('（B）／');
      const time=sharedTimes.length===2?(plan==='A'?sharedTimes[1].replace(/（A）$/,''):sharedTimes[0]):r[1];
-     const status=eventPlan&&(['暫定','已確認'].includes(r[5])||(r[5]==='候選'&&!meal))?'':r[5];
-     const showGroups=day===4&&guests?.length>0;
-     const eventDetail=[r[4],!showGroups&&status].filter(Boolean).join(' · ');
+     const status=r[5];
+     const reason=statusReason;
      const namesFor=ids=>ids?.map(key=>roster.get(key)).filter(Boolean).join('、');
-     const booked=status==='已預約'?`已預約 ${guests?.length??0} 人`:status;
+     const participants=namesFor(guests);
+     const showParticipants=participants&&isForTraveler(guests);
+     const pendingNames=pendingGuests?.length&&isForTraveler(pendingGuests)?namesFor(pendingGuests):'';
+     const practical=(spotIds??[]).map(key=>spotById.get(key)?.[4]).filter(Boolean);
+     const meeting=practical.length===1?practical[0]['集合位置']:'';
+     const statusForViewer=!guests?.length||showParticipants;
+     const scopedBooking=status==='已預約'&&Boolean(pendingGuests?.length);
+     const foodOptions=id==='I009'?dinnerFoods:id==='I006'?appleCandidates:id==='I067'||id==='I014'?aomoriLunch:id==='I017'?lunchCandidates:[];
+     const displayStatus=foodOptions.length>1&&status==='暫定'?'候選':status;
+     const title=r[3]?.replace(/(?:[｜・ ]+)?餐廳待選$|(午餐|晚餐)待定$/,'$1');
+     const subline=r[4]&&r[4]!==title?r[4]:'';
      return <li key={id??i}>
       <span className="event-time">
        {time||'時間未定'}{end&&<small>→ {end}</small>}
        {(minutes||durationNote)&&<span className="event-duration">{minutes?formatDuration(minutes):null}{minutes&&durationNote?'\n':null}{durationNote}</span>}
       </span>
-      <div>
-       <h3>{driving&&<span className="driving-icon" role="img" aria-label="開車">🚗</span>}{r[3]}</h3>
-       {eventDetail&&<p>{eventDetail}</p>}
-       {showGroups&&<div className="event-participants">
-        {isForTraveler(guests)&&<p><strong>{namesFor(guests)}</strong> · {booked}</p>}
-        {pendingGuests?.length>0&&isForTraveler(pendingGuests)&&<p className="event-pending"><strong>{namesFor(pendingGuests)}</strong> · 參加待確認</p>}
+      <div className="event-copy">
+       <h3>{driving&&<span className="driving-icon" role="img" aria-label="開車">🚗</span>}{title}{statusForViewer&&!scopedBooking&&<TimelineStatus status={displayStatus} reason={reason} provisional={!eventPlan}/>}</h3>
+       {subline&&<p>{subline}</p>}
+       {(showParticipants||pendingNames)&&<div className="event-participants">
+        {showParticipants&&<p><strong>{participants}</strong>{scopedBooking&&<TimelineStatus status={status}/>}</p>}
+        {pendingNames&&<p><strong>{pendingNames}</strong><TimelineStatus reason="參加待確認"/></p>}
        </div>}
-       {publicNote&&<p className="event-note">{publicNote}</p>}
-       {renderEventExtras(r)}
+       {meeting&&<p className="event-note">集合 · {meeting}</p>}
+       {publicNote&&publicNote.replace(/[。；]$/,'')!==reason&&<p className="event-note">{publicNote}</p>}
       </div>
+      <div className="event-extras">{renderEventExtras(r)}</div>
      </li>;
    })}</ol>;
  }
  const dateNavigation=(tab==='daily'||tab==='food')&&<DateNavigation days={days} day={day} selectDay={selectDay} roster={roster} traveler={traveler} chooseTraveler={chooseTraveler}/>;
- return <TimelineDetailMemory scope={`${tab}:${day}:${day===1?plan:day===0?activeRoute:''}`}>
+ return <TripPhotoProvider index={images}><TimelineDetailMemory scope={`${tab}:${day}:${day===1?plan:day===0?activeRoute:''}`}>
  <div className={`journal${dateNavigation?' has-date-navigation':''}`}>
  {tab==='summary'?<header className="cover">
    <p className="series">Chill Vibe Travel Journal</p>
@@ -379,9 +393,9 @@ export default function App(){
    <h1>旅遊資訊</h1>
    <button className="more-transport" type="button" onClick={()=>navigate('transport')}>交通指南</button>
    <SharedShopping spot={sharedMarket} shopping={rows(11)} culture={rows(12)}/>
-   {rows(12).length>0&&<details className="appendix"><summary>地方文化</summary><ul>{rows(12).map(([name,detail,url])=><li key={name}>{name}・{detail}{url&&<> · <a href={url}>來源資訊</a></>}</li>)}</ul></details>}
+   {rows(12).length>0&&<details className="appendix"><summary>地方文化</summary><ul>{rows(12).map(([name,detail,url,id])=><li className="culture-entry" key={name}><TripPhoto ownerId={id}/><div><strong>{name}</strong><p>{detail}</p>{url&&<a href={url}>來源資訊</a>}</div></li>)}</ul></details>}
    {[[4,'景點'],[6,'冬季自駕']].map(([key,label])=><details className="appendix" key={key}>
-    <summary>{label}</summary>{rows(key).length?<ul>{rows(key).map((r,i)=><li key={i}>{(key===4?r.slice(0,4):r).filter(Boolean).join(' · ')}</li>)}</ul>:<p>{empty}</p>}
+    <summary>{label}</summary>{rows(key).length?(key===4?rows(key).filter(row=>!isCancelled(row[3])).map(spot=><AttractionDetail key={spot[4]?.id??spot[0]} spot={spot} day="guide" showStatus/>):<ul>{rows(key).map((r,i)=><li key={i}>{r.filter(Boolean).join(' · ')}</li>)}</ul>):<p>{empty}</p>}
    </details>)}
    <PrepChecklist items={rows(7)} empty={empty}/>
    <section className="appendix travel-links"><h2>交通與天候</h2>
@@ -392,5 +406,5 @@ export default function App(){
  </section>}
  {(tab==='transport')&&<><h2>{tab==='hotels'?'住宿':'交通'}</h2>{rows(tab==='hotels'?3:2).length?rows(tab==='hotels'?3:2).map((r,i)=><details className="appendix" key={i}><summary>{r.slice(0,3).filter(Boolean).join(' · ')}</summary><p>{r.slice(3,9).filter(Boolean).join(' · ')}</p></details>):<p>{empty}</p>}</>}
  </main>
- </div></TimelineDetailMemory>;
+ </div></TimelineDetailMemory></TripPhotoProvider>;
 }

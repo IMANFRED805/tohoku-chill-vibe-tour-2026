@@ -5,7 +5,7 @@ import {StayInfo} from './StayGuide.jsx';
 export function TimelineStay({stay,eventId}){
  const name=stay[3]||stay[4]||stay[6];
  const timing=[stay[9]&&`入住 ${stay[9]}`,stay[10]&&`退房 ${stay[10]}`].filter(Boolean).join(' · ');
- return <TimelineDetail stateKey={`hotel-${eventId}`} title={name} summary={timing}><StayInfo row={stay}/></TimelineDetail>;
+ return <TimelineDetail stateKey={`hotel-${eventId}`} title={name} summary={timing}><StayInfo row={stay} showPhoto/></TimelineDetail>;
 }
 
 export function TimelineTransport({eventId,transport,options,transfer,formatDuration}){

@@ -244,7 +244,8 @@
         "kind": "活動",
         "stayId": "H003",
         "end": "",
-        "plan": "A"
+        "plan": "A",
+        "statusReason": "行李寄放待確認"
       }
     ],
     [
@@ -263,7 +264,8 @@
         "kind": "景點",
         "stayId": "H003",
         "end": "",
-        "plan": "B"
+        "plan": "B",
+        "statusReason": "行李寄放待確認"
       }
     ],
     [
@@ -281,7 +283,8 @@
         "stayId": "H003",
         "transportId": "T010",
         "end": "10:45",
-        "plan": "A"
+        "plan": "A",
+        "statusReason": "巴士預約待確認"
       }
     ],
     [
@@ -300,7 +303,8 @@
         "stayId": "H003",
         "transportId": "T011",
         "end": "",
-        "plan": "A"
+        "plan": "A",
+        "statusReason": "自駕抵達時間待確認"
       }
     ],
     [
@@ -858,7 +862,8 @@
         "meal": true,
         "id": "I022",
         "kind": "餐飲",
-        "stayId": "H004"
+        "stayId": "H004",
+        "statusReason": "晚餐時間待確認"
       }
     ],
     [
@@ -903,7 +908,8 @@
           "P003",
           "P004"
         ],
-        "stayId": "H004"
+        "stayId": "H004",
+        "statusReason": "早餐時間待確認"
       }
     ],
     [
@@ -1008,7 +1014,8 @@
         ],
         "publicNote": "完整預約資訊待確認。",
         "stayId": "H004",
-        "end": "15:30"
+        "end": "15:30",
+        "statusReason": "完整預約資訊待確認"
       }
     ],
     [
@@ -1037,7 +1044,8 @@
         "meal": true,
         "id": "I027",
         "kind": "餐飲",
-        "stayId": "H004"
+        "stayId": "H004",
+        "statusReason": "晚餐時間待確認"
       }
     ],
     [
@@ -1119,7 +1127,8 @@
       {
         "id": "I030",
         "kind": "餐飲",
-        "meal": true
+        "meal": true,
+        "statusReason": "午餐安排待確認"
       }
     ],
     [
@@ -1186,7 +1195,8 @@
       {
         "id": "I035",
         "kind": "餐飲",
-        "meal": true
+        "meal": true,
+        "statusReason": "午餐安排待確認"
       }
     ],
     [
@@ -1211,7 +1221,8 @@
       {
         "id": "I037",
         "kind": "餐飲",
-        "meal": true
+        "meal": true,
+        "statusReason": "是否自煮待確認"
       }
     ],
     [
@@ -1237,7 +1248,8 @@
       {
         "id": "I039",
         "kind": "餐飲",
-        "meal": true
+        "meal": true,
+        "statusReason": "午餐安排待確認"
       }
     ],
     [
@@ -1305,7 +1317,8 @@
       {
         "id": "I044",
         "kind": "餐飲",
-        "meal": true
+        "meal": true,
+        "statusReason": "午餐安排待確認"
       }
     ],
     [
@@ -1395,7 +1408,8 @@
       {
         "id": "I050",
         "kind": "餐飲",
-        "meal": true
+        "meal": true,
+        "statusReason": "晚餐安排待確認"
       }
     ],
     [
@@ -1421,7 +1435,8 @@
       {
         "id": "I052",
         "kind": "餐飲",
-        "meal": true
+        "meal": true,
+        "statusReason": "午餐安排待確認"
       }
     ],
     [
@@ -1434,7 +1449,8 @@
       {
         "id": "I053",
         "kind": "餐飲",
-        "meal": true
+        "meal": true,
+        "statusReason": "晚餐安排待確認"
       }
     ],
     [
@@ -1925,8 +1941,6 @@
         "預約需求": "",
         "官方連結": "",
         "Google Maps": "",
-        "照片": "",
-        "照片來源": "",
         "冬季注意事項": ""
       }
     ],
@@ -1947,8 +1961,6 @@
         "預約需求": "",
         "官方連結": "",
         "Google Maps": "",
-        "照片": "",
-        "照片來源": "",
         "冬季注意事項": ""
       }
     ],
@@ -1969,8 +1981,6 @@
         "預約需求": "",
         "官方連結": "",
         "Google Maps": "",
-        "照片": "",
-        "照片來源": "",
         "冬季注意事項": ""
       }
     ],
@@ -1991,8 +2001,6 @@
         "預約需求": "山麓站現場購票。",
         "官方連結": "https://hakkoda-ropeway.jp/fare_time/",
         "Google Maps": "https://www.google.com/maps/search/?api=1&query=%E5%85%AB%E7%94%B2%E7%94%B0%E5%B1%B1%E7%BA%9C%E8%BB%8A%20%E9%9D%92%E6%A3%AE",
-        "照片": "https://aomori-tourism.com/lsc/api/photo/?src=32",
-        "照片來源": "https://aomori-tourism.com/photos/detail_32.html",
         "冬季注意事項": "強風或惡劣天候可停駛。樹冰主要觀賞期約 1–2 月，12 月底可能仍在形成。山頂一般遊步道因積雪封閉，本次不走雪地登山路線。"
       }
     ],
@@ -2013,8 +2021,6 @@
         "預約需求": "一般參拜免預約",
         "官方連結": "https://visithachinohe.com/spot/kabushima-jinja/",
         "Google Maps": "https://www.google.com/maps/search/?api=1&query=%E8%95%AA%E5%B6%8B%E7%A5%9E%E7%A4%BE%20%E9%9D%92%E6%A3%AE%E7%9C%8C%E5%85%AB%E6%88%B8%E5%B8%82%E9%AE%AB%E7%94%BA%E9%AE%AB56-2",
-        "照片": "https://aomori-tourism.com/lsc/api/photo/?src=5044",
-        "照片來源": "https://aomori-tourism.com/photos/detail_5044.html",
         "冬季注意事項": "階梯和參道可能有積雪或薄冰，海風強時可縮短停留。"
       }
     ],
@@ -2035,8 +2041,6 @@
         "預約需求": "一般參觀免預約",
         "官方連結": "https://visithachinohe.com/spot/ashigezaki-tenbodai/",
         "Google Maps": "https://www.google.com/maps/search/?api=1&query=%E8%91%A6%E6%AF%9B%E5%B4%8E%E5%B1%95%E6%9C%9B%E5%8F%B0%20%E9%9D%92%E6%A3%AE%E7%9C%8C%E5%85%AB%E6%88%B8%E5%B8%82",
-        "照片": "https://aomori-tourism.com/lsc/api/photo/?src=5010",
-        "照片來源": "https://aomori-tourism.com/photos/detail_5010.html",
         "冬季注意事項": "岬角沒有遮蔽物，強風或結冰時直接略過。"
       }
     ],
@@ -2057,9 +2061,6 @@
         "預約需求": "",
         "官方連結": "https://towadaartcenter.com/overview/",
         "Google Maps": "https://www.google.com/maps/search/?api=1&query=%E5%8D%81%E5%92%8C%E7%94%B0%E5%B8%82%E7%8F%BE%E4%BB%A3%E7%BE%8E%E8%A1%93%E9%A4%A8%20%E9%9D%92%E6%A3%AE%E7%9C%8C%E5%8D%81%E5%92%8C%E7%94%B0%E5%B8%82%E8%A5%BF%E4%BA%8C%E7%95%AA%E7%94%BA10-9",
-        "照片": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/090315%E5%8D%81%E5%92%8C%E7%94%B0%E5%B8%82%E7%8F%BE%E4%BB%A3%E7%BE%8E%E8%A1%93%E9%A4%A8_-_panoramio.jpg/960px-090315%E5%8D%81%E5%92%8C%E7%94%B0%E5%B8%82%E7%8F%BE%E4%BB%A3%E7%BE%8E%E8%A1%93%E9%A4%A8_-_panoramio.jpg",
-        "照片來源": "https://commons.wikimedia.org/wiki/File:090315%E5%8D%81%E5%92%8C%E7%94%B0%E5%B8%82%E7%8F%BE%E4%BB%A3%E7%BE%8E%E8%A1%93%E9%A4%A8_-_panoramio.jpg",
-        "照片署名": "re-kuma／Wikimedia Commons · CC BY 3.0（網頁裁切）",
         "冬季注意事項": "官廳街和藝術廣場遇積雪結冰可縮短戶外停留。一般開車可用西二番町停車場，付費入館者可領免費停車券。"
       }
     ],
@@ -2080,8 +2081,6 @@
         "預約需求": "一般參觀免預約",
         "官方連結": "https://visithachinohe.com/spot/tanesashikaigan/",
         "Google Maps": "https://www.google.com/maps/search/?api=1&query=%E7%A8%AE%E5%B7%AE%E5%A4%A9%E7%84%B6%E8%8A%9D%E7%94%9F%E5%9C%B0%20%E9%9D%92%E6%A3%AE%E7%9C%8C%E5%85%AB%E6%88%B8%E5%B8%82",
-        "照片": "https://aomori-tourism.com/lsc/api/photo/?src=5011",
-        "照片來源": "https://aomori-tourism.com/photos/detail_5011.html",
         "冬季注意事項": "本次以短暫下車看風景為主。草坡或步道積雪結冰時，停留在容易通行的範圍。"
       }
     ],
@@ -2102,8 +2101,6 @@
         "預約需求": "限住客，須預約。入場出示座位預約資訊。",
         "官方連結": "https://hoshinoresorts.com/ja/hotels/aomoriya/activities/1398/",
         "Google Maps": "https://www.google.com/maps/search/?api=1&query=%E9%9D%92%E6%A3%AE%E5%B1%8B%20%E3%81%BF%E3%81%A1%E3%81%AE%E3%81%8F%E7%A5%AD%E3%82%8A%E3%82%84%20%E9%9D%92%E6%A3%AE%E7%9C%8C%E4%B8%89%E6%B2%A2%E5%B8%82%E5%8F%A4%E9%96%93%E6%9C%A8%E5%B1%B156",
-        "照片": "https://prcdn.freetls.fastly.net/release_image/33064/2416/33064-2416-0d8a7978f9415b31abf7000826fce724-3000x2001.jpg?auto=webp&bg-color=fff&fit=bounds&format=jpeg&height=1350&quality=85%2C65&width=1950",
-        "照片來源": "https://prtimes.jp/main/html/rd/p/000002416.000033064.html",
         "冬季注意事項": "室內演出。19:15 晚餐後預留前往劇場與入場的時間。"
       }
     ],
@@ -2124,8 +2121,6 @@
         "預約需求": "依活動而異，開放時間、費用與預約請查看青森屋官方介紹。",
         "官方連結": "https://hoshinoresorts.com/ja/hotels/aomoriya/activities/",
         "Google Maps": "https://www.google.com/maps/search/?api=1&query=%E9%9D%92%E6%A3%AE%E5%B1%8B%20by%20%E6%98%9F%E9%87%8E%E3%83%AA%E3%82%BE%E3%83%BC%E3%83%88%20%E4%B8%89%E6%B2%A2",
-        "照片": "",
-        "照片來源": "",
         "冬季注意事項": "館外活動依實際天氣與開放狀況調整。"
       }
     ],
@@ -2146,8 +2141,6 @@
         "預約需求": "一般參拜免預約。",
         "官方連結": "https://aomori-tourism.com/spot/detail_3470.html",
         "Google Maps": "https://www.google.com/maps/search/?api=1&query=%E5%96%84%E7%9F%A5%E9%B3%A5%E7%A5%9E%E7%A4%BE%20%E9%9D%92%E6%A3%AE",
-        "照片": "https://aomori-tourism.com/lsc/api/photo/?src=54",
-        "照片來源": "https://aomori-tourism.com/photos/detail_54.html",
         "冬季注意事項": "參道積雪時放慢腳步。"
       }
     ],
@@ -2168,8 +2161,6 @@
         "預約需求": "一般參拜免預約。",
         "官方連結": "https://hirotajinja.or.jp/",
         "Google Maps": "https://www.google.com/maps/search/?api=1&query=%E5%BB%A3%E7%94%B0%E7%A5%9E%E7%A4%BE%20%E9%9D%92%E6%A3%AE",
-        "照片": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Hirota-jinja%2C_ichinotorii.jpg/960px-Hirota-jinja%2C_ichinotorii.jpg",
-        "照片來源": "https://commons.wikimedia.org/wiki/File:Hirota-jinja,_ichinotorii.jpg",
         "冬季注意事項": "蘋果手水、限定授與品及庫存以當日為準。"
       }
     ],
@@ -2190,8 +2181,6 @@
         "預約需求": "一般個人參觀免預約，列為自由選配。",
         "官方連結": "https://www.nebuta.jp/warasse/",
         "Google Maps": "https://www.google.com/maps/search/?api=1&query=%E7%9D%A1%E9%AD%94%E4%B9%8B%E5%AE%B6%20WA-RASSE%20%E9%9D%92%E6%A3%AE",
-        "照片": "https://aomori-tourism.com/lsc/api/photo/?src=7345",
-        "照片來源": "https://aomori-tourism.com/photos/detail_7345.html",
         "冬季注意事項": "室內參觀，強風或下雪時可改選這站。"
       }
     ],
@@ -2212,8 +2201,6 @@
         "預約需求": "一般逛店免預約。",
         "官方連結": "https://afactory-abc.com/",
         "Google Maps": "https://www.google.com/maps/search/?api=1&query=A-FACTORY%20%E9%9D%92%E6%A3%AE",
-        "照片": "https://aomori-tourism.com/lsc/api/photo/?src=91",
-        "照片來源": "https://aomori-tourism.com/photos/detail_91.html",
         "冬季注意事項": "12/24、12/25 甜點供應與內用依各店。接近晚餐時間就外帶或略過採買。"
       }
     ],
@@ -2234,9 +2221,6 @@
         "預約需求": "",
         "官方連結": "https://hoshinoresorts.com/ja/hotels/oirasekeiryu/activities/14838/",
         "Google Maps": "https://maps.app.goo.gl/9cFpZKBVvxtMfDym9",
-        "照片": "https://prcdn.freetls.fastly.net/release_image/33064/854/33064-854-eddd9aa9bfd600581902580c939bd3b4-3900x2600.jpg?auto=webp&bg-color=fff&fit=bounds&format=jpeg&height=1350&quality=85%2C65&width=1950",
-        "照片來源": "https://prtimes.jp/main/html/rd/p/000000854.000033064.html",
-        "照片署名": "星野集團 · 冬季露台情境參考（往年）",
         "冬季注意事項": "遇風雪可能改到室內，實際依飯店安排。",
         "集合位置": "渓流テラス（溪流露台）",
         "裝備提醒": "保暖外套與鞋子；請穿外出鞋。"
@@ -2259,9 +2243,6 @@
         "預約需求": "",
         "官方連結": "https://hoshinoresorts.com/zh_tw/hotels/oirasekeiryu/activities/12986/",
         "Google Maps": "https://maps.app.goo.gl/9cFpZKBVvxtMfDym9",
-        "照片": "https://aomori-tourism.com/lsc/api/photo/?src=4022",
-        "照片來源": "https://aomori-tourism.com/tw/photos/detail_4022.html",
-        "照片署名": "青森縣觀光圖庫 · 奧入瀨溪流冬景",
         "冬季注意事項": "11:40 集合，依官方行程約 12:30 回飯店，實際以當天為準。",
         "集合位置": "渓流BASE-Counter（溪流 BASE 櫃台）",
         "裝備提醒": "保暖衣物、雪地鞋、手套與帽子。"
@@ -2284,9 +2265,6 @@
         "預約需求": "",
         "官方連結": "https://hoshinoresorts.com/ja/hotels/oirasekeiryu/activities/12977/",
         "Google Maps": "https://maps.app.goo.gl/9cFpZKBVvxtMfDym9",
-        "照片": "https://prcdn.freetls.fastly.net/release_image/33064/2375/33064-2375-9d9fcfa0ab489e9975578b1c98734765-3000x2000.jpg?auto=webp&bg-color=fff&fit=bounds&format=jpeg&height=1350&quality=85%2C65&width=1950",
-        "照片來源": "https://prtimes.jp/main/html/rd/p/000002375.000033064.html",
-        "照片署名": "星野集團 · 奧入瀨冬季雪鞋情境參考",
         "冬季注意事項": "13:50 集合，14:00 由飯店出發，約 16:00 返回。",
         "集合位置": "西館 2 樓 渓流-BASE",
         "裝備提醒": "保暖衣物、手套、帽子，視需要帶水。"
@@ -2309,9 +2287,6 @@
         "預約需求": "",
         "官方連結": "https://hoshinoresorts.com/ja/hotels/oirasekeiryu/activities/15410/",
         "Google Maps": "https://maps.app.goo.gl/9cFpZKBVvxtMfDym9",
-        "照片": "https://prcdn.freetls.fastly.net/release_image/33064/2378/33064-2378-54a656dd29a1b5726771c8a129f9bbbb-3900x2600.jpg?auto=webp&bg-color=fff&fit=bounds&format=jpeg&height=1350&quality=85%2C65&width=1950",
-        "照片來源": "https://prtimes.jp/main/html/rd/p/000002378.000033064.html",
-        "照片署名": "星野集團 · 冰瀑下午茶",
         "冬季注意事項": "風雪可能影響提供地點或內容。",
         "集合位置": "渓流テラス（溪流露台）",
         "裝備提醒": "穿保暖衣物前往露台。"
@@ -2334,9 +2309,6 @@
         "預約需求": "",
         "官方連結": "https://hoshinoresorts.com/ja/hotels/oirasekeiryu/activities/15457/",
         "Google Maps": "https://maps.app.goo.gl/9cFpZKBVvxtMfDym9",
-        "照片": "https://aomori-tourism.com/lsc/api/photo/?src=8720",
-        "照片來源": "https://aomori-tourism.com/tw/photos/detail_8720.html",
-        "照片署名": "青森縣觀光圖庫 · 冰瀑點燈",
         "冬季注意事項": "21:00 集合，依官方行程約 22:00 回飯店，實際以當天為準。",
         "集合位置": "西館 2 樓 渓流-BASE",
         "裝備提醒": "保暖外套與防寒鞋。"
@@ -2360,7 +2332,18 @@
       "https://macure.jp/post-819/",
       "新青森站 1F・あおもり旬味館",
       "新青森站",
-      "F001"
+      "F001",
+      {
+        "Tabelog評價": "",
+        "價格區間": "",
+        "訂位方式": "",
+        "價位星級": "",
+        "特色標籤": "",
+        "亮點": "",
+        "食べログ連結": "",
+        "吸菸資訊": "",
+        "快速選擇": ""
+      }
     ],
     [
       "仙台車站牛舌",
@@ -2378,7 +2361,18 @@
       "",
       "",
       "",
-      "F002"
+      "F002",
+      {
+        "Tabelog評價": "",
+        "價格區間": "",
+        "訂位方式": "",
+        "價位星級": "",
+        "特色標籤": "",
+        "亮點": "",
+        "食べログ連結": "",
+        "吸菸資訊": "",
+        "快速選擇": ""
+      }
     ],
     [
       "司バラ焼き大衆食堂",
@@ -2454,7 +2448,18 @@
       "https://retty.me/area/PRE02/ARE159/SUB15901/100000710755/",
       "青森市新町 1-13-21",
       "青森站・新町・海邊",
-      "F005"
+      "F005",
+      {
+        "Tabelog評價": "",
+        "價格區間": "",
+        "訂位方式": "",
+        "價位星級": "",
+        "特色標籤": "",
+        "亮點": "",
+        "食べログ連結": "",
+        "吸菸資訊": "",
+        "快速選擇": ""
+      }
     ],
     [
       "Sweets Factory pampam アスパム店",
@@ -2472,7 +2477,18 @@
       "https://www.aomori-kanko.or.jp/aspam/img/hours.pdf",
       "青森縣觀光物產館 ASPAM 1F",
       "青森站・新町・海邊",
-      "F006"
+      "F006",
+      {
+        "Tabelog評價": "",
+        "價格區間": "",
+        "訂位方式": "",
+        "價位星級": "",
+        "特色標籤": "",
+        "亮點": "",
+        "食べログ連結": "",
+        "吸菸資訊": "",
+        "快速選擇": ""
+      }
     ],
     [
       "アンジェリック 青森店（原店已歇業）",
@@ -2490,7 +2506,18 @@
       "https://tabelog.com/aomori/A0201/A020101/2014007/",
       "原店已歇業・新店在青森市堤町 1-11-9",
       "青森站・新町・海邊",
-      "F007"
+      "F007",
+      {
+        "Tabelog評價": "",
+        "價格區間": "",
+        "訂位方式": "",
+        "價位星級": "",
+        "特色標籤": "",
+        "亮點": "",
+        "食べログ連結": "",
+        "吸菸資訊": "",
+        "快速選擇": ""
+      }
     ],
     [
       "喫茶クレオパトラ",
@@ -2508,7 +2535,18 @@
       "https://www.ippinshinmachi.com/shop-info/cleopatra/",
       "青森市新町 2-8-4",
       "青森站・新町・海邊",
-      "F008"
+      "F008",
+      {
+        "Tabelog評價": "",
+        "價格區間": "",
+        "訂位方式": "",
+        "價位星級": "",
+        "特色標籤": "",
+        "亮點": "",
+        "食べログ連結": "",
+        "吸菸資訊": "",
+        "快速選擇": ""
+      }
     ],
     [
       "MACURE HOUSE A-FACTORY店（スキップエッグ）",
@@ -2526,7 +2564,18 @@
       "https://macurehouse.com/blogs/news/macure-house-a-factory",
       "青森站旁 A-FACTORY",
       "青森站・新町・海邊",
-      "F009"
+      "F009",
+      {
+        "Tabelog評價": "",
+        "價格區間": "",
+        "訂位方式": "",
+        "價位星級": "",
+        "特色標籤": "",
+        "亮點": "",
+        "食べログ連結": "",
+        "吸菸資訊": "",
+        "快速選擇": ""
+      }
     ],
     [
       "すし居酒屋 樽",
@@ -2728,8 +2777,7 @@
         "亮點": "蒜香醬油醃比目魚，拌入蛋黃，是陸奧湊最具代表性的海鮮丼之一。",
         "食べログ連結": "https://tabelog.com/aomori/A0203/A020301/2000865/",
         "吸菸資訊": "全席禁菸（食べログ列示）",
-        "快速選擇": "海港名物，可能提早售完",
-        "料理照片": "/hachinohe-lunch.webp#0"
+        "快速選擇": "海港名物，可能提早售完"
       }
     ],
     [
@@ -2758,8 +2806,7 @@
         "亮點": "魚店附設食堂。みなと食堂若已售完，可改到這裡試比目魚醃漬丼。",
         "食べログ連結": "https://tabelog.com/aomori/A0203/A020301/2012503/",
         "吸菸資訊": "全席禁菸（食べログ列示）",
-        "快速選擇": "港邊海鮮備案",
-        "料理照片": "/hachinohe-lunch.webp#1"
+        "快速選擇": "港邊海鮮備案"
       }
     ],
     [
@@ -2788,8 +2835,7 @@
         "亮點": "石臼自家磨粉。想吃熟食，或晚上已有海鮮自助餐時，鴨肉沾麵和現炸天婦羅都合適。",
         "食べログ連結": "https://tabelog.com/aomori/A0203/A020301/2007414/",
         "吸菸資訊": "全席禁菸（食べログ列示）",
-        "快速選擇": "熟食首選",
-        "料理照片": "/hachinohe-lunch.webp#2"
+        "快速選擇": "熟食首選"
       }
     ],
     [
@@ -2818,8 +2864,7 @@
         "亮點": "位於八戶市中心，方便選一份簡單的手打蕎麥麵，作為鶴よし的備案。",
         "食べログ連結": "https://tabelog.com/aomori/A0203/A020301/2000671/",
         "吸菸資訊": "全席禁菸（食べログ列示）",
-        "快速選擇": "市中心熟食備案",
-        "料理照片": "/hachinohe-lunch.webp#3"
+        "快速選擇": "市中心熟食備案"
       }
     ],
     [
@@ -2848,8 +2893,7 @@
         "亮點": "本八戶站一帶的日常蕎麥麵店，想吃簡單熟食時可選。",
         "食べログ連結": "https://tabelog.com/aomori/A0203/A020301/2005203/",
         "吸菸資訊": "全席禁菸（食べログ列示）",
-        "快速選擇": "本八戶熟食備案",
-        "料理照片": "/hachinohe-lunch.webp#4"
+        "快速選擇": "本八戶熟食備案"
       }
     ],
     [
@@ -2878,8 +2922,7 @@
         "亮點": "可以吃八戶仙貝湯再逛市場，適合天候不佳或想採買。市場有免費停車。",
         "食べログ連結": "https://tabelog.com/aomori/A0203/A020301/2000900/",
         "吸菸資訊": "全席禁菸（食べログ列示）",
-        "快速選擇": "下雪或採買備案",
-        "料理照片": "/hachinohe-lunch.webp#5"
+        "快速選擇": "下雪或採買備案"
       }
     ],
     [
@@ -3014,7 +3057,18 @@
       "https://www.a-okinaya.co.jp/shop/",
       "青森市新町 2-6-15",
       "青森站・新町・海邊",
-      "F026"
+      "F026",
+      {
+        "Tabelog評價": "",
+        "價格區間": "",
+        "訂位方式": "",
+        "價位星級": "",
+        "特色標籤": "",
+        "亮點": "",
+        "食べログ連結": "",
+        "吸菸資訊": "",
+        "快速選擇": ""
+      }
     ],
     [
       "Sonore 法餐",
@@ -3369,7 +3423,220 @@
     [
       "蘋果及蘋果甜點",
       "蘋果派、果汁、蘋果蛋糕",
-      "https://macurehouse.com/blogs/news/macure-house-a-factory"
+      "https://macurehouse.com/blogs/news/macure-house-a-factory",
+      "LC022"
     ]
-  ]
+  ],
+  "13": {
+    "A004": {
+      "代表照": {
+        "src": "https://aomori-tourism.com/lsc/api/photo/?src=32",
+        "source": "https://aomori-tourism.com/photos/detail_32.html",
+        "alt": "八甲田的冬季樹冰群",
+        "credit": "青森縣觀光圖庫",
+        "license": "Amazing AOMORI 圖庫使用條款",
+        "licenseUrl": "https://aomori-tourism.com/terms/index.html"
+      }
+    },
+    "A005": {
+      "代表照": {
+        "src": "https://aomori-tourism.com/lsc/api/photo/?src=5044",
+        "source": "https://aomori-tourism.com/photos/detail_5044.html",
+        "alt": "蕪嶋神社",
+        "credit": "青森縣觀光圖庫",
+        "license": "Amazing AOMORI 圖庫使用條款",
+        "licenseUrl": "https://aomori-tourism.com/terms/index.html"
+      }
+    },
+    "A006": {
+      "代表照": {
+        "src": "https://aomori-tourism.com/lsc/api/photo/?src=5010",
+        "source": "https://aomori-tourism.com/photos/detail_5010.html",
+        "alt": "葦毛崎展望台",
+        "credit": "青森縣觀光圖庫",
+        "license": "Amazing AOMORI 圖庫使用條款",
+        "licenseUrl": "https://aomori-tourism.com/terms/index.html"
+      }
+    },
+    "A007": {
+      "代表照": {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/090315%E5%8D%81%E5%92%8C%E7%94%B0%E5%B8%82%E7%8F%BE%E4%BB%A3%E7%BE%8E%E8%A1%93%E9%A4%A8_-_panoramio.jpg/960px-090315%E5%8D%81%E5%92%8C%E7%94%B0%E5%B8%82%E7%8F%BE%E4%BB%A3%E7%BE%8E%E8%A1%93%E9%A4%A8_-_panoramio.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:090315%E5%8D%81%E5%92%8C%E7%94%B0%E5%B8%82%E7%8F%BE%E4%BB%A3%E7%BE%8E%E8%A1%93%E9%A4%A8_-_panoramio.jpg",
+        "alt": "十和田市現代美術館",
+        "credit": "re-kuma／Wikimedia Commons · CC BY 3.0（網頁裁切）",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+      }
+    },
+    "A008": {
+      "代表照": {
+        "src": "https://aomori-tourism.com/lsc/api/photo/?src=5011",
+        "source": "https://aomori-tourism.com/photos/detail_5011.html",
+        "alt": "種差海岸",
+        "credit": "青森縣觀光圖庫",
+        "license": "Amazing AOMORI 圖庫使用條款",
+        "licenseUrl": "https://aomori-tourism.com/terms/index.html"
+      }
+    },
+    "A009": {
+      "代表照": {
+        "src": "",
+        "source": "https://prtimes.jp/main/html/rd/p/000002416.000033064.html",
+        "alt": "陸奧祭典表演",
+        "credit": "星野集團活動照片來源",
+        "license": "使用權待核實（保留來源連結）",
+        "licenseUrl": ""
+      }
+    },
+    "A011": {
+      "代表照": {
+        "src": "https://aomori-tourism.com/lsc/api/photo/?src=54",
+        "source": "https://aomori-tourism.com/photos/detail_54.html",
+        "alt": "善知鳥神社境內的龍神水",
+        "credit": "青森縣觀光圖庫",
+        "license": "Amazing AOMORI 圖庫使用條款",
+        "licenseUrl": "https://aomori-tourism.com/terms/index.html"
+      }
+    },
+    "A012": {
+      "代表照": {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Hirota-jinja%2C_ichinotorii.jpg/960px-Hirota-jinja%2C_ichinotorii.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Hirota-jinja,_ichinotorii.jpg",
+        "alt": "廣田神社第一座鳥居",
+        "credit": "Saigen Jiro／Wikimedia Commons",
+        "license": "CC0 1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+      }
+    },
+    "A013": {
+      "代表照": {
+        "src": "https://aomori-tourism.com/lsc/api/photo/?src=7345",
+        "source": "https://aomori-tourism.com/photos/detail_7345.html",
+        "alt": "睡魔之家 WA-RASSE",
+        "credit": "青森縣觀光圖庫",
+        "license": "Amazing AOMORI 圖庫使用條款",
+        "licenseUrl": "https://aomori-tourism.com/terms/index.html"
+      }
+    },
+    "A014": {
+      "代表照": {
+        "src": "https://aomori-tourism.com/lsc/api/photo/?src=91",
+        "source": "https://aomori-tourism.com/photos/detail_91.html",
+        "alt": "A-FACTORY",
+        "credit": "青森縣觀光圖庫",
+        "license": "Amazing AOMORI 圖庫使用條款",
+        "licenseUrl": "https://aomori-tourism.com/terms/index.html"
+      }
+    },
+    "A015": {
+      "代表照": {
+        "src": "",
+        "source": "https://prtimes.jp/main/html/rd/p/000000854.000033064.html",
+        "alt": "溪流露台早餐",
+        "credit": "星野集團 · 冬季露台情境參考（往年）",
+        "license": "使用權待核實（保留來源連結）",
+        "licenseUrl": ""
+      }
+    },
+    "A016": {
+      "代表照": {
+        "src": "https://aomori-tourism.com/lsc/api/photo/?src=4022",
+        "source": "https://aomori-tourism.com/tw/photos/detail_4022.html",
+        "alt": "奧入瀨溪流白天雪景",
+        "credit": "青森縣觀光圖庫 · 奧入瀨溪流冬景",
+        "license": "Amazing AOMORI 圖庫使用條款",
+        "licenseUrl": "https://aomori-tourism.com/terms/index.html"
+      }
+    },
+    "A017": {
+      "代表照": {
+        "src": "",
+        "source": "https://prtimes.jp/main/html/rd/p/000002375.000033064.html",
+        "alt": "蔦沼雪鞋漫步",
+        "credit": "星野集團 · 奧入瀨冬季雪鞋情境參考",
+        "license": "使用權待核實（保留來源連結）",
+        "licenseUrl": ""
+      }
+    },
+    "A018": {
+      "代表照": {
+        "src": "",
+        "source": "https://prtimes.jp/main/html/rd/p/000002378.000033064.html",
+        "alt": "冰瀑下午茶",
+        "credit": "星野集團 · 冰瀑下午茶",
+        "license": "使用權待核實（保留來源連結）",
+        "licenseUrl": ""
+      }
+    },
+    "A019": {
+      "代表照": {
+        "src": "https://aomori-tourism.com/lsc/api/photo/?src=8720",
+        "source": "https://aomori-tourism.com/tw/photos/detail_8720.html",
+        "alt": "夜間點燈的奧入瀨溪流冰瀑",
+        "credit": "青森縣觀光圖庫 · 冰瀑點燈",
+        "license": "Amazing AOMORI 圖庫使用條款",
+        "licenseUrl": "https://aomori-tourism.com/terms/index.html"
+      }
+    },
+    "H003": {
+      "代表照": {
+        "src": "/photos/H003.webp",
+        "source": "https://commons.wikimedia.org/wiki/File:151031_Hoshino_Resort_Aomoriya_Misawa_Aomori_pref_Japan02s.jpg",
+        "alt": "星野集團青森屋實景",
+        "credit": "663highland／Wikimedia Commons（縮圖）",
+        "license": "CC BY 2.5",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.5/"
+      }
+    },
+    "H004": {
+      "代表照": {
+        "src": "/photos/H004.webp",
+        "source": "https://commons.wikimedia.org/wiki/File:Oirase_Keiryu_Hotel_-_Oirase_Mountain_Stream_-_Towada%2C_Aomori_-_20170809_083532.jpg",
+        "alt": "奧入瀨溪流酒店實景",
+        "credit": "Daderot／Wikimedia Commons（縮圖）",
+        "license": "CC0 1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+      }
+    },
+    "F014": {
+      "料理照": {
+        "src": "/photos/F014.webp",
+        "source": "https://commons.wikimedia.org/wiki/File:%E8%B2%9D%E7%84%BC%E3%81%8D%E5%91%B3%E5%99%8C%E5%AE%9A%E9%A3%9F%EF%BC%88%E3%81%8A%E3%81%95%E3%81%AA%E3%81%84%E9%A3%9F%E5%A0%82%EF%BC%89.jpg",
+        "alt": "お食事処おさない的帆立貝燒味噌定食",
+        "credit": "くろふね／Wikimedia Commons（裁切與縮圖）",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    },
+    "F016": {
+      "料理照": {
+        "src": "/photos/F016.webp",
+        "source": "https://commons.wikimedia.org/wiki/File:%E5%B9%B3%E7%9B%AE%E6%BC%AC%E4%B8%BC%EF%BC%88%E3%81%BF%E3%81%AA%E3%81%A8%E9%A3%9F%E5%A0%82%EF%BC%89.jpg",
+        "alt": "みなと食堂的平目漬丼，醃比目魚與蛋黃",
+        "credit": "くろふね／Wikimedia Commons（裁切與縮圖）",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    },
+    "F022": {
+      "料理照": {
+        "src": "/photos/F022.webp",
+        "source": "https://commons.wikimedia.org/wiki/File:%E5%91%B3%E5%99%8C%E3%82%AB%E3%83%AC%E3%83%BC%E7%89%9B%E4%B9%B3%E3%83%A9%E3%83%BC%E3%83%A1%E3%83%B3%EF%BC%88%E5%91%B3%E3%81%AE%E6%9C%AD%E5%B9%8C%E5%A4%A7%E8%A5%BF%EF%BC%89.jpg",
+        "alt": "味の札幌 大西的味噌咖哩牛奶拉麵",
+        "credit": "くろふね／Wikimedia Commons（裁切與縮圖）",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    },
+    "F023": {
+      "料理照": {
+        "src": "/photos/F023.webp",
+        "source": "https://commons.wikimedia.org/wiki/File:%E3%83%81%E3%82%B1%E3%83%83%E3%83%881%E6%9E%9A_%E3%83%81%E3%82%B1%E3%83%83%E3%83%882%E6%9E%9A_(40635526630).jpg",
+        "alt": "旅客在青森魚菜センター自選配料的海鮮丼",
+        "credit": "bryan…／Wikimedia Commons（裁切與縮圖）",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/"
+      }
+    }
+  }
 }

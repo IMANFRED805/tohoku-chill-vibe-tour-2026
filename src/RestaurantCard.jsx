@@ -1,0 +1,45 @@
+import React from 'react';
+import TimelineDetail from './TimelineDetail.jsx';
+import TimelineStatus from './TimelineStatus.jsx';
+import TripPhoto from './TripPhoto.jsx';
+import {mapLink} from './StayGuide.jsx';
+
+export default function RestaurantCard({row,id,travelers=[],status,bookingNote,lunch=false}){
+ const [name,ja,area,type,,,,dishes,description,hours,holiday,map,official,address,,foodId,meta={}]=row;
+ const stars=Number(meta['價位星級']);
+ const price=meta['價格區間'];
+ const tabelog=meta['食べログ連結'];
+ const highlight=meta['亮點']||description?.split(/[。\n]/)[0]||dishes;
+ return <article className="restaurant-card" id={id} tabIndex={id?-1:undefined}>
+  <div className="restaurant-overview">
+   <TripPhoto ownerId={foodId} purpose="料理照" variant="food"/>
+   <div>
+    <h4>{name} <TimelineStatus status={status}/></h4>
+    {travelers.length>0&&<p className="restaurant-guests">{travelers.join('、')}</p>}
+    <p className="dinner-type">{[type,area||address].filter(Boolean).join(' · ')}</p>
+    <dl className="restaurant-ratings">
+     <div><dt>食べログ</dt><dd>{meta['Tabelog評價']||'待查'}</dd></div>
+     <div><dt>價位</dt><dd>{Number.isInteger(stars)&&stars>0&&stars<=5&&<span className="price-stars" aria-label={`價位等級 ${stars} / 5`}>{'★'.repeat(stars)+'☆'.repeat(5-stars)}</span>}{price&&<span>{price}{price.includes('食事券')?'':'／人'}</span>}{!price&&!stars&&'待查'}</dd></div>
+    </dl>
+    {highlight&&<p className="dinner-highlight">{highlight}</p>}
+   </div>
+  </div>
+  <TimelineDetail stateKey={id??`restaurant-${foodId}`} title="料理、營業與店家資訊" className="restaurant-more">
+   {ja&&ja!==name&&<p className="attraction-ja">{ja}</p>}
+   {description&&description!==highlight&&<p>{description}</p>}
+   {dishes&&<p><strong>推薦料理</strong> · {dishes}</p>}
+   {meta['特色標籤']&&<p>{meta['特色標籤']}</p>}
+   {hours&&<p><strong>營業時間</strong> · {hours}</p>}
+   {holiday&&<p>{holiday}</p>}
+   {meta['吸菸資訊']&&<p><strong>吸菸資訊</strong> · {meta['吸菸資訊']}</p>}
+   {meta['訂位方式']&&<p>{meta['訂位方式']}</p>}
+   {bookingNote&&<p>{bookingNote}</p>}
+   {address&&<p>{address}</p>}
+   <div className="dinner-links">
+    <a href={mapLink(map,`${ja||name} ${address||area}`)}>Google Maps</a>
+    {tabelog?.startsWith('https://')&&<a href={tabelog}>{official===tabelog?'食べログ（店家更新）':'食べログ'}</a>}
+    {official?.startsWith('https://')&&official!==tabelog&&<a href={official}>{lunch&&meta['特色標籤']==='公開店家介紹'?'店家介紹':official.includes('aomori-tourism.com')?'官方觀光介紹':'官方網站'}</a>}
+   </div>
+  </TimelineDetail>
+ </article>;
+}
