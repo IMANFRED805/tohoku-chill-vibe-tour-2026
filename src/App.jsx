@@ -22,7 +22,10 @@ const dateText=date=>date.slice(5).replace('-','/');
 const number=i=>String(i+1).padStart(2,'0');
 const nav=[['summary','行程總覽',List],['daily','每日行程',CalendarDays],['hotels','住宿',Hotel],['transport','交通',Train],['info','旅遊資訊',Info]];
 const isDayOneAnchor=anchor=>anchor===appleGuide.id||anchor===dinnerGuideId||anchor==='day-01'||/^dinner-F\d+$/.test(anchor);
-const dayOneRoutes=[['mine','Y 區的路線'],['friends','Marisa、CM、YJ 的路線']];
+const dayOneGroups=[
+ ['mine',['P001'],'經成田的路線'],
+ ['friends',['P002','P003','P004'],'飛青森的路線'],
+];
 const dayTwoPlans=[['A','Plan A','八甲田會合'],['B','Plan B','市區接送']];
 const formatDuration=minutes=>[minutes>=60&&`${Math.floor(minutes/60)} 小時`,minutes%60>0&&`${minutes%60} 分鐘`].filter(Boolean).join(' ');
 function useSavedChoice(key,choices){
@@ -123,7 +126,7 @@ export default function App(){
  const [tab,setTab]=useState(()=>isDayOneAnchor(anchor)||anchor==='day-02'?'daily':anchor.startsWith('stay-')?'hotels':'summary');
  const [day,setDay]=useState(()=>anchor==='day-02'?1:0);
  const [picker,setPicker]=useState(false);
- const [route,chooseRoute]=useSavedChoice('tohoku-day-01-route',dayOneRoutes);
+ const [route,chooseRoute]=useSavedChoice('tohoku-day-01-route',dayOneGroups);
  const [plan,choosePlan]=useSavedChoice('tohoku-day-02-plan',dayTwoPlans);
  const [data,setData]=useState(null);
  const [failed,setFailed]=useState(false);
@@ -161,6 +164,11 @@ export default function App(){
  const rows=key=>data?.[key]??[];
  const events=date=>rows(1).filter(r=>r[0]===date);
  const stays=date=>rows(3).filter(r=>r[0]&&r[1]&&r[0]<=date&&date<r[1]);
+ const roster=new Map(rows(9).map(([name,id])=>[id,name]));
+ const dayOneRoutes=dayOneGroups.map(([key,ids,fallback])=>{
+   const names=ids.map(id=>roster.get(id)).filter(Boolean);
+   return [key,names.length===ids.length?`${names.join('、')} 的路線`:fallback];
+ });
  const dailyEvents=events(d.date);
  const splitDay=dailyEvents.some(r=>r[6]?.lane);
  const planRows=dailyEvents.filter(r=>r[6]?.plan).sort((a,b)=>a[6].order-b[6].order);
@@ -213,7 +221,7 @@ export default function App(){
    <section className="day-notes day-stays"><div><h2>住宿</h2>{stays(d.date).length?stays(d.date).map(r=>{
      const target=stayAnchor(r);
      const name=r[3]||r[4]||r[6];
-     return <p key={target}><a href={`#${target}`} onClick={event=>openLink(event,'hotels',target)}>{name}</a><a className="day-stay-map" href={mapLink(r[8],r[7]||r[4]||name)} aria-label={`${name} Google Maps`}><MapPin size={16} aria-hidden="true"/></a></p>;
+     return <p key={target}><a href={`#${target}`} onClick={event=>openLink(event,'hotels',target)}>{name}</a><a className="day-stay-map" href={mapLink(r[8],r[7]||r[4]||name)} aria-label={`${name} Google Maps`}><MapPin size={16} aria-hidden="true"/></a>{day<2&&r[21]?.length>0&&<span className="stay-guests">{r[21].join('、')}</span>}</p>;
    }):<p>當晚無住宿資料</p>}</div></section>
    <h2>行程時間軸</h2>
    {splitDay?<>
@@ -227,6 +235,9 @@ export default function App(){
      <ul>{hakkodaLinks.map(([label,url])=><li key={url}><a href={url}>{label}</a></li>)}</ul>
     </details>
     <RouteSwitch choices={dayTwoPlans} value={plan} onChoose={choosePlan} label="選擇 Day 2 方案" controls="day-two-plan"/>
+    <ul className="morning-groups" aria-label="Day 2 出發分組">
+     {stays(days[0].date).filter(r=>r[21]?.length).map(r=><li key={stayAnchor(r)}><strong>{r[3]||r[4]||r[6]}</strong><span>{r[21].join('、')}</span></li>)}
+    </ul>
     {renderTimeline(commonPlan.filter(r=>r[6].order<2))}
     <section key={plan} className="timeline-lane hakkoda-plans" id="day-two-plan" aria-label={`Plan ${plan}`}>
      {plan==='A'&&<p className="plan-note">市區組去程巴士須事前預約。09:20 是候選班次。</p>}

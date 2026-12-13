@@ -114,7 +114,7 @@ export function project(workbook) {
           values.push(Object.fromEntries(fields.map(field=>[field,String(row[headers.indexOf(field)]??'').trim()])));
         }
       }
-      if (page === '7') values.push(row[headers.indexOf(id)]);
+      if (page === '7' || page === '9') values.push(row[headers.indexOf(id)]);
       return [values];
     });
   })]));
