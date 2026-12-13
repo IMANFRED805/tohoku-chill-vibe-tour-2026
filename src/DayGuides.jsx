@@ -80,3 +80,25 @@ export function ItineraryDining({id,title,options}){
   {options.map(({row,travelers,status,bookingNote})=><RestaurantCard key={row[15]} row={row} id={`${id}-${row[15]}`} travelers={travelers} status={status} bookingNote={bookingNote}/>)}
  </TimelineDetail>;
 }
+
+export function RegionalCulture({id,items}){
+ return <TimelineDetail id={id} title={items.map(row=>row[0]).join('・')}>
+  {items.map(([name,detail,url,key,background])=><section key={key}>
+   {background&&<p>{background}</p>}
+   {detail&&<p>{detail}</p>}
+   {url?.startsWith('https://')&&<a href={url} aria-label={`${name}來源`}>來源資訊</a>}
+  </section>)}
+ </TimelineDetail>;
+}
+
+export function ShoppingGuide({id,shops}){
+ return <TimelineDetail id={id} title="購物與伴手禮" summary={`${shops.length} 個選項・擇一停留`}>
+  {shops.map(([items,name,,note,info])=><TimelineDetail key={info.id} id={`${id}-${info.id}`} title={name} summary={[info['停留分鐘']&&`約 ${info['停留分鐘']} 分鐘`,info['搭配']].filter(Boolean).join(' · ')}>
+   {note&&<p>{note}</p>}
+   {items&&<p><strong>推薦</strong> · {items}</p>}
+   {info['一般營業']&&<p><strong>一般營業</strong> · {info['一般營業']}</p>}
+   {info['年末營業']&&<p>{info['年末營業']}</p>}
+   {info['官方連結']?.startsWith('https://')&&<a href={info['官方連結']}>店家資訊</a>}
+  </TimelineDetail>)}
+ </TimelineDetail>;
+}

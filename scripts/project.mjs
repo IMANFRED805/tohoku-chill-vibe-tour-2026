@@ -88,14 +88,15 @@ export function project(workbook) {
       }
       if(page==='2'){
         const url=String(row[headers.indexOf('官方連結')]??'').trim();
-        const note=row[headers.indexOf(id)]==='T010'?String(row[headers.indexOf('備註')]??'').trim():'';
-        values.push({id:row[headers.indexOf(id)],url,note});
+        const note=String(row[headers.indexOf('公開補充')]??(row[headers.indexOf(id)]==='T010'?row[headers.indexOf('備註')]:'')??'').trim();
+        const links=String(row[headers.indexOf('道路來源')]??'').split('\n').map(line=>line.split('｜')).filter(([title,link])=>title&&link?.startsWith('https://'));
+        values.push({id:row[headers.indexOf(id)],url,note,...(links.length?{links}:{})});
       }
       if(page==='10'&&['G005','G006'].includes(values[0])){
         const duration=toMinutes(values[3])-toMinutes(values[2]);
         if(duration>0)values.push(duration);
       }
-      const includeTiming=page==='1'&&['2026-12-24','2026-12-25','2026-12-26','2026-12-27','2026-12-28'].includes(values[0]);
+      const includeTiming=page==='1'&&['2026-12-24','2026-12-25','2026-12-26','2026-12-27','2026-12-28','2026-12-29'].includes(values[0]);
       const eventMeta={};
       if(includeTiming){
         const type=row[headers.indexOf('類型')];
@@ -109,6 +110,11 @@ export function project(workbook) {
       if (page === '1') {
         const spotIds=String(row[headers.indexOf('景點ID')]??'').split(/[,、\n]/).map(value=>value.trim()).filter(Boolean);
         if(spotIds.length)eventMeta.spotIds=spotIds;
+        for(const [field,key] of [['文化ID','cultureIds'],['購物ID','shoppingIds']]){
+          const ids=String(row[headers.indexOf(field)]??'').split(/[,、\n]/).map(value=>value.trim()).filter(Boolean);
+          if(ids.length)eventMeta[key]=ids;
+        }
+        if(row[headers.indexOf('行程範圍')]==='僅導覽')eventMeta.guideOnly=true;
         if(['2026-12-26','2026-12-27'].includes(values[0]))eventMeta.weatherNote=String(row[headers.indexOf('雨雪備案')]??'').trim()||undefined;
         eventMeta.id=row[headers.indexOf(id)];
         eventMeta.kind=row[headers.indexOf('類型')]??undefined;
@@ -143,10 +149,20 @@ export function project(workbook) {
         const names = String(row[headers.indexOf('備註')] ?? '').split(/[&＆\r\n]+/).map(name => name.trim()).filter(Boolean);
         // Roster order conveys neither room assignments nor who paid.
         values.push([...new Set(publicTravelerNames)].filter(name => names.includes(name)),row[headers.indexOf(id)]);
+        const official=String(row[headers.indexOf('官方連結')]??'').trim();
+        const overview=String(row[headers.indexOf('旅宿特色')]??'').trim();
+        if(official||overview)values.push({official,overview});
       }
-      if(page==='11'&&row[headers.indexOf(id)]!=='SH001')return [];
-      if(page==='12'&&row[headers.indexOf(id)]!=='LC022')return [];
-      if(page==='12')values.push(row[headers.indexOf(id)]);
+      if(page==='11'&&row[headers.indexOf(id)]!=='SH001'){
+        if(row[headers.indexOf('用途')]!=='行程購物導覽')return [];
+        const fields=['一般營業','年末營業','停留分鐘','官方連結','搭配','查核日期'];
+        values.push({id:row[headers.indexOf(id)],...Object.fromEntries(fields.map(field=>[field,String(row[headers.indexOf(field)]??'').trim()]))});
+      }
+      if(page==='12'&&!['LC022','LC010','LC028','LC029'].includes(row[headers.indexOf(id)]))return [];
+      if(page==='12'){
+        values.push(row[headers.indexOf(id)]);
+        if(row[headers.indexOf(id)]!=='LC022')values.push(String(row[headers.indexOf('文化背景與特色')]??'').trim());
+      }
       if(page==='8'&&values[0]==='D02'&&values[2]==='青森市（Plan B）'){
         const fields=['午餐營業','午餐預算','午餐亮點','午餐推薦料理'];
         values.push(Object.fromEntries(fields.map(field=>[field,String(row[headers.indexOf(field)]??'').trim()])));
@@ -162,6 +178,7 @@ export function project(workbook) {
       if (page === '5') {
         values.push(row[headers.indexOf(id)]);
         const fields=['Tabelog評價','價格區間','訂位方式','價位星級','特色標籤','亮點','食べログ連結','吸菸資訊','快速選擇'];
+        if(values[14]==='盛岡午餐')fields.push('停車','查核狀態','官方補充連結');
         values.push(Object.fromEntries(fields.map(field=>[field,String(row[headers.indexOf(field)]??'').trim()])));
       }
       if (page === '7' || page === '9') values.push(row[headers.indexOf(id)]);

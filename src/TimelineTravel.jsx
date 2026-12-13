@@ -19,6 +19,7 @@ export function TimelineTransport({eventId,transport,options,transfer,formatDura
    <dt>{name}{departure&&<span>{departure} → {arrival}{minutes>0&&` · ${formatDuration(minutes)}`}</span>}</dt>
    <dd>{note}{url?.startsWith('https://')&&<> <a href={url}>官方資訊</a></>}</dd>
   </div>)}</dl>}
+  {info?.links?.length>0&&<ul>{info.links.map(([title,url])=><li key={url}><a href={url}>{title}</a></li>)}</ul>}
   {info?.url?.startsWith('https://')&&<p><a href={info.url}>官方交通資訊</a></p>}
  </TimelineDetail>;
 }

@@ -33,12 +33,15 @@ export default function RestaurantCard({row,id,travelers=[],status,bookingNote,l
    {holiday&&<p>{holiday}</p>}
    {meta['吸菸資訊']&&<p><strong>吸菸資訊</strong> · {meta['吸菸資訊']}</p>}
    {meta['訂位方式']&&<p>{meta['訂位方式']}</p>}
+   {meta['停車']&&<p><strong>停車</strong> · {meta['停車']}</p>}
+   {meta['查核狀態']&&<p>{meta['查核狀態']}</p>}
    {bookingNote&&<p>{bookingNote}</p>}
    {address&&<p>{address}</p>}
    <div className="dinner-links">
     <a href={mapLink(map,`${ja||name} ${address||area}`)}>Google Maps</a>
     {tabelog?.startsWith('https://')&&<a href={tabelog}>{official===tabelog?'食べログ（店家更新）':'食べログ'}</a>}
     {official?.startsWith('https://')&&official!==tabelog&&<a href={official}>{lunch&&meta['特色標籤']==='公開店家介紹'?'店家介紹':official.includes('aomori-tourism.com')?'官方觀光介紹':'官方網站'}</a>}
+    {meta['官方補充連結']?.split('\n').map(entry=>entry.split('｜')).filter(([label,url])=>label&&url?.startsWith('https://')).map(([label,url])=><a key={url} href={url}>{label}</a>)}
    </div>
   </TimelineDetail>
  </article>;

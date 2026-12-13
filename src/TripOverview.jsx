@@ -9,7 +9,7 @@ export function OverviewHeader(){
  return <header className="overview-header">
   <p className="overview-subtitle">Tohoku Onsen Escape</p>
   <h1>{tripName}</h1>
-  <p className="overview-tagline">吃好、住好、泡到爽。</p>
+  <p className="overview-tagline">吃好・住好・玩好・泡到爽</p>
   <p className="overview-dates"><time dateTime="2026-12-24">2026.12.24</time> — <time dateTime="2027-01-03">2027.01.03</time></p>
  </header>;
 }
@@ -29,7 +29,7 @@ function RouteMap(){
     <img src="/tohoku-route-map-small.webp" srcSet={`/tohoku-route-map-small.webp 720w, ${routeMap} 1199w`} sizes="(min-width: 860px) 420px, 92vw" width={1199} height={1312} alt={mapAlt} decoding="async" fetchPriority="high"/>
     <span><Maximize2 size={15} aria-hidden="true"/> 放大地圖</span>
    </button>
-   <figcaption>旅遊路線示意。八甲田視天候，大鰐為首晚分組住宿地。盛岡路線仍在規劃，名古屋分流名單待核對。</figcaption>
+   <figcaption>旅遊路線示意。八甲田視天候，大鰐為首晚分組住宿地。Day 06 經盛岡，以每日行程為準。名古屋分流名單待核對。</figcaption>
   </figure>
   <dialog ref={dialog} className="map-dialog" aria-labelledby="map-dialog-title">
    <div className="map-dialog-tools">
@@ -60,7 +60,7 @@ export default function TripOverview({overview,staysFor,travelerCount,empty}){
   <p className="overview-facts" aria-label="旅程統計">
    <span><strong>{overview.length||11}</strong> 天</span>
    <span><strong>{travelerCount||4}</strong> 位旅客</span>
-   <span><strong>東北 5 縣</strong><small>含規劃中的岩手</small></span>
+   <span><strong>東北 5 縣</strong></span>
   </p>
   <section className="overview-days" aria-labelledby="overview-days-title">
    <h2 id="overview-days-title">每日旅行摘要</h2>
