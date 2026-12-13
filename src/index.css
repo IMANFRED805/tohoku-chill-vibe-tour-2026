@@ -242,7 +242,6 @@
 }
 
 .overview-header{padding:clamp(16px,3vw,28px) 0 12px;text-align:center}
-.overview-header h1,.overview-days h2,.overview-day-copy h3,.masthead{font-family:ui-rounded,"Hiragino Maru Gothic ProN",var(--sans)}
 .overview-header h1{font-size:clamp(1.35rem,6vw,1.95rem);line-height:1.38;letter-spacing:.015em}
 .overview-subtitle{color:var(--pine);font-size:.77rem;letter-spacing:.1em}
 .overview-tagline{margin-top:4px;color:var(--apple);font-weight:600;font-size:.86rem}
