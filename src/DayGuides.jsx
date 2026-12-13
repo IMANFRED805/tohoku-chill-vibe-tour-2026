@@ -1,4 +1,4 @@
-import React from 'react';
+import React,{useState} from 'react';
 import TimelineDetail from './TimelineDetail.jsx';
 import {mapLink} from './StayGuide.jsx';
 import {RestaurantCard} from './DinnerGuide.jsx';
@@ -9,20 +9,26 @@ export const lunchGuideId='day-03-lunch';
 export const aomoriLunchGuideId='day-02-lunch';
 export const attractionAnchor=(day,id)=>`${day}-spot-${id}`;
 
-export function AttractionDetail({spot,day,eventSuffix}){
+export function AttractionDetail({spot,day,eventSuffix,fallbackSpot}){
  const [name,ja,area,status,info={}]=spot;
+ const [photoError,setPhotoError]=useState(false);
+ const fallback=fallbackSpot?.[4];
+ const photo=photoError?fallback:info;
+ const photoName=photoError?fallbackSpot?.[0]:name;
  const highlights=lines(info.Highlights);
  const duration=info['停留分鐘'];
  const resort=info['類型']==='館內活動';
  const summary=[info['類型']||area,duration&&`${duration.replace('（排隊另計）','')} 分鐘`,status==='選配'||status==='已預約'?status:''].filter(Boolean).join(' · ');
  const fields=[['集合',info['集合位置']],['裝備提醒',info['裝備提醒']],['冬季注意',info['冬季注意事項']],[info['集合位置']?'費用':'門票',info['門票']],['開放時間',info['營業時間']],['預約',info['預約需求']]].filter(([,value])=>value);
  return <TimelineDetail id={info.id?attractionAnchor(day,eventSuffix?`${info.id}-${eventSuffix}`:info.id):undefined} title={name} summary={summary}>
-  <div className={`attraction-content${info['照片']?' has-photo':''}`}>
-   {info['照片']?.startsWith('https://')&&<figure>
-    <img src={info['照片']} alt={name} loading="lazy" width={640} height={400}/>
-    {info['照片來源']&&<figcaption><a href={info['照片來源']}>{info['照片署名']||'照片來源'}</a></figcaption>}
+  <div className={`attraction-content${photo?.['照片']?' has-photo':''}`}>
+   {photo?.['照片']?.startsWith('https://')&&<figure>
+    <img src={photo['照片']} alt={photoName} loading="lazy" width={640} height={400}
+     onError={!photoError&&fallback?.id!==info.id?()=>setPhotoError(true):undefined}/>
+    {photo['照片來源']&&<figcaption><a href={photo['照片來源']}>{photo['照片署名']||'照片來源'}</a></figcaption>}
    </figure>}
    <div>
+    {photoError&&info['照片來源']&&<p><a href={info['照片來源']}>活動照片來源</a></p>}
     {ja&&ja!==name&&<p className="attraction-ja">{ja}</p>}
     {info['特色']&&<p>{info['特色']}</p>}
     {info['歷史文化']&&<p>{info['歷史文化']}</p>}

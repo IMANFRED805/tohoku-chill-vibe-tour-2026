@@ -254,7 +254,7 @@ export default function App(){
    const generic=kind&&visibleEvents.find(item=>item[6]?.meal&&item[3].includes(kind))===row?extraMeals.filter(item=>item[6]===kind):[];
    const stay=stayForEvent(row);
    return <>
-    {(linked.length?linked:fallback?[fallback]:[]).map(spot=><AttractionDetail key={spot[4]?.id??spot[0]} spot={spot} day={dayId} eventSuffix={id==='I085'?id:undefined}/>)}
+    {(linked.length?linked:fallback?[fallback]:[]).map(spot=><AttractionDetail key={spot[4]?.id??spot[0]} spot={spot} day={dayId} eventSuffix={id==='I085'?id:undefined} fallbackSpot={day===4?spotById.get('A016'):undefined}/>)}
     {hasDesserts&&<FoodGuide foods={id==='I058'?cityDesserts:appleCandidates} apple shared={id==='I058'}/>}
     {hasDesserts&&<SharedShopping spot={sharedMarket} shopping={rows(11)} culture={rows(12)} id={`${dayId}-shopping`}/>}
     {hasDinner&&<DinnerGuide foods={dinnerFoods}/>}
