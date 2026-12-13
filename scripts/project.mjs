@@ -49,6 +49,8 @@ export const schema = {
     ]
   ],
   "9": [["16 同行旅客","旅客ID","顯示名稱"]],
+  "11": [["09 購物","購物ID","商品 購買地點 待辦狀態 備註"]],
+  "12": [["19 地方文化","文化ID","中文名稱 推薦體驗／購買 參考連結"]],
   "10": [["02 交通","交通ID","交通群組ID 班次 出發時間 抵達時間 備註 官方連結"]],
   "8": [
     [
@@ -87,9 +89,9 @@ export function project(workbook) {
         const duration=toMinutes(values[3])-toMinutes(values[2]);
         if(duration>0)values.push(duration);
       }
-      const isFirstTwoDays=page==='1'&&['2026-12-24','2026-12-25'].includes(values[0]);
+      const isFirstThreeDays=page==='1'&&['2026-12-24','2026-12-25','2026-12-26'].includes(values[0]);
       const eventMeta={};
-      if(isFirstTwoDays){
+      if(isFirstThreeDays){
         const type=row[headers.indexOf('類型')];
         const durationNote=String(row[headers.indexOf('移動時長補充')]??'').trim();
         eventMeta.order=Number(row[headers.indexOf('順序')]);
@@ -97,6 +99,11 @@ export function project(workbook) {
         eventMeta.durationNote=durationNote.replace(/^自駕\s*/,'')||undefined;
         if(type==='自駕'||durationNote.startsWith('自駕'))eventMeta.driving=true;
         if(type==='餐飲')eventMeta.meal=true;
+      }
+      if (page === '1') {
+        const spotIds=String(row[headers.indexOf('景點ID')]??'').split(/[,、\n]/).map(value=>value.trim()).filter(Boolean);
+        if(spotIds.length)eventMeta.spotIds=spotIds;
+        if(values[0]==='2026-12-26')eventMeta.weatherNote=String(row[headers.indexOf('雨雪備案')]??'').trim()||undefined;
       }
       if (page === '1' && values[0] === '2026-12-24') {
         const travelers = String(row[headers.indexOf('適用旅客ID')] ?? '').split(',').map(code => code.trim()).filter(Boolean);
@@ -108,15 +115,30 @@ export function project(workbook) {
         const plan=row[headers.indexOf('行程方案')];
         if(['A','B','共通'].includes(plan))values.push({...eventMeta,plan,end:String(row[headers.indexOf('結束時間')]??'').trim()});
       }
+      if(page==='1'&&values.length===6&&Object.keys(eventMeta).length){
+        if(values[0]==='2026-12-26')eventMeta.end=String(row[headers.indexOf('結束時間')]??'').trim();
+        values.push(eventMeta);
+      }
       if (page === '3') {
         const names = String(row[headers.indexOf('備註')] ?? '').split(/[&＆\r\n]+/).map(name => name.trim()).filter(Boolean);
         // Roster order conveys neither room assignments nor who paid.
         values.push([...new Set(publicTravelerNames)].filter(name => names.includes(name)),row[headers.indexOf(id)]);
       }
+      if(page==='11'&&row[headers.indexOf(id)]!=='SH001')return [];
+      if(page==='12'&&row[headers.indexOf(id)]!=='LC022')return [];
+      if(page==='8'&&values[0]==='D02'&&values[2]==='青森市（Plan B）'){
+        const fields=['午餐營業','午餐預算','午餐亮點','午餐推薦料理'];
+        values.push(Object.fromEntries(fields.map(field=>[field,String(row[headers.indexOf(field)]??'').trim()])));
+      }
+      if(page==='4'){
+        const fields=['類型','特色','歷史文化','Highlights','停留分鐘','營業時間','門票','預約需求','官方連結','Google Maps','照片','照片來源','冬季注意事項'];
+        values.push({id:row[headers.indexOf(id)],...Object.fromEntries(fields.map(field=>[field,String(row[headers.indexOf(field)]??'').trim()]))});
+      }
       if (page === '5') {
         values.push(row[headers.indexOf(id)]);
-        if(values[14]==='青森晚餐提案'){
+        if(values[14]==='青森晚餐提案'||values[14].startsWith('八戶午餐・')||values[14].startsWith('青森午餐・')){
           const fields=['Tabelog評價','價格區間','訂位方式','價位星級','特色標籤','亮點','食べログ連結','吸菸資訊','快速選擇'];
+          if(values[14].startsWith('八戶午餐・'))fields.push('料理照片');
           values.push(Object.fromEntries(fields.map(field=>[field,String(row[headers.indexOf(field)]??'').trim()])));
         }
       }

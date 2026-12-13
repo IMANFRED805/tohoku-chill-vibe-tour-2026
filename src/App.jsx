@@ -1,14 +1,15 @@
 import StayGuide,{mapLink,stayAnchor} from './StayGuide.jsx';
 import FoodGuide,{appleGuide,isAppleCandidate} from './FoodGuide.jsx';
 import DinnerGuide,{dinnerGuideId,isDinnerCandidate} from './DinnerGuide.jsx';
+import {AttractionGuide,ResortOptions,LunchGuide,AomoriLunchGuide,SharedShopping,attractionAnchor,lunchGuideId,aomoriLunchGuideId,isLunchCandidate} from './DayGuides.jsx';
 import PrepChecklist from './PrepChecklist.jsx';
 import React,{useEffect,useState} from 'react';
 import {CalendarDays,ChevronLeft,ChevronRight,Hotel,Info,List,MapPin,Train} from 'lucide-react';
 
 const days=[
  ['青森','抵達青森',['青森','成田']],
- ['三澤','青森屋入住',['三澤','青森']],
- ['三澤','青森屋的一天',['三澤']],
+ ['八甲田・青森・三澤','八甲田雪景與青森屋',['八甲田山麓','青森','三澤']],
+ ['八戶・三澤','八戶海岸與青森祭典',['八戶','三澤']],
  ['奧入瀨','前往奧入瀨溪流',['奧入瀨','三澤']],
  ['奧入瀨','雪鞋散步與下午茶',['奧入瀨']],
  ['十和田・田澤湖','湖畔與溫泉',['奧入瀨','田澤湖']],
@@ -21,16 +22,23 @@ const days=[
 const dayBanners=[
  ['/day-01-aomori.webp','Day 01 抵達青森：飛機掠過雪山，下方是青森站、蘋果、海鮮丼和露天溫泉。'],
  ['/day-02-aomori.webp','Day 02 雪國風景與溫泉：八甲田纜車穿過雪山，旁邊畫著雪地鳥居、蘋果派和露天溫泉。'],
+ ['/day-03-hachinohe.webp','Day 03 八戶海岸與祭典之夜：雪中的蕪嶋神社、海岸展望台、青森屋溫泉及祭典太鼓。'],
 ];
 const dateText=date=>date.slice(5).replace('-','/');
 const number=i=>String(i+1).padStart(2,'0');
 const nav=[['summary','行程總覽',List],['daily','每日行程',CalendarDays],['hotels','住宿',Hotel],['transport','交通',Train],['info','旅遊資訊',Info]];
 const isDayOneAnchor=anchor=>anchor===appleGuide.id||anchor===dinnerGuideId||anchor==='day-01'||/^dinner-F\d+$/.test(anchor);
+function anchorDay(anchor){
+ if(isDayOneAnchor(anchor))return 0;
+ const match=/^day-(\d{2})(?:-|$)/.exec(anchor);
+ const index=match?Number(match[1])-1:-1;
+ return days[index]?index:-1;
+}
 const dayOneGroups=[
  ['mine',['P001'],'經成田的路線'],
  ['friends',['P002','P003','P004'],'飛青森的路線'],
 ];
-const dayTwoPlans=[['A','Plan A','八甲田會合'],['B','Plan B','市區接送']];
+const dayTwoPlans=[['A','Plan A','八甲田會合'],['B','Plan B','青森市區散策']];
 const formatDuration=minutes=>[minutes>=60&&`${Math.floor(minutes/60)} 小時`,minutes%60>0&&`${minutes%60} 分`].filter(Boolean).join(' ');
 function useSavedChoice(key,choices){
  const [choice,setChoice]=useState(()=>{
@@ -56,9 +64,8 @@ const hakkodaLinks=[
  ['八甲田纜車運行・山頂風速與能見度','https://hakkoda-ropeway.jp/'],
  ['八甲田山即時遠景｜ABA 青森朝日放送','https://www.aba-net.com/livecamera/'],
  ['道路即時影像｜青森みち情報','https://koutsu-aomori.com/Road/livecamera.html'],
- ['八甲田周邊道路管制','https://www.koutsu-aomori.com/tukodome_map/'],
- ['酸ヶ湯積雪觀測｜日本氣象廳','https://ds.data.jma.go.jp/stats/etrn/view/daily_a1.php?block_no=1079&day=&month=12&prec_no=31&view=a4&year=2026'],
- ['JR 巴士冬季時刻與預約','https://www.jrbustohoku.co.jp/route/11/287/'],
+ ['青森縣冬季封路公告','https://www.pref.aomori.lg.jp/soshiki/kendo/doro/toukiheisasiryou.html'],
+ ['JR 巴士東北八甲田冬季交通','https://www.jrbustohoku.co.jp/towadako-oirase/'],
 ];
 const travelLinks=[
  ['東北・冬季','日本氣象廳警報','https://www.jma.go.jp/bosai/warning/'],
@@ -68,7 +75,7 @@ const travelLinks=[
 ];
 const maps=label=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(label+' 日本');
 const names=rows=>rows.map(r=>r[3]||r[4]).filter(Boolean).join('／');
-const places={'青森':[40.82,140.74],'盛岡':[39.70,141.15],'仙台':[38.26,140.87],'山形':[38.25,140.34],'秋田':[39.72,140.10],'三澤':[40.68,141.37],'奧入瀨':[40.58,140.98],'田澤湖':[39.72,140.66],'湯澤':[39.16,140.49],'銀山溫泉':[38.57,140.53],'東京':[35.71,139.80],'成田':[35.77,140.39],'名古屋':[35.18,136.91]};
+const places={'八甲田山麓':[40.678,140.827],'八戶':[40.51,141.49],'青森':[40.82,140.74],'盛岡':[39.70,141.15],'仙台':[38.26,140.87],'山形':[38.25,140.34],'秋田':[39.72,140.10],'三澤':[40.68,141.37],'奧入瀨':[40.58,140.98],'田澤湖':[39.72,140.66],'湯澤':[39.16,140.49],'銀山溫泉':[38.57,140.53],'東京':[35.71,139.80],'成田':[35.77,140.39],'名古屋':[35.18,136.91]};
 function weatherCondition(code){
   if(code===0)return ['☀️','晴天'];
   if(code===1||code===2)return ['🌤️','晴時多雲'];
@@ -123,8 +130,8 @@ function WeatherPanel({locations,date}){
 
 export default function App(){
  const [anchor,setAnchor]=useState(()=>window.location.hash.slice(1));
- const [tab,setTab]=useState(()=>isDayOneAnchor(anchor)||anchor==='day-02'?'daily':anchor.startsWith('stay-')?'hotels':'summary');
- const [day,setDay]=useState(()=>anchor==='day-02'?1:0);
+ const [tab,setTab]=useState(()=>anchorDay(anchor)>=0?'daily':anchor.startsWith('stay-')?'hotels':'summary');
+ const [day,setDay]=useState(()=>Math.max(0,anchorDay(anchor)));
  const [picker,setPicker]=useState(false);
  const [route,chooseRoute]=useSavedChoice('tohoku-day-01-route',dayOneGroups);
  const [plan,choosePlan]=useSavedChoice('tohoku-day-02-plan',dayTwoPlans);
@@ -135,7 +142,8 @@ export default function App(){
    function followFragment(){
      const target=window.location.hash.slice(1);
      setAnchor(target);
-     if(isDayOneAnchor(target)||target==='day-02'){setDay(target==='day-02'?1:0);setTab('daily');setPicker(false);}
+     const index=anchorDay(target);
+     if(index>=0){setDay(index);setTab('daily');setPicker(false);}
      if(target.startsWith('stay-')){setTab('hotels');setPicker(false);}
    }
    window.addEventListener('hashchange',followFragment);
@@ -144,8 +152,8 @@ export default function App(){
  useEffect(()=>{
    if(!anchor||!data)return;
    const target=document.getElementById(anchor);
-   const mealPanel=target?.closest('details.meal-selection');
-   if(mealPanel)mealPanel.open=true;
+   const expandable=target?.closest('details.meal-selection, details.resort-options');
+   if(expandable)expandable.open=true;
    target?.focus({preventScroll:true});
    target?.scrollIntoView({block:'start'});
  },[tab,anchor,data]);
@@ -169,28 +177,55 @@ export default function App(){
    const names=ids.map(id=>roster.get(id)).filter(Boolean);
    return [key,names.length===ids.length?`${names.join('、')} 的路線`:fallback];
  });
+ const dayId=`day-${number(day)}`;
  const dailyEvents=events(d.date);
+ const spotById=new Map(rows(4).filter(row=>row[4]?.id).map(row=>[row[4].id,row]));
+ const planRows=dailyEvents.filter(r=>r[6]?.plan).sort((a,b)=>a[6].order-b[6].order);
+ const visiblePlan=planRows.filter(r=>r[6].plan==='共通'||r[6].plan===plan);
+ const daySpots=[...new Set((planRows.length?visiblePlan:dailyEvents).flatMap(row=>row[6]?.spotIds??[]))].map(id=>spotById.get(id)).filter(Boolean);
+ const sharedMarket=spotById.get('A014');
+ const resorts=daySpots.filter(row=>row[4]['類型']==='館內活動');
+ const attractions=daySpots.filter(row=>row[4]['類型']!=='館內活動');
+ const winterNote=dailyEvents.find(row=>row[6]?.weatherNote)?.[6].weatherNote;
+ const lunchCandidates=rows(5).filter(row=>row[5]===d.date&&isLunchCandidate(row));
  const visibleRoute=day===0?dailyEvents.filter(row=>row[6]?.lane===route).sort((a,b)=>a[6].order-b[6].order):[];
  const banner=dayBanners[day];
  const splitDay=dailyEvents.some(r=>r[6]?.lane);
- const planRows=dailyEvents.filter(r=>r[6]?.plan).sort((a,b)=>a[6].order-b[6].order);
- const commonPlan=planRows.filter(r=>r[6].plan==='共通');
- const visibleMeals=planRows.length?planRows.filter(r=>r[6].plan==='共通'||r[6].plan===plan):dailyEvents;
+ const visibleMeals=planRows.length?visiblePlan:dailyEvents;
  const appleCandidates=rows(5).filter(isAppleCandidate);
- const meals=rows(5).filter(r=>!isAppleCandidate(r)&&!isDinnerCandidate(r)&&[d.date,dateText(d.date),dateText(d.date).replace(/^0/,'')].includes(r[5]));
+ const meals=rows(5).filter(r=>!isAppleCandidate(r)&&!isDinnerCandidate(r)&&!isLunchCandidate(r)&&[d.date,dateText(d.date),dateText(d.date).replace(/^0/,'')].includes(r[5]));
  const plannedMeals=rows(8).filter(r=>r[0]==='D'+number(day));
+ const lunchOverride=plannedMeals.find(r=>r[3]==='F014')?.[5];
+ const osanai=rows(5).find(r=>r[15]==='F014');
+ const aomoriLunch=lunchCandidates.filter(r=>r[14]===`青森午餐・${plan}`);
+ if(day===1&&plan==='B'&&osanai&&lunchOverride){
+   const lunch=[...osanai];
+   lunch[7]=lunchOverride['午餐推薦料理'];
+   lunch[9]=lunchOverride['午餐營業'];
+   lunch[10]='';lunch[8]='';
+   lunch[16]={...osanai[16],'價格區間':lunchOverride['午餐預算'],'亮點':lunchOverride['午餐亮點'],'訂位方式':'尚未選定或預約。'};
+   aomoriLunch.unshift(lunch);
+ }
+ const cityDesserts=appleCandidates.filter(row=>row[14]==='青森站・新町・海邊');
  const empty=failed?'暫時無法讀取行程':data?'目前沒有可共用的資料':'讀取行程中…';
  function renderTimeline(items){
    return <ol className="timeline">{items.map((r,i)=>{
-     const spot=rows(4).find(s=>r[3]?.includes(s[0]));
-     const {end,minutes,durationNote,driving,meal,plan}=r[6]??{};
-     const status=plan&&(['暫定','已確認'].includes(r[5])||(r[5]==='候選'&&!meal))?'':r[5];
+     const {end,minutes,durationNote,driving,meal,plan:eventPlan,spotIds=[]}=r[6]??{};
+     const sharedTimes=r[1].split('（B）／');
+     const time=sharedTimes.length===2?(plan==='A'?sharedTimes[1].replace(/（A）$/,''):sharedTimes[0]):r[1];
+     const linked=spotIds.map(id=>spotById.get(id)).filter(Boolean);
+     const spot=linked.length?null:rows(4).find(s=>r[3]?.includes(s[0]));
+     const status=eventPlan&&(['暫定','已確認'].includes(r[5])||(r[5]==='候選'&&!meal))?'':r[5];
      const eventDetail=[r[4],status].filter(Boolean).join(' · ');
      const options=rows(10).filter(option=>option[0]===r[6]?.transfer);
-     const mealLink=day===0&&(/蘋果甜點候選/.test(r[3])?appleGuide.id:/青森站附近晚餐/.test(r[3])?dinnerGuideId:null);
+     const mealLink=day===0
+      ? /蘋果甜點候選/.test(r[3])?appleGuide.id:/青森站附近晚餐/.test(r[3])?dinnerGuideId:null
+      : day===1&&(/山麓餐廳|青森地方特色午餐/.test(r[3]))?aomoriLunchGuideId
+      : day===1&&/蘋果甜點與伴手禮/.test(r[3])?'day-02-desserts'
+      : day===2&&lunchCandidates.length>0&&r[5]==='餐廳待選'?lunchGuideId:null;
      return <li key={i}>
       <span className="event-time">
-       {r[1]||'時間未定'}{end&&<small>→ {end}</small>}
+       {time||'時間未定'}{end&&<small>→ {end}</small>}
        {(minutes||durationNote)&&<span className="event-duration">
         {minutes?formatDuration(minutes):null}{minutes&&durationNote?'\n':null}{durationNote}
        </span>}
@@ -198,7 +233,8 @@ export default function App(){
       <div>
        <h3>{driving&&<span className="driving-icon" role="img" aria-label="開車">🚗</span>}{r[3]}</h3>
        {eventDetail&&<p>{eventDetail}</p>}{spot&&<p>{[spot[2],spot[3]].filter(Boolean).join(' · ')} · <a href={maps(spot[1]||spot[0])}>Google Maps</a></p>}
-       {mealLink&&<p><a href={`#${mealLink}`}>查看候選店家</a></p>}
+       {linked.length>0&&<div className="dinner-links">{linked.map(([name,,,,info])=><a key={info.id} href={`#${attractionAnchor(dayId,info.id)}`}>{info['類型']==='館內活動'?'查看館內活動':linked.length===1?'查看景點導覽':name}</a>)}</div>}
+       {mealLink&&<p><a href={`#${mealLink}`}>{mealLink==='day-02-desserts'?'查看蘋果甜點候選':'查看候選店家'}</a></p>}
        {options.length>0&&<details className="transfer-options"><summary>{r[6].transfer==='G005'?'Skyliner 候選班次':'新青森 → 青森站交通選項'}</summary>
          <dl>{options.map(([,name,departure,arrival,note,url,minutes])=><div key={name}>
            <dt>{name}{departure&&<span>{departure} → {arrival}{minutes>0&&` · ${formatDuration(minutes)}`}</span>}</dt>
@@ -217,7 +253,7 @@ export default function App(){
    <p className="facts">11 天 · 4 位旅客 · 自駕與鐵道</p>
  </header>:<header className="masthead"><button onClick={()=>open('summary')}>東北蘋果高級溫泉之旅</button></header>}
  <nav aria-label="主要導覽" className="journal-nav">{nav.map(([key,label,Icon])=><button aria-pressed={tab===key} key={key} onClick={()=>open(key)}><Icon size={17}/>{label}</button>)}</nav>
- <main className={tab==='daily'&&day<2?'daily-transport':undefined}>
+ <main className={tab==='daily'&&day<3?'daily-transport':undefined}>
  {tab==='summary'&&<>
    <section className="route"><h2>東北旅程路線</h2><p>青森 · 三澤 · 奧入瀨 · 十和田 · 田澤湖 · 秋田 · 銀山溫泉 · 仙台</p><small>仙台後分組移動</small></section>
    <h2>每日行程總覽</h2>
@@ -226,43 +262,57 @@ export default function App(){
  {tab==='daily'&&<>
    <section className="day-controls"><button aria-label="前一天" disabled={!day} onClick={()=>selectDay(day-1)}><ChevronLeft/></button><button aria-expanded={picker} onClick={()=>setPicker(!picker)}>Day {number(day)} · {dateText(d.date)} <small>選擇日期</small></button><button aria-label="後一天" disabled={day===days.length-1} onClick={()=>selectDay(day+1)}><ChevronRight/></button></section>
    {picker&&<div className="picker">{days.map((item,i)=><button aria-pressed={day===i} key={item.date} onClick={()=>selectDay(i)}>Day {number(i)}<small>{dateText(item.date)} · {item.city}</small></button>)}</div>}
-   <section className="day-heading" id={day<2?`day-${number(day)}`:undefined} tabIndex={day<2?-1:undefined}>
+   <section className="day-heading" id={dayId} tabIndex={-1}>
     <p className="series">Day {number(day)} · {dateText(d.date)}</p><p className="city">{d.city}</p><h1>{d.theme}</h1>
     {banner?<figure className="day-banner"><img src={banner[0]} width={1774} height={887} alt={banner[1]}/></figure>:<figure className="art-slot" aria-label="每日插畫預留位置"><span>每日插畫待補</span></figure>}
     <WeatherPanel key={d.date} locations={d.locations} date={d.date}/>
    </section>
+   {planRows.length>0&&<details className="appendix hakkoda-check" open>
+    <summary>今日適合上八甲田山嗎？</summary>
+    <p>早餐時先查山區氣象、纜車運行和道路。就算纜車正常，遇封路、路面積雪結冰或風雪不適合自駕，優先走 Plan B。</p>
+    <ul>{hakkodaLinks.map(([label,url])=><li key={url}><a href={url}>{label}</a></li>)}</ul>
+    <p>道路攝影機看國道 103 號萱野茶屋、城ヶ倉 2，以及國道 394 號城ヶ倉。ABA 是市區遠景，道路影像是沿線畫面。</p>
+    <details><summary>官方山頂能見度怎麼看？</summary>
+     <dl className="visibility-guide">
+      <div><dt>◎</dt><dd>可遠望岩木山、津輕半島及下北半島</dd></div>
+      <div><dt>○</dt><dd>可看見青森市區</dd></div>
+      <div><dt>△</dt><dd>能見度約 100–400 公尺</dd></div>
+      <div><dt>×</dt><dd>濃霧、視線不佳</dd></div>
+     </dl>
+    </details>
+   </details>}
    <section className="day-notes day-stays"><div><h2>住宿</h2>{stays(d.date).length?stays(d.date).map(r=>{
      const target=stayAnchor(r);
      const name=r[3]||r[4]||r[6];
      return <p key={target}><a href={`#${target}`} onClick={event=>openLink(event,'hotels',target)}>{name}</a><a className="day-stay-map" href={mapLink(r[8],r[7]||r[4]||name)} aria-label={`${name} Google Maps`}><MapPin size={16} aria-hidden="true"/></a>{day<2&&r[21]?.length>0&&<span className="stay-guests">{r[21].join('、')}</span>}</p>;
    }):<p>當晚無住宿資料</p>}</div></section>
    <h2>行程時間軸</h2>
+   {winterNote&&<p className="daily-winter-note"><strong>冬季天候備案</strong> · {winterNote}</p>}
    {splitDay?<>
     <RouteSwitch choices={dayOneRoutes} value={route} onChoose={chooseRoute} label="選擇 Day 1 路線" controls="day-one-route"/>
     <section key={route} className="timeline-lane" id="day-one-route" aria-label={dayOneRoutes.find(([key])=>key===route)[1]}>
      {renderTimeline(visibleRoute)}
     </section>
    </>:planRows.length>0?<>
-    <details className="appendix hakkoda-check"><summary>出發前看八甲田路況、纜車與即時影像</summary>
-     <p>先看纜車是否運行、山頂能見度和道路管制。運休或雪況不適合上山，就走 Plan B。即時遠景從青森市區拍攝，山頂狀況以纜車官方回報為準。</p>
-     <ul>{hakkodaLinks.map(([label,url])=><li key={url}><a href={url}>{label}</a></li>)}</ul>
-    </details>
     <RouteSwitch choices={dayTwoPlans} value={plan} onChoose={choosePlan} label="選擇 Day 2 方案" controls="day-two-plan"/>
     <ul className="morning-groups" aria-label="Day 2 出發分組">
      {stays(days[0].date).filter(r=>r[21]?.length).map(r=><li key={stayAnchor(r)}><strong>{r[3]||r[4]||r[6]}</strong><span>{r[21].join('、')}</span></li>)}
     </ul>
-    {renderTimeline(commonPlan.filter(r=>r[6].order<2))}
     <section key={plan} className="timeline-lane hakkoda-plans" id="day-two-plan" aria-label={`Plan ${plan}`}>
-     {plan==='A'&&<p className="plan-note">市區組搭 09:20 的巴士，去程須事前預約。</p>}
-     {renderTimeline(planRows.filter(row=>row[6].plan===plan))}
+     {plan==='A'?<p className="plan-note">巴士尚待預約，寄放行李及自駕抵達時間也需確認。<a href="https://www.jrbustohoku.co.jp/route/11/287/">JR 巴士班表與預約</a>。延誤時優先略過下午茶與購物。</p>
+      :<p className="plan-note">Dormy Inn 組寄放行李後步行散策，界 津輕組直接開車進市區。會合後依時間選擇景點。</p>}
+     {renderTimeline(visiblePlan)}
     </section>
-    <h3 className="plan-next">會合後一起前往青森屋</h3>
-    {renderTimeline(commonPlan.filter(r=>r[6].order>=2))}
    </>:dailyEvents.length?renderTimeline(dailyEvents):<p>{empty}</p>}
+   <AttractionGuide spots={attractions} day={dayId}/>
+   <ResortOptions spots={resorts} day={dayId}/>
+   {day<2&&<SharedShopping spot={sharedMarket} shopping={rows(11)} culture={rows(12)} id={`${dayId}-shopping`}/>}
    <section className="appendix"><h2>餐食規劃</h2>
-    {[...visibleMeals.filter(r=>/早餐|午餐|晚餐|下午茶|蘋果派/.test(r[3])&&!(day===0&&/蘋果甜點候選|青森站附近晚餐/.test(r[3]))).map(r=>r[3]),...plannedMeals.map(r=>[r[1],r[2],r[4]].filter(Boolean).join(' · '))].map((name,i)=><p key={i}>{name}</p>)}
+    {[...visibleMeals.filter(r=>/早餐|午餐|晚餐|下午茶|蘋果派/.test(r[3])&&!(day===0&&/蘋果甜點候選|青森站附近晚餐/.test(r[3]))).map(r=>r[3]),...plannedMeals.filter(r=>!r[5]).map(r=>[r[1],r[2],r[4]].filter(Boolean).join(' · '))].map((name,i)=><p key={i}>{name}</p>)}
     {day===0&&<FoodGuide foods={appleCandidates} apple/>}
     {day===0&&<DinnerGuide foods={rows(5).filter(isDinnerCandidate)}/>}
+    {day===1&&<><FoodGuide foods={cityDesserts} apple shared/><AomoriLunchGuide foods={aomoriLunch} plan={plan}/></>}
+    {day===2&&<LunchGuide foods={lunchCandidates}/>}
     <FoodGuide key={d.date} foods={meals}/>
    </section>
  </>}
@@ -270,7 +320,7 @@ export default function App(){
  {tab==='info'&&<section className="travel-info">
    <h1>旅遊資訊</h1>
    {[[4,'景點'],[6,'冬季自駕']].map(([key,label])=><details className="appendix" key={key}>
-    <summary>{label}</summary>{rows(key).length?<ul>{rows(key).map((r,i)=><li key={i}>{r.filter(Boolean).join(' · ')}</li>)}</ul>:<p>{empty}</p>}
+    <summary>{label}</summary>{rows(key).length?<ul>{rows(key).map((r,i)=><li key={i}>{(key===4?r.slice(0,4):r).filter(Boolean).join(' · ')}</li>)}</ul>:<p>{empty}</p>}
    </details>)}
    <PrepChecklist items={rows(7)} empty={empty}/>
    <section className="appendix travel-links"><h2>交通與天候</h2>

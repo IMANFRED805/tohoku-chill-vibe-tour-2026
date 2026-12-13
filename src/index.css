@@ -107,3 +107,32 @@
 .morning-groups li{display:flex;flex-wrap:wrap;gap:0 8px}
 
 .driving-icon{margin-inline-end:.35em}
+
+.day-heading,.attraction-card,.resort-options,.lunch-guide{scroll-margin-top:72px}
+.daily-winter-note{padding:8px 12px;margin-bottom:9px;background:#eff2ee;font-size:.85rem;color:var(--pine)}
+.attraction-guide h2 small{font:400 .85rem Georgia,serif;color:var(--apple)}
+.attraction-card{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:18px;padding:15px 0;border-top:1px solid var(--line)}
+.attraction-card figure{margin:0}
+.attraction-card img{display:block;width:100%;height:auto;aspect-ratio:8/5;object-fit:cover;border-radius:4px}
+.attraction-card figcaption,.attraction-ja{font-size:.78rem;color:#615742}
+.attraction-card h3{font-size:1.2rem;line-height:1.4}
+.attraction-card p{margin:4px 0;font-size:.875rem}
+.attraction-card .attraction-duration,.lunch-group h3{color:var(--apple);font-weight:700}
+.resort-options{padding-bottom:10px}
+.resort-options ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px;margin:6px 0}
+.lunch-group{margin-top:14px}
+.lunch-group h3{margin:0 0 6px}
+.lunch-timing{padding:6px 8px;background:#ebe6d7}
+.lunch-photo-frame{position:relative;overflow:hidden;border-radius:4px;aspect-ratio:1}
+.lunch-photo-atlas{position:absolute;width:300%;height:200%;max-width:none}
+@media(max-width:620px){
+ .attraction-card{grid-template-columns:1fr;gap:10px}
+ .attraction-card img{aspect-ratio:2/1}
+ .lunch-photo-frame{aspect-ratio:1.45}
+}
+
+.hakkoda-check .visibility-guide{margin:6px 0}
+.visibility-guide div{display:flex;gap:8px}
+.visibility-guide dt{font-weight:700}
+.visibility-guide dd{margin:0}
+.aomori-quick{font-size:.85rem}
