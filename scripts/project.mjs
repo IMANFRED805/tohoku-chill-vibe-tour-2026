@@ -95,7 +95,7 @@ export function project(workbook) {
         const duration=toMinutes(values[3])-toMinutes(values[2]);
         if(duration>0)values.push(duration);
       }
-      const includeTiming=page==='1'&&['2026-12-24','2026-12-25','2026-12-26','2026-12-27'].includes(values[0]);
+      const includeTiming=page==='1'&&['2026-12-24','2026-12-25','2026-12-26','2026-12-27','2026-12-28'].includes(values[0]);
       const eventMeta={};
       if(includeTiming){
         const type=row[headers.indexOf('類型')];
@@ -115,6 +115,10 @@ export function project(workbook) {
         if(eventMeta.kind==='餐飲')eventMeta.meal=true;
         const guests=String(row[headers.indexOf('適用旅客ID')]??'').split(',').map(value=>value.trim()).filter(id=>namesById.has(id));
         if(guests.length)eventMeta.guests=guests;
+        const pendingGuests=String(row[headers.indexOf('待確認旅客ID')]??'').split(',').map(value=>value.trim()).filter(id=>namesById.has(id)&&!guests.includes(id));
+        if(pendingGuests.length)eventMeta.pendingGuests=pendingGuests;
+        const publicNote=String(row[headers.indexOf('公開補充')]??'').trim();
+        if(publicNote)eventMeta.publicNote=publicNote;
         eventMeta.foodId=String(row[headers.indexOf('美食ID')]??'').trim()||undefined;
         eventMeta.stayId=String(row[headers.indexOf('住宿ID')]??'').trim()||undefined;
         eventMeta.transportId=String(row[headers.indexOf('交通ID')]??'').trim()||undefined;
@@ -144,12 +148,12 @@ export function project(workbook) {
         const fields=['午餐營業','午餐預算','午餐亮點','午餐推薦料理'];
         values.push(Object.fromEntries(fields.map(field=>[field,String(row[headers.indexOf(field)]??'').trim()])));
       }
-      if(page==='8'&&values[0]==='D04'){
+      if(page==='8'&&['D04','D05'].includes(values[0])){
         const travelers=String(row[headers.indexOf('適用旅客ID')]??'').split(',').map(id=>namesById.get(id.trim())).filter(Boolean);
-        values.push({travelers});
+        values.push({travelers,bookingNote:String(row[headers.indexOf('晚餐備註')]??'').trim()||undefined});
       }
       if(page==='4'){
-        const fields=['類型','特色','歷史文化','Highlights','停留分鐘','營業時間','門票','預約需求','官方連結','Google Maps','照片','照片來源','照片署名','冬季注意事項'];
+        const fields=['類型','特色','歷史文化','Highlights','停留分鐘','營業時間','門票','預約需求','官方連結','Google Maps','照片','照片來源','照片署名','冬季注意事項','集合位置','裝備提醒'];
         values.push({id:row[headers.indexOf(id)],...Object.fromEntries(fields.map(field=>[field,String(row[headers.indexOf(field)]??'').trim()]))});
       }
       if (page === '5') {
@@ -167,8 +171,6 @@ export function project(workbook) {
 }
 
 const safeNames = {
-  "I025": "分組活動｜雪鞋散步",
-  "I026": "分組活動｜下午茶",
   "I045": "分組交通｜往東京，車票待訂",
   "I047": "分組交通｜前往仙台空港",
   "I048": "分組航班｜仙台→名古屋國內線"

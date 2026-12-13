@@ -191,3 +191,10 @@
  .attraction-content.has-photo{grid-template-columns:1fr;gap:8px}
  .attraction-content img{aspect-ratio:8/5}
 }
+
+.event-participants{margin-top:3px}
+.event-participants p,.event-note,.resort-day-link{font-size:.83rem}
+.event-participants p+p{margin-top:2px}
+.event-participants .event-pending{color:var(--apple)}
+.event-note{margin-top:4px}
+.resort-day-link{margin:0 0 6px}

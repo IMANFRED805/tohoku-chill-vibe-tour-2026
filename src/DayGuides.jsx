@@ -9,14 +9,14 @@ export const lunchGuideId='day-03-lunch';
 export const aomoriLunchGuideId='day-02-lunch';
 export const attractionAnchor=(day,id)=>`${day}-spot-${id}`;
 
-export function AttractionDetail({spot,day}){
+export function AttractionDetail({spot,day,eventSuffix}){
  const [name,ja,area,status,info={}]=spot;
  const highlights=lines(info.Highlights);
  const duration=info['停留分鐘'];
  const resort=info['類型']==='館內活動';
  const summary=[info['類型']||area,duration&&`${duration.replace('（排隊另計）','')} 分鐘`,status==='選配'||status==='已預約'?status:''].filter(Boolean).join(' · ');
- const fields=[['冬季注意',info['冬季注意事項']],['門票',info['門票']],['開放時間',info['營業時間']],['預約',info['預約需求']]].filter(([,value])=>value);
- return <TimelineDetail id={info.id?attractionAnchor(day,info.id):undefined} title={name} summary={summary}>
+ const fields=[['集合',info['集合位置']],['裝備提醒',info['裝備提醒']],['冬季注意',info['冬季注意事項']],[info['集合位置']?'費用':'門票',info['門票']],['開放時間',info['營業時間']],['預約',info['預約需求']]].filter(([,value])=>value);
+ return <TimelineDetail id={info.id?attractionAnchor(day,eventSuffix?`${info.id}-${eventSuffix}`:info.id):undefined} title={name} summary={summary}>
   <div className={`attraction-content${info['照片']?' has-photo':''}`}>
    {info['照片']?.startsWith('https://')&&<figure>
     <img src={info['照片']} alt={name} loading="lazy" width={640} height={400}/>
@@ -27,7 +27,7 @@ export function AttractionDetail({spot,day}){
     {info['特色']&&<p>{info['特色']}</p>}
     {info['歷史文化']&&<p>{info['歷史文化']}</p>}
     {highlights.length>0&&<><h4>{resort?'館內活動選擇':'Highlights'}</h4><ul>{highlights.map(item=><li key={item}>{item}</li>)}</ul></>}
-    {duration&&<p className="attraction-duration">{info['類型']?.includes('表演')?'表演時間':'建議停留'}約 {duration.replace('（排隊另計）','')} 分鐘{duration.includes('排隊另計')?'（排隊另計）':''}</p>}
+    {duration&&<p className="attraction-duration">{info['集合位置']?'體驗時間':info['類型']?.includes('表演')?'表演時間':'建議停留'}約 {duration.replace('（排隊另計）','')} 分鐘{duration.includes('排隊另計')?'（排隊另計）':''}</p>}
     {fields.map(([label,value])=><p key={label}><strong>{label}</strong> · {value}</p>)}
     <div className="dinner-links">
      <a href={mapLink(info['Google Maps'],`${ja||name} ${area}`)}>Google Maps</a>
@@ -87,7 +87,7 @@ export function SharedShopping({spot,shopping,culture,id}){
 export function ItineraryDining({id,title,options}){
  if(!options.length)return null;
  return <TimelineDetail id={id} title={title} summary={options.map(({row})=>row[3]).filter(Boolean).join(' · ')} className="dinner-guide">
-  {options.map(({row,travelers=[],status})=>{
+  {options.map(({row,travelers=[],status,bookingNote})=>{
    const [name,ja,area,type,,,,dish,description,hours,holiday,map,official,address,,foodId,info]=row;
    return <article className="itinerary-dining-card" key={foodId}>
     {travelers.length>0&&<p className="dinner-type">{travelers.join('、')}</p>}
@@ -98,6 +98,7 @@ export function ItineraryDining({id,title,options}){
     {hours&&<p>{hours}</p>}
     {holiday&&<p>{holiday}</p>}
     {info?.['訂位方式']&&<p>{info['訂位方式']}</p>}
+    {bookingNote&&<p>{bookingNote}</p>}
     <div className="dinner-links">
      <a href={mapLink(map,`${ja||name} ${address||area}`)}>Google Maps</a>
      {official?.startsWith('https://')&&<a href={official}>店家官方資訊</a>}
