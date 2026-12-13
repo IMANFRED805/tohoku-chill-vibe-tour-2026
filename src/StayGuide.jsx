@@ -41,7 +41,7 @@ export default function StayGuide({stays,travelers,empty}){
      return <article className="stay-entry" key={name+index}>
       <figure><img src="/snow-country.webp" alt="" loading="lazy"/><figcaption>雪國旅宿示意</figcaption></figure>
       <div>{region&&<p className="stay-kicker">{region}</p>}<h3>{name}</h3>
-       {status&&<p className="stay-meta"><strong>住宿狀態：{status}</strong></p>}
+       {status&&status!=='已確認'&&<p className="stay-meta"><strong>住宿狀態：{status}</strong></p>}
        {meals&&<p className="stay-meta">{meals}</p>}
        {guests.length>0&&<p className="stay-meta">入住旅客 · {guests.join('、')}</p>}
        {(details.length>0||availableAmenities.length>0)&&<details className="stay-details"><summary>住宿詳情</summary>
