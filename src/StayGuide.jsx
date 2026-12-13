@@ -1,8 +1,7 @@
 import React,{useState} from 'react';
 import {Bath,CarFront,MapPin,Utensils,WashingMachine,ArrowUpDown,CookingPot,Wind} from 'lucide-react';
 
-const display=value=>value||'待確認';
-const facility=value=>({Y:'有',N:'無',YES:'有',NO:'無',TRUE:'有',FALSE:'無'}[String(value).trim().toUpperCase()]??display(value));
+const facility=value=>({Y:'有',N:'無',YES:'有',NO:'無',TRUE:'有',FALSE:'無'}[String(value).trim().toUpperCase()]??value);
 const daysBetween=(arrival,departure)=>(Date.parse(departure)-Date.parse(arrival))/86400000;
 const shortDate=date=>date?.replace(/^(\d{4})-/,'').replace('-','/')||'日期待確認';
 function mapLink(value,query){
@@ -29,16 +28,22 @@ export default function StayGuide({stays,travelers,empty}){
      const name=zh||ja||en||'旅宿名稱待確認';
      const nights=daysBetween(arrival,departure);
      const guests=guestsForStay(row);
+     const location=[region,Number.isInteger(nights)&&nights>0?`${nights} 晚`:null].filter(Boolean).join(' · ');
+     const meals=[['早餐',row[13]],['晚餐',row[14]]]
+       .filter(([,value])=>value).map(([label,value])=>`${label} ${facility(value)}`).join(' · ');
+     const details=[['中文名稱',zh],['日文名稱',ja],['英文名稱',en],['入住日期',arrival],['退房日期',departure],['Check-in',checkIn],['Check-out',checkOut],['最晚入住',latest],['房型',room],['地址',address],['自駕及接送',row[16]?.includes('接送')?row[16].split('\n').slice(1).join(' '):'']]
+       .filter(([,value])=>value);
+     const availableAmenities=amenities.filter(([, ,column])=>row[column]);
      return <article className="stay-entry" key={name+index}>
       <figure><img src="/snow-country.webp" alt="" loading="lazy"/><figcaption>雪國旅宿示意</figcaption></figure>
-      <div><p className="stay-kicker">{display(region)} · {Number.isInteger(nights)&&nights>0?nights+' 晚':'晚數待確認'}</p><h3>{name}</h3>
-       <p className="stay-meta">{shortDate(arrival)} – {shortDate(departure)}{status?' · '+status:''}</p>
-       <p className="stay-meta">早餐 {facility(row[13])} · 晚餐 {facility(row[14])}</p>
-       <p className="stay-meta">入住旅客 · {display(guests.join('、'))}</p>
-       <details className="stay-details"><summary>住宿詳情</summary>
-        <dl>{[['中文名稱',zh],['日文名稱',ja],['英文名稱',en],['入住日期',arrival],['退房日期',departure],['Check-in',checkIn],['Check-out',checkOut],['最晚入住',latest],['房型',room],['地址',address],['自駕及接送',row[16]?.includes('接送')?row[16].split('\n').slice(1).join(' '):''],['旅宿特色',''],['旅宿照片與圖片集','']].map(([label,value])=><div key={label}><dt>{label}</dt><dd>{display(value)}</dd></div>)}</dl>
-        <ul className="stay-amenities">{amenities.map(([Icon,label,i])=><li key={label}><Icon size={17} aria-hidden="true"/><span>{label} · {facility(row[i]?.split('\n')[0])}</span></li>)}</ul>
-       </details>
+      <div>{location&&<p className="stay-kicker">{location}</p>}<h3>{name}</h3>
+       <p className="stay-meta">{shortDate(arrival)} – {shortDate(departure)}{status&&<> · <strong>住宿狀態：{status}</strong></>}</p>
+       {meals&&<p className="stay-meta">{meals}</p>}
+       {guests.length>0&&<p className="stay-meta">入住旅客 · {guests.join('、')}</p>}
+       {(details.length>0||availableAmenities.length>0)&&<details className="stay-details"><summary>住宿詳情</summary>
+        {details.length>0&&<dl>{details.map(([label,value])=><div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>}
+        {availableAmenities.length>0&&<ul className="stay-amenities">{availableAmenities.map(([Icon,label,i])=><li key={label}><Icon size={17} aria-hidden="true"/><span>{label} · {facility(row[i].split('\n')[0])}</span></li>)}</ul>}
+       </details>}
        <a className="stay-map" href={mapLink(map,address||ja||name)}><MapPin size={16} aria-hidden="true"/>Google Maps</a>
       </div>
      </article>;
