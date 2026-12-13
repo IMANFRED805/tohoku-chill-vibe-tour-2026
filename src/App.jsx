@@ -3,7 +3,7 @@ import FoodGuide,{appleGuide,isAppleCandidate} from './FoodGuide.jsx';
 import DinnerGuide,{dinnerGuideId,isDinnerCandidate} from './DinnerGuide.jsx';
 import PrepChecklist from './PrepChecklist.jsx';
 import React,{useEffect,useState} from 'react';
-import {CalendarDays,Clock3,ChevronLeft,ChevronRight,Hotel,Info,List,MapPin,Train} from 'lucide-react';
+import {CalendarDays,ChevronLeft,ChevronRight,Hotel,Info,List,MapPin,Train} from 'lucide-react';
 
 const days=[
  ['青森','抵達青森',['青森','成田']],
@@ -27,7 +27,7 @@ const dayOneGroups=[
  ['friends',['P002','P003','P004'],'飛青森的路線'],
 ];
 const dayTwoPlans=[['A','Plan A','八甲田會合'],['B','Plan B','市區接送']];
-const formatDuration=minutes=>[minutes>=60&&`${Math.floor(minutes/60)} 小時`,minutes%60>0&&`${minutes%60} 分鐘`].filter(Boolean).join(' ');
+const formatDuration=minutes=>[minutes>=60&&`${Math.floor(minutes/60)} 小時`,minutes%60>0&&`${minutes%60} 分`].filter(Boolean).join(' ');
 function useSavedChoice(key,choices){
  const [choice,setChoice]=useState(()=>{
    try{
@@ -184,7 +184,14 @@ export default function App(){
      const {end,minutes,durationNote}=r[6]??{};
      const options=rows(10).filter(option=>option[0]===r[6]?.transfer);
      const mealLink=day===0&&(/蘋果甜點候選/.test(r[3])?appleGuide.id:/青森站附近晚餐/.test(r[3])?dinnerGuideId:null);
-     return <li key={i}><span className="event-time">{r[1]||'時間未定'}{end&&<small>→ {end}</small>}</span><div><h3>{r[3]}</h3><p>{[r[4],r[5]].filter(Boolean).join(' · ')}</p>{(minutes||durationNote)&&<p className="event-duration"><Clock3 size={15} aria-hidden="true"/><span>{minutes&&formatDuration(minutes)}{minutes&&durationNote&&' · '}{durationNote}</span></p>}{spot&&<p>{[spot[2],spot[3]].filter(Boolean).join(' · ')} · <a href={maps(spot[1]||spot[0])}>Google Maps</a></p>}
+     return <li key={i}>
+      <span className="event-time">
+       {r[1]||'時間未定'}{end&&<small>→ {end}</small>}
+       {(minutes||durationNote)&&<span className="event-duration">
+        {minutes?formatDuration(minutes):null}{minutes&&durationNote?'\n':null}{durationNote}
+       </span>}
+      </span>
+      <div><h3>{r[3]}</h3><p>{[r[4],r[5]].filter(Boolean).join(' · ')}</p>{spot&&<p>{[spot[2],spot[3]].filter(Boolean).join(' · ')} · <a href={maps(spot[1]||spot[0])}>Google Maps</a></p>}
        {mealLink&&<p><a href={`#${mealLink}`}>查看候選店家</a></p>}
        {options.length>0&&<details className="transfer-options"><summary>{r[6].transfer==='G005'?'Skyliner 候選班次':'新青森 → 青森站交通選項'}</summary>
          <dl>{options.map(([,name,departure,arrival,note,url,minutes])=><div key={name}>
@@ -204,7 +211,7 @@ export default function App(){
    <p className="facts">11 天 · 4 位旅客 · 自駕與鐵道</p>
  </header>:<header className="masthead"><button onClick={()=>open('summary')}>東北蘋果高級溫泉之旅</button></header>}
  <nav aria-label="主要導覽" className="journal-nav">{nav.map(([key,label,Icon])=><button aria-pressed={tab===key} key={key} onClick={()=>open(key)}><Icon size={17}/>{label}</button>)}</nav>
- <main>
+ <main className={tab==='daily'&&day<2?'daily-transport':undefined}>
  {tab==='summary'&&<>
    <section className="route"><h2>東北旅程路線</h2><p>青森 · 三澤 · 奧入瀨 · 十和田 · 田澤湖 · 秋田 · 銀山溫泉 · 仙台</p><small>仙台後分組移動</small></section>
    <h2>每日行程總覽</h2>

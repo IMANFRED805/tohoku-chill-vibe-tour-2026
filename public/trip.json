@@ -21,7 +21,7 @@
       "",
       "暫定",
       {
-        "durationNote": "Skyliner 約 41–47 分鐘，另留上野轉乘時間",
+        "durationNote": "約 41–47 分\n另留轉乘時間",
         "lane": "mine",
         "end": "",
         "transfer": "G005"
@@ -85,7 +85,7 @@
       "",
       "暫定",
       {
-        "durationNote": "機場 → 青森市區自駕約 30 分鐘；直接前往界 津輕約 45–60 分鐘",
+        "durationNote": "市區約 30 分\n界 津輕約 45–60 分",
         "lane": "friends",
         "end": ""
       }
@@ -98,7 +98,7 @@
       "",
       "暫定",
       {
-        "durationNote": "JR 約 6–7 分鐘，青森站到飯店步行約 10 分鐘",
+        "durationNote": "JR 6–7 分\n步行約 10 分",
         "lane": "mine",
         "end": "",
         "transfer": "G006"
@@ -137,7 +137,7 @@
       "八甲田ロープウェー",
       "暫定",
       {
-        "durationNote": "纜車單程約 10 分鐘",
+        "durationNote": "單程約 10 分",
         "plan": "A",
         "order": 2,
         "end": ""
@@ -177,7 +177,7 @@
       "",
       "暫定",
       {
-        "durationNote": "青森市區 → 青森屋，自駕估 1 小時 30 分鐘–2 小時",
+        "durationNote": "自駕估 90–120 分",
         "plan": "共通",
         "order": 5,
         "end": "16:00"
@@ -231,7 +231,7 @@
       "",
       "暫定",
       {
-        "durationNote": "自駕暫抓 1 小時 30 分鐘",
+        "durationNote": "自駕約 60 分\n雪天另留時間",
         "plan": "A",
         "order": 1.2,
         "end": ""
@@ -258,7 +258,7 @@
       "",
       "暫定",
       {
-        "durationNote": "山麓 → 青森市區，自駕估 45–60 分鐘",
+        "durationNote": "自駕估 45–60 分",
         "plan": "A",
         "order": 2.2,
         "end": ""
@@ -272,7 +272,7 @@
       "",
       "暫定",
       {
-        "durationNote": "界 津輕 → 青森市區，自駕估 45–70 分鐘",
+        "durationNote": "自駕估 45–70 分",
         "plan": "B",
         "order": 2,
         "end": ""

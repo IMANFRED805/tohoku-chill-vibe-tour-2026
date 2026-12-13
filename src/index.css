@@ -87,9 +87,9 @@
 .route-switch button{min-height:48px;padding:5px 8px;border-radius:5px;color:var(--pine);font-size:.9rem;line-height:1.4}
 .route-switch button[aria-pressed=true]{background:var(--pine);color:var(--paper)}
 .route-switch strong,.route-switch small{display:block}
-.event-duration{display:flex;align-items:baseline;gap:6px;margin-top:3px}
-.event-duration svg{position:relative;top:2px;flex:none;align-self:start;margin-top:3px}
-.timeline li .event-duration{color:var(--pine);font-weight:600}
+.daily-transport .timeline li{grid-template-columns:118px minmax(0,1fr)}
+.event-duration{display:block;width:fit-content;max-width:100%;margin-top:4px;padding:3px 6px;background:#e8eee8;border-radius:3px;color:var(--pine);font:600 .75rem/1.4 "Noto Sans TC",system-ui,sans-serif;white-space:pre-line}
+@media(max-width:560px){.daily-transport .timeline li{grid-template-columns:103px minmax(0,1fr)}}
 .hakkoda-check{margin-bottom:8px}
 .meal-selection{scroll-margin-top:72px;margin:10px 0 0;padding:0 14px 4px;background:#f4efe3;border-block:1px solid var(--line)}
 .meal-selection>summary{padding:9px 0;min-height:52px;color:var(--pine);cursor:pointer}
