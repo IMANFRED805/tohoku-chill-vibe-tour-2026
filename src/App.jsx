@@ -82,14 +82,14 @@ function weatherCondition(code){
 }
 const weatherTime=value=>typeof value==='string'?value.slice(11,16):'';
 const temperature=value=>Number.isFinite(value)?`${value}°C`:'';
-function WeatherPanel({locations,date,illustrated=false}){
+function WeatherPanel({locations,date}){
   const [place,setPlace]=useState(locations[0]);
   const [forecast,setForecast]=useState(undefined);
   useEffect(()=>{
     const controller=new AbortController();
     const [latitude,longitude]=places[place];
-    const daily='temperature_2m_min,temperature_2m_max,apparent_temperature_min,snowfall_sum,sunrise,sunset';
-    const query=new URLSearchParams({latitude,longitude,timezone:'Asia/Tokyo',daily:illustrated?`${daily},weather_code`:daily,start_date:date,end_date:date});
+    const daily='temperature_2m_min,temperature_2m_max,apparent_temperature_min,snowfall_sum,sunrise,sunset,weather_code';
+    const query=new URLSearchParams({latitude,longitude,timezone:'Asia/Tokyo',daily,start_date:date,end_date:date});
     fetch('https://api.open-meteo.com/v1/forecast?'+query,{signal:controller.signal})
       .then(response=>{if(!response.ok)throw Error();return response.json();})
       .then(({daily:data})=>{
@@ -97,7 +97,7 @@ function WeatherPanel({locations,date,illustrated=false}){
       })
       .catch(()=>{if(!controller.signal.aborted)setForecast(null);});
     return ()=>controller.abort();
-  },[place,date,illustrated]);
+  },[place,date]);
   const locationPicker=<select aria-label="天氣預報地點" value={place} onChange={event=>{setForecast(undefined);setPlace(event.target.value);}}>{locations.map(name=><option key={name}>{name}</option>)}</select>;
   const d=forecast;
   const high=d?.temperature_2m_max?.[0];
@@ -109,10 +109,6 @@ function WeatherPanel({locations,date,illustrated=false}){
   const sunrise=weatherTime(d?.sunrise?.[0]);
   const sunset=weatherTime(d?.sunset?.[0]);
   const message=d===undefined?'查詢中…':'該日尚無可用預報';
-  if(!illustrated){
-    const summary=[airTemperature,feelsLike&&`最低體感 ${feelsLike}`,snow&&`降雪 ${snow}`,sunrise&&`日出 ${sunrise}`,sunset&&`日落 ${sunset}`].filter(Boolean).join(' · ');
-    return <div className="weather">{locationPicker}<p aria-live="polite">{summary||message}</p></div>;
-  }
   const condition=weatherCondition(d?.weather_code?.[0]);
   const metrics=[['🌡️','氣溫',airTemperature],['🧣','最低體感',feelsLike],['❄️','降雪量',snow],['🌅','日出',sunrise],['🌇','日落',sunset]];
   return <section className="weather-note" aria-label="當日天氣預報">
@@ -233,7 +229,7 @@ export default function App(){
    <section className="day-heading" id={day<2?`day-${number(day)}`:undefined} tabIndex={day<2?-1:undefined}>
     <p className="series">Day {number(day)} · {dateText(d.date)}</p><p className="city">{d.city}</p><h1>{d.theme}</h1>
     {banner?<figure className="day-banner"><img src={banner[0]} width={1774} height={887} alt={banner[1]}/></figure>:<figure className="art-slot" aria-label="每日插畫預留位置"><span>每日插畫待補</span></figure>}
-    <WeatherPanel key={d.date} locations={d.locations} date={d.date} illustrated={day===0}/>
+    <WeatherPanel key={d.date} locations={d.locations} date={d.date}/>
    </section>
    <section className="day-notes day-stays"><div><h2>住宿</h2>{stays(d.date).length?stays(d.date).map(r=>{
      const target=stayAnchor(r);
