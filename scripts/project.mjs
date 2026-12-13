@@ -96,7 +96,7 @@ export function project(workbook) {
         const duration=toMinutes(values[3])-toMinutes(values[2]);
         if(duration>0)values.push(duration);
       }
-      const includeTiming=page==='1'&&['2026-12-24','2026-12-25','2026-12-26','2026-12-27','2026-12-28','2026-12-29'].includes(values[0]);
+      const includeTiming=page==='1'&&['2026-12-24','2026-12-25','2026-12-26','2026-12-27','2026-12-28','2026-12-29','2026-12-30','2026-12-31'].includes(values[0]);
       const eventMeta={};
       if(includeTiming){
         const type=row[headers.indexOf('類型')];
@@ -115,7 +115,7 @@ export function project(workbook) {
           if(ids.length)eventMeta[key]=ids;
         }
         if(row[headers.indexOf('行程範圍')]==='僅導覽')eventMeta.guideOnly=true;
-        if(['2026-12-26','2026-12-27'].includes(values[0]))eventMeta.weatherNote=String(row[headers.indexOf('雨雪備案')]??'').trim()||undefined;
+        if(['2026-12-26','2026-12-27','2026-12-30','2026-12-31'].includes(values[0]))eventMeta.weatherNote=String(row[headers.indexOf('雨雪備案')]??'').trim()||undefined;
         eventMeta.id=row[headers.indexOf(id)];
         eventMeta.kind=row[headers.indexOf('類型')]??undefined;
         if(eventMeta.kind==='餐飲')eventMeta.meal=true;
@@ -131,6 +131,18 @@ export function project(workbook) {
         eventMeta.stayId=String(row[headers.indexOf('住宿ID')]??'').trim()||undefined;
         eventMeta.transportId=String(row[headers.indexOf('交通ID')]??'').trim()||undefined;
         eventMeta.end=String(row[headers.indexOf('結束時間')]??'').trim()||undefined;
+        const suggestedStart=String(row[headers.indexOf('公開建議開始時間')]??'').trim();
+        const suggestedEnd=String(row[headers.indexOf('公開建議結束時間')]??'').trim();
+        if(suggestedStart){
+          values[1]=suggestedStart;
+          eventMeta.end=suggestedEnd||undefined;
+        }
+        const navLabel=String(row[headers.indexOf('公開導航標籤')]??'').trim();
+        const navUrl=String(row[headers.indexOf('Google Maps')]??'').trim();
+        if(navLabel&&/^https:\/\//.test(navUrl))eventMeta.navigation={label:navLabel,url:navUrl};
+        const related=String(row[headers.indexOf('公開關聯行程')]??'').trim();
+        const match=/^D(0[1-9]|1[01]):(I\d+)｜(.+)$/.exec(related);
+        if(match)eventMeta.relatedEvent={url:`#day-${match[1]}-event-${match[2]}`,label:match[3]};
       }
       if (page === '1' && values[0] === '2026-12-24') {
         const travelers = String(row[headers.indexOf('適用旅客ID')] ?? '').split(',').map(code => code.trim()).filter(Boolean);
@@ -156,9 +168,10 @@ export function project(workbook) {
       if(page==='11'&&row[headers.indexOf(id)]!=='SH001'){
         if(row[headers.indexOf('用途')]!=='行程購物導覽')return [];
         const fields=['一般營業','年末營業','停留分鐘','官方連結','搭配','查核日期'];
+        if(row[headers.indexOf('商店類別')])fields.push('商店類別');
         values.push({id:row[headers.indexOf(id)],...Object.fromEntries(fields.map(field=>[field,String(row[headers.indexOf(field)]??'').trim()]))});
       }
-      if(page==='12'&&!['LC022','LC010','LC028','LC029'].includes(row[headers.indexOf(id)]))return [];
+      if(page==='12'&&!['LC022','LC010','LC028','LC029','LC030','LC032','LC034','LC040','LC041','LC042','LC043','LC044','LC045'].includes(row[headers.indexOf(id)]))return [];
       if(page==='12'){
         values.push(row[headers.indexOf(id)]);
         if(row[headers.indexOf(id)]!=='LC022')values.push(String(row[headers.indexOf('文化背景與特色')]??'').trim());
@@ -178,7 +191,7 @@ export function project(workbook) {
       if (page === '5') {
         values.push(row[headers.indexOf(id)]);
         const fields=['Tabelog評價','價格區間','訂位方式','價位星級','特色標籤','亮點','食べログ連結','吸菸資訊','快速選擇'];
-        if(values[14]==='盛岡午餐')fields.push('停車','查核狀態','官方補充連結');
+        if(['盛岡午餐','秋田鄉土午餐','大晦日午餐'].includes(values[14]))fields.push('停車','查核狀態','官方補充連結');
         values.push(Object.fromEntries(fields.map(field=>[field,String(row[headers.indexOf(field)]??'').trim()])));
       }
       if (page === '7' || page === '9') values.push(row[headers.indexOf(id)]);
@@ -205,6 +218,11 @@ export function projectOverview(tab){
     }
     if(banner&&!/^\/day-\d{2}-[a-z0-9-]+\.webp$/.test(banner))throw new Error('Invalid overview banner: '+day);
     seen.add(day);
+    if(['D07','D08'].includes(day)){
+      const introduction=String(row[headers.indexOf('每日行程介紹')]??'').trim();
+      const highlights=String(row[headers.indexOf('今日 Highlights')]??'').split('\n').map(value=>value.trim()).filter(Boolean);
+      if(introduction||highlights.length)entry.push({introduction,highlights});
+    }
     return entry;
   }).sort((a,b)=>a[0].localeCompare(b[0]));
 }
