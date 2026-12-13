@@ -240,3 +240,45 @@
 @media(min-width:760px){
  .stay-preview{grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:18px}
 }
+
+.overview-header{padding:clamp(16px,3vw,28px) 0 12px;text-align:center}
+.overview-header h1,.overview-days h2,.overview-day-copy h3,.masthead{font-family:ui-rounded,"Hiragino Maru Gothic ProN",var(--sans)}
+.overview-header h1{font-size:clamp(1.35rem,6vw,1.95rem);line-height:1.38;letter-spacing:.015em}
+.overview-subtitle{color:var(--pine);font-size:.77rem;letter-spacing:.1em}
+.overview-tagline{margin-top:4px;color:var(--apple);font-weight:600;font-size:.86rem}
+.overview-dates{margin-top:3px;color:#655a49;font: .8rem/1.5 Georgia,serif;font-variant-numeric:tabular-nums}
+.overview-layout{display:grid;grid-template-areas:"map" "facts" "days";grid-template-columns:minmax(0,1fr);gap:12px}
+.overview-map{grid-area:map;min-width:0}
+.overview-map figure{margin:0}
+.map-open{position:relative;display:block;width:100%;text-align:left}
+.map-open img{display:block;width:100%;height:auto;border-radius:6px;mix-blend-mode:multiply}
+.map-open>span{position:absolute;bottom:8px;right:8px;display:flex;align-items:center;gap:5px;padding:6px 9px;background:var(--paper);color:var(--pine);border:1px solid var(--line);border-radius:5px;font-size:.75rem}
+.overview-map figcaption{margin-top:6px;color:#655a49;font-size:.75rem;line-height:1.6}
+.overview-facts{grid-area:facts;display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:4px 15px;padding:8px 0;border-block:1px solid var(--line);color:var(--pine);font-size:.82rem}
+.overview-facts small{display:block;color:#655a49;font-size:.69rem;text-align:center}
+.overview-days{grid-area:days;min-width:0}
+.overview-days h2{font-size:clamp(1.15rem,4vw,1.4rem);margin:0 0 2px}
+.overview-list{list-style:none;padding:0}
+.overview-list li{border-bottom:1px solid var(--line)}
+.overview-list a{display:grid;grid-template-columns:49px minmax(0,1fr) 16px;align-items:start;gap:11px;min-height:44px;padding:11px 2px;color:inherit;text-decoration:none;border-radius:3px}
+.overview-list a:hover{background:#eee9dd}
+.overview-list a>svg{color:var(--pine);align-self:center}
+.overview-day-index{display:grid;color:var(--apple);font-size:.72rem;line-height:1.5}
+.overview-day-index time{font:600 1rem/1.55 Georgia,serif;font-variant-numeric:tabular-nums}
+.overview-day-copy h3{font-size:1rem;line-height:1.4;margin:1px 0 3px}
+.overview-day-copy p{font-size:.84rem;line-height:1.6;color:#514b3e}
+.overview-day-copy .overview-city{color:var(--apple);font-size:.72rem;line-height:1.35}
+.overview-day-copy .overview-lodging{margin-top:3px;color:#655a49;font-size:.75rem}
+.map-dialog{position:fixed;inset:0;margin:auto;width:min(94vw,940px);max-width:none;max-height:min(94dvh,1080px);overflow:hidden;padding:0;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--pine)}
+.map-dialog[open]{display:flex;flex-direction:column}
+.map-dialog::backdrop{background:#203331b3}
+.map-dialog-tools{padding:3px 8px 3px 12px;display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--line)}
+.map-dialog-tools h2{flex:1;font:700 .95rem/1.4 var(--sans);margin:0}
+.map-dialog-tools button{min-width:44px;min-height:44px;padding-inline:5px;font-size:.8rem;white-space:nowrap}
+.map-dialog-tools button svg{margin:auto}
+.map-viewport{min-height:0;overflow:auto;overscroll-behavior:contain}
+.map-viewport img{display:block;width:min(100%,800px);max-width:none;height:auto;margin:0 auto}
+.map-viewport img.is-enlarged{width:1199px;margin:0}
+@media(min-width:860px){
+ .overview-layout{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);grid-template-rows:auto 1fr;grid-template-areas:"map facts" "map days";column-gap:clamp(18px,3vw,35px);align-items:start}
+}

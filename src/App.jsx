@@ -1,3 +1,4 @@
+import TripOverview,{OverviewHeader,tripName} from './TripOverview.jsx';
 import StayGuide,{stayAnchor} from './StayGuide.jsx';
 import FoodGuide,{appleGuide,isAppleCandidate} from './FoodGuide.jsx';
 import DinnerGuide,{dinnerGuideId,isDinnerCandidate} from './DinnerGuide.jsx';
@@ -81,7 +82,6 @@ const travelLinks=[
  ['東京・關東','日本氣象廳東京天氣','https://www.jma.go.jp/bosai/forecast/#area_type=offices&area_code=130000'],
 ];
 const maps=label=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(label+' 日本');
-const names=rows=>rows.map(r=>r[3]||r[4]).filter(Boolean).join('／');
 const places={'十和田市':[40.61,141.21],'八甲田山麓':[40.678,140.827],'八戶':[40.51,141.49],'青森':[40.82,140.74],'盛岡':[39.70,141.15],'仙台':[38.26,140.87],'山形':[38.25,140.34],'秋田':[39.72,140.10],'三澤':[40.68,141.37],'奧入瀨':[40.58,140.98],'田澤湖':[39.72,140.66],'湯澤':[39.16,140.49],'銀山溫泉':[38.57,140.53],'東京':[35.71,139.80],'成田':[35.77,140.39],'名古屋':[35.18,136.91]};
 function weatherCondition(code){
   if(code===0)return ['☀️','晴天'];
@@ -154,6 +154,7 @@ export default function App(){
      const index=anchorDay(target);
      if(index>=0){setDay(index);setTab('daily');}
      if(target.startsWith('stay-')){setTab('hotels');}
+     if(!target){setTab('summary');}
    }
    window.addEventListener('hashchange',followFragment);
    return ()=>window.removeEventListener('hashchange',followFragment);
@@ -191,6 +192,7 @@ export default function App(){
  const events=date=>rows(1).filter(r=>r[0]===date&&!isCancelled(r[5]));
  const stays=date=>rows(3).filter(r=>!isCancelled(r[5])&&r[0]&&r[1]&&r[0]<=date&&date<r[1]);
  const images=data?.['13'];
+ const overview=rows(14);
  const roster=new Map(rows(9).map(([name,id])=>[id,name]));
  const dayOneRoutes=dayOneGroups.map(([key,ids,fallback])=>{
    const names=ids.map(id=>roster.get(id)).filter(Boolean);
@@ -216,7 +218,8 @@ export default function App(){
  const lunchCandidates=rows(5).filter(row=>row[5]===d.date&&isLunchCandidate(row));
  const activeRoute=traveler==='all'?route:traveler==='P001'?'mine':'friends';
  const visibleRoute=dailyEvents.filter(row=>isVisibleEvent(row)&&(row[6]?.lane===activeRoute||(traveler!=='all'&&row[6]?.guests?.includes(traveler)))).sort((a,b)=>a[6].order-b[6].order);
- const banner=dayBanners[day];
+ const overviewBanner=overview.find(row=>row[1]===d.date)?.[5];
+ const banner=overviewBanner?[overviewBanner,dayBanners.find(([path])=>path===overviewBanner)?.[1]||d.theme]:data?.[14]?null:dayBanners[day];
  const splitDay=dailyEvents.some(r=>r[6]?.lane);
  const visibleEvents=splitDay?visibleRoute:planRows.length?visiblePlan:dailyEvents.filter(isVisibleEvent);
  const stayForEvent=row=>{
@@ -312,21 +315,11 @@ export default function App(){
  const dateNavigation=(tab==='daily'||tab==='food')&&<DateNavigation days={days} day={day} selectDay={selectDay} roster={roster} traveler={traveler} chooseTraveler={chooseTraveler}/>;
  return <TripPhotoProvider index={images}><TimelineDetailMemory scope={`${tab}:${day}:${day===1?plan:day===0?activeRoute:''}`}>
  <div className={`journal${dateNavigation?' has-date-navigation':''}`}>
- {tab==='summary'?<header className="cover">
-   <p className="series">Chill Vibe Travel Journal</p>
-   <img className="banner" src="/snow-country.webp" alt="雪林、溫泉旅宿與青森蘋果的冬日示意插畫"/>
-   <h1>東北蘋果高級溫泉之旅</h1>
-   <p className="dates">2026.12.24 – 2027.01.03</p>
-   <p className="facts">11 天 · 4 位旅客 · 自駕與鐵道</p>
- </header>:<header className="masthead"><button onClick={()=>navigate('summary')}>東北蘋果高級溫泉之旅</button></header>}
+ {tab==='summary'?<OverviewHeader/>:<header className="masthead"><button onClick={()=>navigate('summary')}>{tripName}</button></header>}
  <TripNavigation tab={tab} open={navigate} desktopTabs={nav}/>
  {dateNavigation}
  <main className={tab==='daily'&&day<4?'daily-transport':undefined}>
- {tab==='summary'&&<>
-   <section className="route"><h2>東北旅程路線</h2><p>青森 · 三澤 · 奧入瀨 · 十和田 · 田澤湖 · 秋田 · 銀山溫泉 · 仙台</p><small>仙台後分組移動</small></section>
-   <h2>每日行程總覽</h2>
-   <ol className="day-list">{days.map((item,i)=><li key={item.date}><button onClick={()=>selectDay(i)}><span className="day-index"><small>Day {number(i)}</small><strong>{dateText(item.date)}</strong></span><span className="day-copy"><small>{item.city}</small><strong>{item.theme}</strong><span>{events(item.date).filter(r=>!(/飯店早餐|午餐待定|晚餐待定|午餐？/.test(r[3]))).slice(0,3).map(r=>r[3]).join('／')||empty}</span>{names(stays(item.date))&&<span className="stay-note">住宿 · {names(stays(item.date))}</span>}</span><ChevronRight size={16}/></button></li>)}</ol>
- </>}
+ {tab==='summary'&&<TripOverview overview={overview} staysFor={stays} travelerCount={roster.size} empty={empty}/>}
  {tab==='daily'&&<>
    <section className={banner?'day-heading day-heading-illustrated':'day-heading day-heading-text'} id={dayId} tabIndex={-1}>
     {banner?<>

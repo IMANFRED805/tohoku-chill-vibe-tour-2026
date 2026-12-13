@@ -169,7 +169,27 @@ export function project(workbook) {
     });
   })]));
   publicData[13]=projectImageIndex(workbook['14 圖片索引'],publicData);
+  publicData[14]=projectOverview(workbook['00 旅程總覽']);
   return publicData;
+}
+
+export function projectOverview(tab){
+  if(!tab)return [];
+  const [headers,...rows]=tab;
+  const fields=['day_id','日期','每日旅行主題','首頁旅行摘要','主要地區','Banner 圖片關聯'];
+  const indexes=fields.map(field=>headers.indexOf(field));
+  if(indexes.some(index=>index===-1))throw new Error('Unexpected columns: 00 旅程總覽');
+  const seen=new Set();
+  return rows.filter(row=>row[indexes[2]]).map(row=>{
+    const entry=indexes.map(index=>String(row[index]??'').trim());
+    const [day,date,title,summary,region,banner]=entry;
+    if(!/^D(?:0[1-9]|1[01])$/.test(day)||seen.has(day)||!/^20\d{2}-\d{2}-\d{2}$/.test(date)||!title||!summary||!region){
+      throw new Error('Invalid overview row: '+day);
+    }
+    if(banner&&!/^\/day-\d{2}-[a-z0-9-]+\.webp$/.test(banner))throw new Error('Invalid overview banner: '+day);
+    seen.add(day);
+    return entry;
+  }).sort((a,b)=>a[0].localeCompare(b[0]));
 }
 
 function imageUrl(value){
