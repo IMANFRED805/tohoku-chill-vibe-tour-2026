@@ -58,6 +58,12 @@ export const schema = {
   ]
 };
 export function project(workbook) {
+  const [travelerTab, , travelerField] = schema[9][0];
+  const [travelerHeaders = [], ...travelerRows] = workbook[travelerTab] ?? [];
+  const publicTravelerNames = travelerRows
+    .filter(row => row[travelerHeaders.indexOf('公開範圍')] === '公開')
+    .map(row => String(row[travelerHeaders.indexOf(travelerField)] ?? '').trim())
+    .filter(Boolean);
   return Object.fromEntries(Object.entries(schema).map(([page, tabs]) => [page, tabs.flatMap(([tab, id, list]) => {
     const [headers, ...rows] = workbook[tab] ?? [];
     const fields = list.match(/Google Maps|[^ ]+/g);
@@ -67,7 +73,15 @@ export function project(workbook) {
     const approved = rows.filter(row => row[headers.indexOf('公開範圍')] === '公開');
     const ids = approved.map(row => row[headers.indexOf(id)]);
     if (ids.some(value => !value) || new Set(ids).size !== ids.length) throw new Error('Invalid approved IDs: ' + tab);
-    return approved.map(row => fields.map(field => clean(tab, field, row[headers.indexOf(field)], row[headers.indexOf(id)])));
+    return approved.map(row => {
+      const values = fields.map(field => clean(tab, field, row[headers.indexOf(field)], row[headers.indexOf(id)]));
+      if (page === '3') {
+        const names = String(row[headers.indexOf('備註')] ?? '').split(/[&＆\r\n]+/).map(name => name.trim()).filter(Boolean);
+        // Roster order conveys neither room assignments nor who paid.
+        values.push([...new Set(publicTravelerNames)].filter(name => names.includes(name)));
+      }
+      return values;
+    });
   })]));
 }
 

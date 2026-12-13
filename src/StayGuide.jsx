@@ -13,27 +13,30 @@ function mapLink(value,query){
   return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(query+' 日本');
 }
 const amenities=[[Utensils,'早餐',13],[Utensils,'晚餐',14],[Bath,'溫泉',15],[CarFront,'停車場',16],[WashingMachine,'洗衣',17],[Wind,'烘衣',18],[ArrowUpDown,'電梯',19],[CookingPot,'廚房',20]];
+const guestsForStay=row=>Array.isArray(row[21])?row[21]:[];
 
 export default function StayGuide({stays,travelers,empty}){
  const [active,setActive]=useState('');
- const groups=Object.entries(Object.groupBy([...stays].sort((a,b)=>a[0].localeCompare(b[0])),row=>row[0]));
+ const visibleStays=stays.filter(row=>!active||guestsForStay(row).includes(active));
+ const groups=Object.entries(Object.groupBy(visibleStays.sort((a,b)=>a[0].localeCompare(b[0])),row=>row[0]));
  return <div className="stay-guide">
   <header className="stay-intro"><h1>雪國旅宿選集</h1><p>依入住日期查閱住宿、供餐與旅宿設備。</p></header>
   <div className="stay-filters" aria-label="依旅客查看住宿">{['',...travelers.map(row=>row[0]).filter(Boolean)].map(name=><button type="button" key={name} aria-pressed={active===name} onClick={()=>setActive(name)}>{name||'全員'}</button>)}</div>
-  <div aria-live="polite">{active?<p className="stay-empty">{active} 的住宿分組尚未授權共享。</p>:!stays.length?<p>{empty}</p>:groups.map(([date,items])=><section key={date} className="stay-date">
+  <div aria-live="polite">{!groups.length?<p className="stay-empty">{active?`目前沒有 ${active} 的住宿資料。`:empty}</p>:groups.map(([date,items])=><section key={date} className="stay-date">
    <h2>{shortDate(date)} 入住</h2>
    {items.map((row,index)=>{
      const [arrival,departure,region,zh,ja,status,en,address,map,checkIn,checkOut,latest,room]=row;
      const name=zh||ja||en||'旅宿名稱待確認';
      const nights=daysBetween(arrival,departure);
+     const guests=guestsForStay(row);
      return <article className="stay-entry" key={name+index}>
       <figure><img src="/snow-country.webp" alt="" loading="lazy"/><figcaption>雪國旅宿示意</figcaption></figure>
       <div><p className="stay-kicker">{display(region)} · {Number.isInteger(nights)&&nights>0?nights+' 晚':'晚數待確認'}</p><h3>{name}</h3>
        <p className="stay-meta">{shortDate(arrival)} – {shortDate(departure)}{status?' · '+status:''}</p>
        <p className="stay-meta">早餐 {facility(row[13])} · 晚餐 {facility(row[14])}</p>
-       <p className="stay-meta">適用旅客 · 待確認</p>
+       <p className="stay-meta">入住旅客 · {display(guests.join('、'))}</p>
        <details className="stay-details"><summary>住宿詳情</summary>
-        <dl>{[['中文名稱',zh],['日文名稱',ja],['英文名稱',en],['入住日期',arrival],['退房日期',departure],['Check-in',checkIn],['Check-out',checkOut],['最晚入住',latest],['房型',room],['地址',address],['住宿分組',''],['自駕及接送',row[16]?.includes('接送')?row[16].split('\n').slice(1).join(' '):''],['旅宿特色',''],['旅宿照片與圖片集','']].map(([label,value])=><div key={label}><dt>{label}</dt><dd>{display(value)}</dd></div>)}</dl>
+        <dl>{[['中文名稱',zh],['日文名稱',ja],['英文名稱',en],['入住日期',arrival],['退房日期',departure],['Check-in',checkIn],['Check-out',checkOut],['最晚入住',latest],['房型',room],['地址',address],['自駕及接送',row[16]?.includes('接送')?row[16].split('\n').slice(1).join(' '):''],['旅宿特色',''],['旅宿照片與圖片集','']].map(([label,value])=><div key={label}><dt>{label}</dt><dd>{display(value)}</dd></div>)}</dl>
         <ul className="stay-amenities">{amenities.map(([Icon,label,i])=><li key={label}><Icon size={17} aria-hidden="true"/><span>{label} · {facility(row[i]?.split('\n')[0])}</span></li>)}</ul>
        </details>
        <a className="stay-map" href={mapLink(map,address||ja||name)}><MapPin size={16} aria-hidden="true"/>Google Maps</a>
