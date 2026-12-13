@@ -96,7 +96,7 @@ export function project(workbook) {
         const duration=toMinutes(values[3])-toMinutes(values[2]);
         if(duration>0)values.push(duration);
       }
-      const includeTiming=page==='1'&&['2026-12-24','2026-12-25','2026-12-26','2026-12-27','2026-12-28','2026-12-29','2026-12-30','2026-12-31'].includes(values[0]);
+      const includeTiming=page==='1'&&values[0]>='2026-12-24'&&values[0]<='2027-01-03';
       const eventMeta={};
       if(includeTiming){
         const type=row[headers.indexOf('類型')];
@@ -191,10 +191,14 @@ export function project(workbook) {
       if (page === '5') {
         values.push(row[headers.indexOf(id)]);
         const fields=['Tabelog評價','價格區間','訂位方式','價位星級','特色標籤','亮點','食べログ連結','吸菸資訊','快速選擇'];
-        if(['盛岡午餐','秋田鄉土午餐','大晦日午餐'].includes(values[14]))fields.push('停車','查核狀態','官方補充連結');
+        if(['盛岡午餐','秋田鄉土午餐','大晦日午餐','仙台元旦午餐','東京同學聚餐','東京元旦晚餐'].includes(values[14]))fields.push('停車','查核狀態','官方補充連結');
         values.push(Object.fromEntries(fields.map(field=>[field,String(row[headers.indexOf(field)]??'').trim()])));
       }
       if (page === '7' || page === '9') values.push(row[headers.indexOf(id)]);
+      if(page==='7'){
+        const note=String(row[headers.indexOf('備註')]??'').trim();
+        if(note)values.push(note);
+      }
       return [values];
     });
   })]));
@@ -218,7 +222,7 @@ export function projectOverview(tab){
     }
     if(banner&&!/^\/day-\d{2}-[a-z0-9-]+\.webp$/.test(banner))throw new Error('Invalid overview banner: '+day);
     seen.add(day);
-    if(['D07','D08'].includes(day)){
+    if(['D07','D08','D09','D10','D11'].includes(day)){
       const introduction=String(row[headers.indexOf('每日行程介紹')]??'').trim();
       const highlights=String(row[headers.indexOf('今日 Highlights')]??'').split('\n').map(value=>value.trim()).filter(Boolean);
       if(introduction||highlights.length)entry.push({introduction,highlights});
