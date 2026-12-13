@@ -9,13 +9,14 @@ function stayPeriod([arrival,departure]){
  const duration=Number.isInteger(nights)&&nights>0?`（${nights} 晚）`:'';
  return `${shortDate(arrival)}–${shortDate(departure)}${duration}`;
 }
-function mapLink(value,query){
+export function mapLink(value,query){
   try {
     const url=new URL(value);
     if(url.protocol==='https:'&&['www.google.com','maps.google.com','maps.app.goo.gl','goo.gl'].includes(url.hostname))return url.href;
   } catch {}
   return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(query+' 日本');
 }
+export const stayAnchor=row=>`stay-${row[22]||encodeURIComponent([row[0],row[3]||row[4]||row[6]].join('-'))}`;
 const amenities=[[Utensils,'早餐',13],[Utensils,'晚餐',14],[Bath,'溫泉',15],[CarFront,'停車場',16],[WashingMachine,'洗衣',17],[Wind,'烘衣',18],[ArrowUpDown,'電梯',19],[CookingPot,'廚房',20]];
 const guestsForStay=row=>Array.isArray(row[21])?row[21]:[];
 
@@ -38,7 +39,7 @@ export default function StayGuide({stays,travelers,empty}){
      const details=[['中文名稱',zh],['日文名稱',ja],['英文名稱',en],['入住日期',arrival],['退房日期',departure],['Check-in',checkIn],['Check-out',checkOut],['最晚入住',latest],['房型',room],['地址',address],['自駕及接送',row[16]?.includes('接送')?row[16].split('\n').slice(1).join(' '):'']]
        .filter(([,value])=>value);
      const availableAmenities=amenities.filter(([, ,column])=>row[column]);
-     return <article className="stay-entry" key={name+index}>
+     return <article className="stay-entry" key={name+index} id={stayAnchor(row)} tabIndex={-1}>
       <figure><img src="/snow-country.webp" alt="" loading="lazy"/><figcaption>雪國旅宿示意</figcaption></figure>
       <div>{region&&<p className="stay-kicker">{region}</p>}<h3>{name}</h3>
        {status&&status!=='已確認'&&<p className="stay-meta"><strong>住宿狀態：{status}</strong></p>}

@@ -31,7 +31,7 @@ export const schema = {
     [
       "05 美食",
       "美食ID",
-      "名稱 日文名稱 地區 料理類型 狀態 預計用餐日期 餐別"
+      "名稱 日文名稱 地區 料理類型 狀態 預計用餐日期 餐別 招牌餐點 推薦理由 營業時間 年末年始營業 Google Maps 官方連結 位置 候選分組"
     ]
   ],
   "6": [
@@ -91,8 +91,9 @@ export function project(workbook) {
       if (page === '3') {
         const names = String(row[headers.indexOf('備註')] ?? '').split(/[&＆\r\n]+/).map(name => name.trim()).filter(Boolean);
         // Roster order conveys neither room assignments nor who paid.
-        values.push([...new Set(publicTravelerNames)].filter(name => names.includes(name)));
+        values.push([...new Set(publicTravelerNames)].filter(name => names.includes(name)),row[headers.indexOf(id)]);
       }
+      if (page === '5') values.push(row[headers.indexOf(id)]);
       return [values];
     });
   })]));
