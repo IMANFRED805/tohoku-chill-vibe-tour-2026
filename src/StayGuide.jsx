@@ -54,8 +54,7 @@ export function StayInfo({row,foldAmenities=false,showPhoto=false}){
  const details=[['中文名稱',zh],['日文名稱',ja],['英文名稱',en],['入住日期',arrival],['退房日期',departure],['Check-in',checkIn],['Check-out',checkOut],['最晚入住',latest],['房型',room],['地址',address],['自駕及接送',row[16]?.includes('接送')?row[16].split('\n').slice(1).join(' '):'']]
    .filter(([,value])=>value);
  const availableAmenities=amenities.filter(([, ,column])=>row[column]);
- return <>
-   {showPhoto&&<TripPhoto ownerId={row[22]}/>}
+ const content=<div className="stay-info">
    <TimelineStatus status={status}/>
    {meals&&<p className="stay-meta">{meals}</p>}
    {guests.length>0&&<p className="stay-meta">入住旅客 · {guests.join('、')}</p>}
@@ -64,5 +63,6 @@ export function StayInfo({row,foldAmenities=false,showPhoto=false}){
     {availableAmenities.length>0&&<ul className="stay-amenities">{availableAmenities.map(([Icon,label,i])=><li key={label}><Icon size={17} aria-hidden="true"/><span>{label} · {facility(row[i].split('\n')[0])}</span></li>)}</ul>}
    </Amenities>}
    <a className="stay-map" href={mapLink(map,address||ja||zh||en)}><MapPin size={16} aria-hidden="true"/>Google Maps</a>
- </>;
+ </div>;
+ return showPhoto?<div className="stay-preview"><TripPhoto ownerId={row[22]}/>{content}</div>:content;
 }
