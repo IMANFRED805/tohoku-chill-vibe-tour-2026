@@ -18,6 +18,10 @@ const days=[
  ['東京','東京停留',['東京']],
  ['東京・成田','前往成田機場',['東京','成田']],
 ].map(([city,theme,locations],i)=>({city,theme,locations,date:new Date(Date.UTC(2026,11,24+i)).toISOString().slice(0,10)}));
+const dayBanners=[
+ ['/day-01-aomori.webp','Day 01 抵達青森：飛機掠過雪山，下方是青森站、蘋果、海鮮丼和露天溫泉。'],
+ ['/day-02-aomori.webp','Day 02 雪國風景與溫泉：八甲田纜車穿過雪山，旁邊畫著雪地鳥居、蘋果派和露天溫泉。'],
+];
 const dateText=date=>date.slice(5).replace('-','/');
 const number=i=>String(i+1).padStart(2,'0');
 const nav=[['summary','行程總覽',List],['daily','每日行程',CalendarDays],['hotels','住宿',Hotel],['transport','交通',Train],['info','旅遊資訊',Info]];
@@ -170,6 +174,8 @@ export default function App(){
    return [key,names.length===ids.length?`${names.join('、')} 的路線`:fallback];
  });
  const dailyEvents=events(d.date);
+ const visibleRoute=day===0?dailyEvents.filter(row=>row[6]?.lane===route).sort((a,b)=>a[6].order-b[6].order):[];
+ const banner=dayBanners[day];
  const splitDay=dailyEvents.some(r=>r[6]?.lane);
  const planRows=dailyEvents.filter(r=>r[6]?.plan).sort((a,b)=>a[6].order-b[6].order);
  const commonPlan=planRows.filter(r=>r[6].plan==='共通');
@@ -181,7 +187,9 @@ export default function App(){
  function renderTimeline(items){
    return <ol className="timeline">{items.map((r,i)=>{
      const spot=rows(4).find(s=>r[3]?.includes(s[0]));
-     const {end,minutes,durationNote}=r[6]??{};
+     const {end,minutes,durationNote,driving,meal,plan}=r[6]??{};
+     const status=plan&&(['暫定','已確認'].includes(r[5])||(r[5]==='候選'&&!meal))?'':r[5];
+     const eventDetail=[r[4],status].filter(Boolean).join(' · ');
      const options=rows(10).filter(option=>option[0]===r[6]?.transfer);
      const mealLink=day===0&&(/蘋果甜點候選/.test(r[3])?appleGuide.id:/青森站附近晚餐/.test(r[3])?dinnerGuideId:null);
      return <li key={i}>
@@ -191,7 +199,9 @@ export default function App(){
         {minutes?formatDuration(minutes):null}{minutes&&durationNote?'\n':null}{durationNote}
        </span>}
       </span>
-      <div><h3>{r[3]}</h3><p>{[r[4],r[5]].filter(Boolean).join(' · ')}</p>{spot&&<p>{[spot[2],spot[3]].filter(Boolean).join(' · ')} · <a href={maps(spot[1]||spot[0])}>Google Maps</a></p>}
+      <div>
+       <h3>{driving&&<span className="driving-icon" role="img" aria-label="開車">🚗</span>}{r[3]}</h3>
+       {eventDetail&&<p>{eventDetail}</p>}{spot&&<p>{[spot[2],spot[3]].filter(Boolean).join(' · ')} · <a href={maps(spot[1]||spot[0])}>Google Maps</a></p>}
        {mealLink&&<p><a href={`#${mealLink}`}>查看候選店家</a></p>}
        {options.length>0&&<details className="transfer-options"><summary>{r[6].transfer==='G005'?'Skyliner 候選班次':'新青森 → 青森站交通選項'}</summary>
          <dl>{options.map(([,name,departure,arrival,note,url,minutes])=><div key={name}>
@@ -222,7 +232,7 @@ export default function App(){
    {picker&&<div className="picker">{days.map((item,i)=><button aria-pressed={day===i} key={item.date} onClick={()=>selectDay(i)}>Day {number(i)}<small>{dateText(item.date)} · {item.city}</small></button>)}</div>}
    <section className="day-heading" id={day<2?`day-${number(day)}`:undefined} tabIndex={day<2?-1:undefined}>
     <p className="series">Day {number(day)} · {dateText(d.date)}</p><p className="city">{d.city}</p><h1>{d.theme}</h1>
-    {day===0?<figure className="day-banner"><img src="/day-01-aomori.webp" width={1774} height={887} alt="Day 01 抵達青森：飛機掠過雪山，下方是青森站、蘋果、海鮮丼和露天溫泉。"/></figure>:<figure className="art-slot" aria-label="每日插畫預留位置"><span>每日插畫待補</span></figure>}
+    {banner?<figure className="day-banner"><img src={banner[0]} width={1774} height={887} alt={banner[1]}/></figure>:<figure className="art-slot" aria-label="每日插畫預留位置"><span>每日插畫待補</span></figure>}
     <WeatherPanel key={d.date} locations={d.locations} date={d.date} illustrated={day===0}/>
    </section>
    <section className="day-notes day-stays"><div><h2>住宿</h2>{stays(d.date).length?stays(d.date).map(r=>{
@@ -234,7 +244,7 @@ export default function App(){
    {splitDay?<>
     <RouteSwitch choices={dayOneRoutes} value={route} onChoose={chooseRoute} label="選擇 Day 1 路線" controls="day-one-route"/>
     <section key={route} className="timeline-lane" id="day-one-route" aria-label={dayOneRoutes.find(([key])=>key===route)[1]}>
-     {renderTimeline(dailyEvents.filter(row=>row[6]?.lane===route))}
+     {renderTimeline(visibleRoute)}
     </section>
    </>:planRows.length>0?<>
     <details className="appendix hakkoda-check"><summary>出發前看八甲田路況、纜車與即時影像</summary>
@@ -247,7 +257,7 @@ export default function App(){
     </ul>
     {renderTimeline(commonPlan.filter(r=>r[6].order<2))}
     <section key={plan} className="timeline-lane hakkoda-plans" id="day-two-plan" aria-label={`Plan ${plan}`}>
-     {plan==='A'&&<p className="plan-note">市區組去程巴士須事前預約。09:20 是候選班次。</p>}
+     {plan==='A'&&<p className="plan-note">市區組搭 09:20 的巴士，去程須事前預約。</p>}
      {renderTimeline(planRows.filter(row=>row[6].plan===plan))}
     </section>
     <h3 className="plan-next">會合後一起前往青森屋</h3>

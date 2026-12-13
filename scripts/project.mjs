@@ -88,19 +88,25 @@ export function project(workbook) {
         if(duration>0)values.push(duration);
       }
       const isFirstTwoDays=page==='1'&&['2026-12-24','2026-12-25'].includes(values[0]);
-      const duration=isFirstTwoDays?{
-        minutes:Number(row[headers.indexOf('移動分鐘')])||undefined,
-        durationNote:String(row[headers.indexOf('移動時長補充')]??'').trim()||undefined
-      }:{};
+      const eventMeta={};
+      if(isFirstTwoDays){
+        const type=row[headers.indexOf('類型')];
+        const durationNote=String(row[headers.indexOf('移動時長補充')]??'').trim();
+        eventMeta.order=Number(row[headers.indexOf('順序')]);
+        eventMeta.minutes=Number(row[headers.indexOf('移動分鐘')])||undefined;
+        eventMeta.durationNote=durationNote.replace(/^自駕\s*/,'')||undefined;
+        if(type==='自駕'||durationNote.startsWith('自駕'))eventMeta.driving=true;
+        if(type==='餐飲')eventMeta.meal=true;
+      }
       if (page === '1' && values[0] === '2026-12-24') {
         const travelers = String(row[headers.indexOf('適用旅客ID')] ?? '').split(',').map(code => code.trim()).filter(Boolean);
         if (!travelers.length) return [];
         const transfer = transferGroups[row[headers.indexOf('交通ID')]];
-        values.push({ ...duration, lane: travelers.includes('P001') ? 'mine' : 'friends', end: String(row[headers.indexOf('結束時間')] ?? '').trim(), transfer });
+        values.push({ ...eventMeta, lane: travelers.includes('P001') ? 'mine' : 'friends', end: String(row[headers.indexOf('結束時間')] ?? '').trim(), transfer });
       }
       if (page === '1' && values[0] === '2026-12-25') {
         const plan=row[headers.indexOf('行程方案')];
-        if(['A','B','共通'].includes(plan))values.push({...duration,plan,order:Number(row[headers.indexOf('順序')]),end:String(row[headers.indexOf('結束時間')]??'').trim()});
+        if(['A','B','共通'].includes(plan))values.push({...eventMeta,plan,end:String(row[headers.indexOf('結束時間')]??'').trim()});
       }
       if (page === '3') {
         const names = String(row[headers.indexOf('備註')] ?? '').split(/[&＆\r\n]+/).map(name => name.trim()).filter(Boolean);

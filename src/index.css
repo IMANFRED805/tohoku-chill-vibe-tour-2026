@@ -105,3 +105,5 @@
 .stay-guests,.morning-groups span{color:#615742;font-size:.85rem}
 .morning-groups{list-style:none;margin:0 0 8px;padding:0;font-size:.88rem}
 .morning-groups li{display:flex;flex-wrap:wrap;gap:0 8px}
+
+.driving-icon{margin-inline-end:.35em}
