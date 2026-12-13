@@ -91,9 +91,18 @@ export default function App(){
  const events=date=>rows(1).filter(r=>r[0]===date);
  const stays=date=>rows(3).filter(r=>r[0]&&r[1]&&r[0]<=date&&date<r[1]);
  const transit=rows(2).filter(r=>r[0]===d.date);
+ const dailyEvents=events(d.date);
+ const splitDay=dailyEvents.some(r=>r[6]?.lane);
  const meals=rows(5).filter(r=>[d.date,dateText(d.date),dateText(d.date).replace(/^0/,'')].includes(r[5]));
  const plannedMeals=rows(8).filter(r=>r[0]==='D'+number(day));
  const empty=failed?'暫時無法讀取行程':data?'目前沒有可共用的資料':'讀取行程中…';
+ function renderTimeline(items){
+   return <ol className="timeline">{items.map((r,i)=>{
+     const spot=rows(4).find(s=>r[3]?.includes(s[0]));
+     const end=r[6]?.end;
+     return <li key={i}><span className="event-time">{r[1]||'時間未定'}{end&&<small>→ {end}</small>}</span><div><h3>{r[3]}</h3><p>{[r[4],r[5]].filter(Boolean).join(' · ')}</p>{spot&&<p>{[spot[2],spot[3]].filter(Boolean).join(' · ')} · <a href={maps(spot[1]||spot[0])}>Google Maps</a></p>}</div></li>;
+   })}</ol>;
+ }
  return <div className="journal">
  {tab==='summary'?<header className="cover">
    <p className="series">Chill Vibe Travel Journal</p>
@@ -114,9 +123,9 @@ export default function App(){
    <section className="day-controls"><button aria-label="前一天" disabled={!day} onClick={()=>selectDay(day-1)}><ChevronLeft/></button><button aria-expanded={picker} onClick={()=>setPicker(!picker)}>Day {number(day)} · {dateText(d.date)} <small>選擇日期</small></button><button aria-label="後一天" disabled={day===days.length-1} onClick={()=>selectDay(day+1)}><ChevronRight/></button></section>
    {picker&&<div className="picker">{days.map((item,i)=><button aria-pressed={day===i} key={item.date} onClick={()=>selectDay(i)}>Day {number(i)}<small>{dateText(item.date)} · {item.city}</small></button>)}</div>}
    <section className="day-heading"><p className="series">Day {number(day)} · {dateText(d.date)}</p><p className="city">{d.city}</p><h1>{d.theme}</h1><figure className="art-slot" aria-label="每日插畫預留位置"><span>每日插畫待補</span></figure><WeatherPanel key={d.date} locations={d.locations} date={d.date} illustrated={day===0}/></section>
-   <section className="day-notes"><div><h2>交通</h2>{transit.length?transit.map((r,i)=><p key={i}>{r[2]} → {r[3]} {[r[4],r[5],r[8]].filter(Boolean).join(' · ')}</p>):<p>當日交通請見時間軸</p>}</div><div><h2>住宿</h2>{stays(d.date).length?stays(d.date).map((r,i)=><p key={i}><a href={maps(r[4]||r[3])}>{r[3]||r[4]}</a></p>):<p>當晚無住宿資料</p>}</div></section>
+   <section className="day-notes"><div><h2>交通</h2>{transit.length?transit.map((r,i)=><p key={i}>{r[2]} → {r[3]} {[r[4],splitDay?[r[5],r[6]].filter(Boolean).join(' → '):r[5],splitDay?r[7]:r[8]].filter(Boolean).join(' · ')}</p>):<p>當日交通請見時間軸</p>}</div><div><h2>住宿</h2>{stays(d.date).length?stays(d.date).map((r,i)=><p key={i}><a href={maps(r[4]||r[3])}>{r[3]||r[4]}</a></p>):<p>當晚無住宿資料</p>}</div></section>
    <h2>行程時間軸</h2>
-   {events(d.date).length?<ol className="timeline">{events(d.date).map((r,i)=>{const spot=rows(4).find(s=>r[3]?.includes(s[0]));return <li key={i}><span className="event-time">{r[1]||'時間未定'}</span><div><h3>{r[3]}</h3><p>{[r[4],r[5]].filter(Boolean).join(' · ')}</p>{spot&&<p>{[spot[2],spot[3]].filter(Boolean).join(' · ')} · <a href={maps(spot[1]||spot[0])}>Google Maps</a></p>}</div></li>})}</ol>:<p>{empty}</p>}
+   {splitDay?<div className="timeline-lanes">{[['mine','我的路線'],['friends','朋友的路線']].map(([lane,label])=><section key={lane} className="timeline-lane"><h3>{label}</h3>{renderTimeline(dailyEvents.filter(row=>row[6]?.lane===lane))}</section>)}</div>:dailyEvents.length?renderTimeline(dailyEvents):<p>{empty}</p>}
    <section className="appendix"><h2>餐食規劃</h2>{[...events(d.date).filter(r=>/早餐|午餐|晚餐|下午茶|蘋果派/.test(r[3])).map(r=>r[3]),...plannedMeals.map(r=>[r[1],r[2],r[4]].filter(Boolean).join(' · ')),...meals.map(r=>[r[6],r[0],r[4]].filter(Boolean).join(' · '))].map((name,i)=><p key={i}>{name}</p>)}{rows(5).length>0&&<details><summary>候選餐廳</summary>{rows(5).map((r,i)=><p key={i}><a href={maps(r[1]||r[0])}>{r[0]}</a> · {r[2]}</p>)}</details>}</section>
    <section className="appendix"><h2>冬季交通與天候</h2><p><a href="https://www.jma.go.jp/bosai/warning/">日本氣象廳警報</a> · <a href="https://www.road-info-prvs.mlit.go.jp/roadinfo/pc/">國土交通省道路資訊</a></p></section>
  </>}

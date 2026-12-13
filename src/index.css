@@ -19,3 +19,9 @@
 .weather-source{margin:8px 0 0;color:#4a5f65;font-size:.72rem}
 @media(max-width:600px){.weather-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:380px){.weather-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.timeline-lanes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.timeline-lane{min-width:0;border-top:1px solid var(--line);padding-top:10px}
+.timeline-lane>h3{font-size:1.06rem}
+.timeline-lane .event-time small{display:block;color:#615742;font-size:.82em}
+@media(max-width:700px){.timeline-lanes{grid-template-columns:1fr;gap:14px}}

@@ -73,21 +73,24 @@ export function project(workbook) {
     const approved = rows.filter(row => row[headers.indexOf('公開範圍')] === '公開');
     const ids = approved.map(row => row[headers.indexOf(id)]);
     if (ids.some(value => !value) || new Set(ids).size !== ids.length) throw new Error('Invalid approved IDs: ' + tab);
-    return approved.map(row => {
+    return approved.flatMap(row => {
       const values = fields.map(field => clean(tab, field, row[headers.indexOf(field)], row[headers.indexOf(id)]));
+      if (page === '1' && values[0] === '2026-12-24') {
+        const travelers = String(row[headers.indexOf('適用旅客ID')] ?? '').split(',').map(code => code.trim()).filter(Boolean);
+        if (!travelers.length) return [];
+        values.push({ lane: travelers.includes('P001') ? 'mine' : 'friends', end: String(row[headers.indexOf('結束時間')] ?? '').trim() });
+      }
       if (page === '3') {
         const names = String(row[headers.indexOf('備註')] ?? '').split(/[&＆\r\n]+/).map(name => name.trim()).filter(Boolean);
         // Roster order conveys neither room assignments nor who paid.
         values.push([...new Set(publicTravelerNames)].filter(name => names.includes(name)));
       }
-      return values;
+      return [values];
     });
   })]));
 }
 
 const safeNames = {
-  "I007": "分組入住｜Dormy Inn 青森／界 津輕",
-  "I009": "青森站大樓 LOVINA 逛街、晚餐或採買",
   "I025": "分組活動｜雪鞋散步",
   "I026": "分組活動｜下午茶",
   "I045": "分組交通｜往東京，車票待訂",
