@@ -55,3 +55,7 @@
 .travel-links>section+section{margin-top:13px}
 .travel-links h3{font-size:1rem}
 @media(max-width:450px){.journal-nav button{gap:4px;font-size:.78rem}.journal-nav button svg{width:14px;height:14px}}
+
+#day-01{scroll-margin-top:60px}
+.day-banner{margin:12px 0 0;overflow:hidden;border-radius:4px}
+.day-banner img{display:block;width:100%;height:auto}

@@ -18,7 +18,8 @@ const days=[
 ].map(([city,theme,locations],i)=>({city,theme,locations,date:new Date(Date.UTC(2026,11,24+i)).toISOString().slice(0,10)}));
 const dateText=date=>date.slice(5).replace('-','/');
 const number=i=>String(i+1).padStart(2,'0');
-const nav=[['summary','行程總覽',List],['hotels','住宿',Hotel],['transport','交通',Train],['daily','每日行程',CalendarDays],['info','旅遊資訊',Info]];
+const nav=[['summary','行程總覽',List],['daily','每日行程',CalendarDays],['hotels','住宿',Hotel],['transport','交通',Train],['info','旅遊資訊',Info]];
+const isDayOneAnchor=anchor=>anchor===appleGuide.id||anchor==='day-01';
 const travelLinks=[
  ['東北・冬季','日本氣象廳警報','https://www.jma.go.jp/bosai/warning/'],
  ['東北・冬季','國土交通省道路資訊','https://www.road-info-prvs.mlit.go.jp/roadinfo/pc/'],
@@ -86,7 +87,7 @@ function WeatherPanel({locations,date,illustrated=false}){
 
 export default function App(){
  const [anchor,setAnchor]=useState(()=>window.location.hash.slice(1));
- const [tab,setTab]=useState(()=>anchor===appleGuide.id?'daily':anchor.startsWith('stay-')?'hotels':'summary');
+ const [tab,setTab]=useState(()=>isDayOneAnchor(anchor)?'daily':anchor.startsWith('stay-')?'hotels':'summary');
  const [day,setDay]=useState(0);
  const [picker,setPicker]=useState(false);
  const [data,setData]=useState(null);
@@ -96,7 +97,7 @@ export default function App(){
    function followFragment(){
      const target=window.location.hash.slice(1);
      setAnchor(target);
-     if(target===appleGuide.id){setDay(0);setTab('daily');setPicker(false);}
+     if(isDayOneAnchor(target)){setDay(0);setTab('daily');setPicker(false);}
      if(target.startsWith('stay-')){setTab('hotels');setPicker(false);}
    }
    window.addEventListener('hashchange',followFragment);
@@ -162,7 +163,11 @@ export default function App(){
  {tab==='daily'&&<>
    <section className="day-controls"><button aria-label="前一天" disabled={!day} onClick={()=>selectDay(day-1)}><ChevronLeft/></button><button aria-expanded={picker} onClick={()=>setPicker(!picker)}>Day {number(day)} · {dateText(d.date)} <small>選擇日期</small></button><button aria-label="後一天" disabled={day===days.length-1} onClick={()=>selectDay(day+1)}><ChevronRight/></button></section>
    {picker&&<div className="picker">{days.map((item,i)=><button aria-pressed={day===i} key={item.date} onClick={()=>selectDay(i)}>Day {number(i)}<small>{dateText(item.date)} · {item.city}</small></button>)}</div>}
-   <section className="day-heading"><p className="series">Day {number(day)} · {dateText(d.date)}</p><p className="city">{d.city}</p><h1>{d.theme}</h1><figure className="art-slot" aria-label="每日插畫預留位置"><span>每日插畫待補</span></figure><WeatherPanel key={d.date} locations={d.locations} date={d.date} illustrated={day===0}/></section>
+   <section className="day-heading" id={day===0?'day-01':undefined} tabIndex={day===0?-1:undefined}>
+    <p className="series">Day {number(day)} · {dateText(d.date)}</p><p className="city">{d.city}</p><h1>{d.theme}</h1>
+    {day===0?<figure className="day-banner"><img src="/day-01-aomori.webp" width={1774} height={887} alt="Day 01 抵達青森：飛機掠過雪山，下方是青森站、蘋果、海鮮丼和露天溫泉。"/></figure>:<figure className="art-slot" aria-label="每日插畫預留位置"><span>每日插畫待補</span></figure>}
+    <WeatherPanel key={d.date} locations={d.locations} date={d.date} illustrated={day===0}/>
+   </section>
    <section className="day-notes day-stays"><div><h2>住宿</h2>{stays(d.date).length?stays(d.date).map(r=>{
      const target=stayAnchor(r);
      const name=r[3]||r[4]||r[6];
