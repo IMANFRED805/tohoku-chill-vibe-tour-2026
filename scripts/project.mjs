@@ -86,6 +86,11 @@ export function project(workbook) {
         const isTransferOption = Object.values(transferGroups).includes(group) && row[headers.indexOf('狀態')] === '候選';
         if (isTransferOption !== (page === '10')) return [];
       }
+      if(page==='2'){
+        const url=String(row[headers.indexOf('官方連結')]??'').trim();
+        const note=row[headers.indexOf(id)]==='T010'?String(row[headers.indexOf('備註')]??'').trim():'';
+        values.push({id:row[headers.indexOf(id)],url,note});
+      }
       if(page==='10'&&['G005','G006'].includes(values[0])){
         const duration=toMinutes(values[3])-toMinutes(values[2]);
         if(duration>0)values.push(duration);
@@ -105,7 +110,15 @@ export function project(workbook) {
         const spotIds=String(row[headers.indexOf('景點ID')]??'').split(/[,、\n]/).map(value=>value.trim()).filter(Boolean);
         if(spotIds.length)eventMeta.spotIds=spotIds;
         if(['2026-12-26','2026-12-27'].includes(values[0]))eventMeta.weatherNote=String(row[headers.indexOf('雨雪備案')]??'').trim()||undefined;
-        if(values[0]==='2026-12-27')eventMeta.foodId=String(row[headers.indexOf('美食ID')]??'').trim()||undefined;
+        eventMeta.id=row[headers.indexOf(id)];
+        eventMeta.kind=row[headers.indexOf('類型')]??undefined;
+        if(eventMeta.kind==='餐飲')eventMeta.meal=true;
+        const guests=String(row[headers.indexOf('適用旅客ID')]??'').split(',').map(value=>value.trim()).filter(id=>namesById.has(id));
+        if(guests.length)eventMeta.guests=guests;
+        eventMeta.foodId=String(row[headers.indexOf('美食ID')]??'').trim()||undefined;
+        eventMeta.stayId=String(row[headers.indexOf('住宿ID')]??'').trim()||undefined;
+        eventMeta.transportId=String(row[headers.indexOf('交通ID')]??'').trim()||undefined;
+        eventMeta.end=String(row[headers.indexOf('結束時間')]??'').trim()||undefined;
       }
       if (page === '1' && values[0] === '2026-12-24') {
         const travelers = String(row[headers.indexOf('適用旅客ID')] ?? '').split(',').map(code => code.trim()).filter(Boolean);
@@ -118,7 +131,6 @@ export function project(workbook) {
         if(['A','B','共通'].includes(plan))values.push({...eventMeta,plan,end:String(row[headers.indexOf('結束時間')]??'').trim()});
       }
       if(page==='1'&&values.length===6&&Object.keys(eventMeta).length){
-        if(includeTiming)eventMeta.end=String(row[headers.indexOf('結束時間')]??'').trim();
         values.push(eventMeta);
       }
       if (page === '3') {

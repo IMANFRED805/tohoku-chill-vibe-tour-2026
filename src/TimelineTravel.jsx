@@ -1,0 +1,24 @@
+import React from 'react';
+import TimelineDetail from './TimelineDetail.jsx';
+import {StayInfo} from './StayGuide.jsx';
+
+export function TimelineStay({stay,eventId}){
+ const name=stay[3]||stay[4]||stay[6];
+ const timing=[stay[9]&&`入住 ${stay[9]}`,stay[10]&&`退房 ${stay[10]}`].filter(Boolean).join(' · ');
+ return <TimelineDetail stateKey={`hotel-${eventId}`} title={name} summary={timing}><StayInfo row={stay}/></TimelineDetail>;
+}
+
+export function TimelineTransport({eventId,transport,options,transfer,formatDuration}){
+ if(!transport&&!options.length)return null;
+ const [,type,origin,destination,service,,,,,info]=transport??[];
+ const title=transfer==='G005'?'Skyliner 候選班次':transfer==='G006'?'新青森 → 青森站交通選項':`${type||'交通'}詳情`;
+ return <TimelineDetail stateKey={`transport-${eventId}`} title={title} summary={options.length?`${options.length} 項選擇`:service} className="transfer-options">
+  {origin&&destination&&<p>{origin} → {destination}</p>}
+  {info?.note&&<p>{info.note}</p>}
+  {options.length>0&&<dl>{options.map(([,name,departure,arrival,note,url,minutes])=><div key={name}>
+   <dt>{name}{departure&&<span>{departure} → {arrival}{minutes>0&&` · ${formatDuration(minutes)}`}</span>}</dt>
+   <dd>{note}{url?.startsWith('https://')&&<> <a href={url}>官方資訊</a></>}</dd>
+  </div>)}</dl>}
+  {info?.url?.startsWith('https://')&&<p><a href={info.url}>官方交通資訊</a></p>}
+ </TimelineDetail>;
+}

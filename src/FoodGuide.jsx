@@ -1,4 +1,5 @@
 import React from 'react';
+import TimelineDetail from './TimelineDetail.jsx';
 import {MapPin} from 'lucide-react';
 import {mapLink} from './StayGuide.jsx';
 
@@ -19,13 +20,14 @@ function foodCard(row){
  </details>;
 }
 
-export default function FoodGuide({foods,apple=false,shared=false}){
+export default function FoodGuide({foods,apple=false,shared=false,title,id}){
  if(!foods.length)return null;
  const groups=apple?Object.groupBy(foods,row=>row[14]):null;
- return <details className={apple?"meal-options meal-selection apple-guide":"meal-options"} id={apple?(shared?'day-02-desserts':appleGuide.id):undefined} tabIndex={apple?-1:undefined}>
-  <summary>{apple?<><strong>{shared?'青森市區蘋果甜點候選':appleGuide.title}</strong><small>{foods.length} 家甜點店・依地區瀏覽</small></>:'當日美食選擇'}</summary>
+ const heading=title??(apple?(shared?'青森市區蘋果甜點候選':appleGuide.title):'當日美食選擇');
+ const detailId=id??(apple?(shared?'day-02-desserts':appleGuide.id):undefined);
+ return <TimelineDetail id={detailId} title={heading} summary={apple?`${foods.length} 家・蘋果派與咖啡點心`:`${foods.length} 家・${[...new Set(foods.map(row=>row[3]).filter(Boolean))].join('、')}`}>
   {apple?['青森站・新町・海邊','新青森站'].map(location=>groups[location]?.length>0&&<section className="food-group" key={location}>
-   <h3>{location}</h3>{groups[location].map(foodCard)}
+   <h4>{location}</h4>{groups[location].map(foodCard)}
   </section>):foods.map(foodCard)}
- </details>;
+ </TimelineDetail>;
 }
