@@ -21,17 +21,60 @@ const nav=[['summary','行程總覽',List],['hotels','住宿',Hotel],['transport
 const maps=label=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(label+' 日本');
 const names=rows=>rows.map(r=>r[3]||r[4]).filter(Boolean).join('／');
 const places={'青森':[40.82,140.74],'盛岡':[39.70,141.15],'仙台':[38.26,140.87],'山形':[38.25,140.34],'秋田':[39.72,140.10],'三澤':[40.68,141.37],'奧入瀨':[40.58,140.98],'田澤湖':[39.72,140.66],'湯澤':[39.16,140.49],'銀山溫泉':[38.57,140.53],'東京':[35.71,139.80],'成田':[35.77,140.39],'名古屋':[35.18,136.91]};
-function WeatherPanel({locations,date}){
+function weatherCondition(code){
+  if(code===0)return ['☀️','晴天'];
+  if(code===1||code===2)return ['🌤️','晴時多雲'];
+  if(code===3)return ['☁️','陰天'];
+  if(code===45||code===48)return ['🌫️','霧'];
+  if([71,73,75,77,85,86].includes(code))return ['🌨️','有雪'];
+  if([56,57,66,67].includes(code))return ['🌧️','有凍雨'];
+  if([95,96,99].includes(code))return ['⛈️','雷雨'];
+  if([51,53,55,61,63,65,80,81,82].includes(code))return ['🌦️','有雨'];
+  return null;
+}
+const weatherTime=value=>typeof value==='string'?value.slice(11,16):'';
+const temperature=value=>Number.isFinite(value)?`${value}°C`:'';
+function WeatherPanel({locations,date,illustrated=false}){
   const [place,setPlace]=useState(locations[0]);
-  const [text,setText]=useState('');
+  const [forecast,setForecast]=useState(undefined);
   useEffect(()=>{
     const controller=new AbortController();
     const [latitude,longitude]=places[place];
-    const query=new URLSearchParams({latitude,longitude,timezone:'Asia/Tokyo',daily:'temperature_2m_min,temperature_2m_max,apparent_temperature_min,snowfall_sum,sunrise,sunset',start_date:date,end_date:date});
-    fetch('https://api.open-meteo.com/v1/forecast?'+query,{signal:controller.signal}).then(r=>{if(!r.ok)throw Error();return r.json()}).then(({daily:d})=>setText(d?.temperature_2m_max?.[0]==null?'該日尚無可用預報':`${d.temperature_2m_min[0]}–${d.temperature_2m_max[0]}°C · 最低體感 ${d.apparent_temperature_min[0]}°C · 降雪 ${d.snowfall_sum[0]} cm · 日出 ${d.sunrise[0].slice(11)} · 日落 ${d.sunset[0].slice(11)}`)).catch(()=>{if(!controller.signal.aborted)setText('該日尚無可用預報')});
+    const daily='temperature_2m_min,temperature_2m_max,apparent_temperature_min,snowfall_sum,sunrise,sunset';
+    const query=new URLSearchParams({latitude,longitude,timezone:'Asia/Tokyo',daily:illustrated?`${daily},weather_code`:daily,start_date:date,end_date:date});
+    fetch('https://api.open-meteo.com/v1/forecast?'+query,{signal:controller.signal})
+      .then(response=>{if(!response.ok)throw Error();return response.json();})
+      .then(({daily:data})=>{
+        if(!controller.signal.aborted)setForecast(data?.time?.[0]===date?data:null);
+      })
+      .catch(()=>{if(!controller.signal.aborted)setForecast(null);});
     return ()=>controller.abort();
-  },[place,date]);
-  return <div className="weather"><select aria-label="即時天氣地點" value={place} onChange={event=>{setText('');setPlace(event.target.value)}}>{locations.map(name=><option key={name}>{name}</option>)}</select><p aria-live="polite">{text||'查詢中…'}</p></div>;
+  },[place,date,illustrated]);
+  const locationPicker=<select aria-label="天氣預報地點" value={place} onChange={event=>{setForecast(undefined);setPlace(event.target.value);}}>{locations.map(name=><option key={name}>{name}</option>)}</select>;
+  const d=forecast;
+  const high=d?.temperature_2m_max?.[0];
+  const low=d?.temperature_2m_min?.[0];
+  const airTemperature=[temperature(low),temperature(high)].filter(Boolean).join(' ～ ');
+  const feelsLike=temperature(d?.apparent_temperature_min?.[0]);
+  const snowfall=d?.snowfall_sum?.[0];
+  const snow=Number.isFinite(snowfall)?`${snowfall} cm`:'';
+  const sunrise=weatherTime(d?.sunrise?.[0]);
+  const sunset=weatherTime(d?.sunset?.[0]);
+  const message=d===undefined?'查詢中…':'該日尚無可用預報';
+  if(!illustrated){
+    const summary=[airTemperature,feelsLike&&`最低體感 ${feelsLike}`,snow&&`降雪 ${snow}`,sunrise&&`日出 ${sunrise}`,sunset&&`日落 ${sunset}`].filter(Boolean).join(' · ');
+    return <div className="weather">{locationPicker}<p aria-live="polite">{summary||message}</p></div>;
+  }
+  const condition=weatherCondition(d?.weather_code?.[0]);
+  const metrics=[['🌡️','氣溫',airTemperature],['🧣','最低體感',feelsLike],['❄️','降雪量',snow],['🌅','日出',sunrise],['🌇','日落',sunset]];
+  return <section className="weather-note" aria-label="當日天氣預報">
+    <header className="weather-note-header">
+      <div className="weather-note-place"><span aria-hidden="true">📍</span>{locationPicker}</div>
+      <p aria-live="polite">{condition?<><span aria-hidden="true">{condition[0]}</span> {condition[1]}</>:d?'當日預報':message}</p>
+    </header>
+    <dl className="weather-metrics" aria-live="polite">{metrics.map(([icon,label,value])=><div key={label}><dt><span aria-hidden="true">{icon}</span> {label}</dt><dd>{value||'—'}</dd></div>)}</dl>
+    <p className="weather-source">日本時間 · <a href="https://open-meteo.com/">Open-Meteo</a></p>
+  </section>;
 }
 
 export default function App(){
@@ -70,7 +113,7 @@ export default function App(){
  {tab==='daily'&&<>
    <section className="day-controls"><button aria-label="前一天" disabled={!day} onClick={()=>selectDay(day-1)}><ChevronLeft/></button><button aria-expanded={picker} onClick={()=>setPicker(!picker)}>Day {number(day)} · {dateText(d.date)} <small>選擇日期</small></button><button aria-label="後一天" disabled={day===days.length-1} onClick={()=>selectDay(day+1)}><ChevronRight/></button></section>
    {picker&&<div className="picker">{days.map((item,i)=><button aria-pressed={day===i} key={item.date} onClick={()=>selectDay(i)}>Day {number(i)}<small>{dateText(item.date)} · {item.city}</small></button>)}</div>}
-   <section className="day-heading"><p className="series">Day {number(day)} · {dateText(d.date)}</p><p className="city">{d.city}</p><h1>{d.theme}</h1><figure className="art-slot" aria-label="每日插畫預留位置"><span>每日插畫待補</span></figure><WeatherPanel key={d.date} locations={d.locations} date={d.date}/></section>
+   <section className="day-heading"><p className="series">Day {number(day)} · {dateText(d.date)}</p><p className="city">{d.city}</p><h1>{d.theme}</h1><figure className="art-slot" aria-label="每日插畫預留位置"><span>每日插畫待補</span></figure><WeatherPanel key={d.date} locations={d.locations} date={d.date} illustrated={day===0}/></section>
    <section className="day-notes"><div><h2>交通</h2>{transit.length?transit.map((r,i)=><p key={i}>{r[2]} → {r[3]} {[r[4],r[5],r[8]].filter(Boolean).join(' · ')}</p>):<p>當日交通請見時間軸</p>}</div><div><h2>住宿</h2>{stays(d.date).length?stays(d.date).map((r,i)=><p key={i}><a href={maps(r[4]||r[3])}>{r[3]||r[4]}</a></p>):<p>當晚無住宿資料</p>}</div></section>
    <h2>行程時間軸</h2>
    {events(d.date).length?<ol className="timeline">{events(d.date).map((r,i)=>{const spot=rows(4).find(s=>r[3]?.includes(s[0]));return <li key={i}><span className="event-time">{r[1]||'時間未定'}</span><div><h3>{r[3]}</h3><p>{[r[4],r[5]].filter(Boolean).join(' · ')}</p>{spot&&<p>{[spot[2],spot[3]].filter(Boolean).join(' · ')} · <a href={maps(spot[1]||spot[0])}>Google Maps</a></p>}</div></li>})}</ol>:<p>{empty}</p>}
