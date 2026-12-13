@@ -27,9 +27,11 @@ const days=[
 ].map(([city,locations],i)=>({city,locations,date:new Date(Date.UTC(2026,11,24+i)).toISOString().slice(0,10)}));
 const dayBanners=[
  ['/day-01-aomori.webp','Day 01 抵達青森：飛機掠過雪山，下方是青森站、蘋果、海鮮丼和露天溫泉。'],
- ['/day-02-aomori.webp','Day 02 雪國風景與溫泉：八甲田纜車穿過雪山，旁邊畫著雪地鳥居、蘋果派和露天溫泉。'],
- ['/day-03-hachinohe.webp','Day 03 八戶海岸與祭典之夜：雪中的蕪嶋神社、海岸展望台、青森屋溫泉及祭典太鼓。'],
- ['/day-04-towada.webp','Day 04 十和田藝術・溪流秘境：十和田市現代美術館與彩色花馬、雪中的奧入瀨溪流、十和田牛肉鐵板燒與溪流酒店。'],
+ ["/day-02-aomori-v2.webp","Day 02 雪山巡遊・青森名湯。八甲田纜車、覆雪森林、青森溫泉旅宿與蘋果。","雪山巡遊・青森名湯"],
+ ["/day-03-hachinohe-v2.webp","Day 03 冬日海岸・祭典之夜。蕪嶋神社、八戶雪岸、海鮮與青森祭典。","冬日海岸・祭典之夜"],
+ ["/day-04-towada-v2.webp","Day 04 藝術漫遊・溪流饗宴。十和田市現代美術館、雪中的奧入瀨溪流、鐵板料理與溪流酒店。","藝術漫遊・溪流饗宴"],
+ ["/day-05-oirase-v2.webp","Day 05 冰雪秘境・奢享一日。奧入瀨雪林與冰瀑、雪鞋漫步、下午茶及溪流酒店。","冰雪秘境・奢享一日"],
+ ["/day-06-morioka-tazawako-v2.webp","Day 06 和牛巡味・湖畔名湯。盛岡紅磚街景、和牛與冷麵、田澤湖雪景及湖畔溫泉。","和牛巡味・湖畔名湯"],
 ];
 const dateText=date=>date.slice(5).replace('-','/');
 const number=i=>String(i+1).padStart(2,'0');
@@ -221,7 +223,7 @@ export default function App(){
  const overviewDay=overview.find(row=>row[1]===d.date);
  const officialTitle=overviewDay?.[2]||`Day ${number(day)}`;
  const overviewBanner=overviewDay?.[5];
- const banner=overviewBanner?[overviewBanner,dayBanners.find(([path])=>path===overviewBanner)?.[1]||officialTitle]:data?.[14]?null:dayBanners[day];
+ const banner=overviewBanner?(dayBanners.find(([path])=>path===overviewBanner)??[overviewBanner,officialTitle]):data?.[14]?null:dayBanners[day];
  const splitDay=dailyEvents.some(r=>r[6]?.lane);
  const visibleEvents=splitDay?visibleRoute:planRows.length?visiblePlan:dailyEvents.filter(row=>!row[6]?.guideOnly&&isVisibleEvent(row)).sort((a,b)=>(a[6]?.order??0)-(b[6]?.order??0));
  const visitorGuides=dailyEvents.filter(row=>row[6]?.guideOnly&&isVisibleEvent(row));
@@ -331,7 +333,7 @@ export default function App(){
    <section className={banner?'day-heading day-heading-illustrated':'day-heading day-heading-text'} id={dayId} tabIndex={-1}>
     {banner?<>
       <figure className="day-banner"><img src={banner[0]} width={1774} height={887} alt={banner[1]}/></figure>
-      <h1 className="day-official-title">{officialTitle}</h1>
+      <h1 className={banner[2]===officialTitle?"sr-only":"day-official-title"}>{officialTitle}</h1>
     </>:<h1>{officialTitle}</h1>}
     <p className="day-region">{d.city}</p>
     <WeatherPanel key={d.date} locations={d.locations} date={d.date}/>
