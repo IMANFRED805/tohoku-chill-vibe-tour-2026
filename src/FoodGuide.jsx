@@ -19,18 +19,13 @@ function foodCard(row){
  </details>;
 }
 
-export default function FoodGuide({foods,empty}){
- const candidates=foods.filter(isAppleCandidate);
- const groups=Object.groupBy(candidates,row=>row[14]);
- const other=foods.filter(row=>!isAppleCandidate(row)&&Boolean(row[5]));
- return <section className="food-guide">
-  <h1>美食</h1>
-  <section id={appleGuide.id} className="apple-guide" tabIndex={-1}>
-   <h2>{appleGuide.title}</h2>
-   {!candidates.length?<p>{empty}</p>:['青森站・新町・海邊','新青森站'].map(location=>groups[location]?.length>0&&<section className="food-group" key={location}>
-    <h3>{location}</h3>{groups[location].map(foodCard)}
-   </section>)}
-  </section>
-  {other.length>0&&<section className="food-group"><h2>其他美食</h2>{other.map(foodCard)}</section>}
- </section>;
+export default function FoodGuide({foods,apple=false,expanded=false}){
+ if(!foods.length)return null;
+ const groups=apple?Object.groupBy(foods,row=>row[14]):null;
+ return <details className="meal-options" id={apple?appleGuide.id:undefined} tabIndex={apple?-1:undefined} open={expanded||undefined}>
+  <summary>{apple?appleGuide.title:'當日美食選擇'}</summary>
+  {apple?['青森站・新町・海邊','新青森站'].map(location=>groups[location]?.length>0&&<section className="food-group" key={location}>
+   <h3>{location}</h3>{groups[location].map(foodCard)}
+  </section>):foods.map(foodCard)}
+ </details>;
 }

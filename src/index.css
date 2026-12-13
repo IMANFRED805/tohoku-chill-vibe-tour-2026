@@ -39,9 +39,8 @@
 .day-stays{display:block}
 .day-stays p{display:flex;align-items:center;gap:5px}
 .day-stay-map{display:inline-grid;place-items:center;min-width:40px;min-height:40px}
-.stay-entry,.apple-guide{scroll-margin-top:72px}
+.stay-entry,.meal-options{scroll-margin-top:72px}
 .stay-entry:target{outline:1px solid var(--apple);outline-offset:5px}
-.food-guide>h1{margin-bottom:13px}
 .food-group{margin-top:18px}
 .food-group>h3{font-size:1.05rem;margin-bottom:4px}
 .food-entry{border-bottom:1px solid var(--line);padding:0 0 6px;margin:0 0 6px}
@@ -49,6 +48,10 @@
 .food-entry summary span{display:block;padding-left:16px;color:#615742;font-size:.85rem}
 .food-details{padding:0 0 6px 16px;font-size:.85rem;color:#615742}
 .food-details p{margin-bottom:5px}
-.food-details a,.apple-guide-link{display:inline-flex;align-items:center;gap:5px;min-height:40px;margin-right:14px}
-.apple-guide-link{font-weight:700}
+.food-details a{display:inline-flex;align-items:center;gap:5px;min-height:40px;margin-right:14px}
+.meal-options{margin-top:10px;padding-block:4px;border-top:1px solid var(--line)}
+.meal-options>summary{padding-block:8px}
+.meal-options .food-group{margin-top:8px}
+.travel-links>section+section{margin-top:13px}
+.travel-links h3{font-size:1rem}
 @media(max-width:450px){.journal-nav button{gap:4px;font-size:.78rem}.journal-nav button svg{width:14px;height:14px}}
