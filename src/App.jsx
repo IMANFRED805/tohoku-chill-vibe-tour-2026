@@ -22,6 +22,14 @@ const dateText=date=>date.slice(5).replace('-','/');
 const number=i=>String(i+1).padStart(2,'0');
 const nav=[['summary','行程總覽',List],['daily','每日行程',CalendarDays],['hotels','住宿',Hotel],['transport','交通',Train],['info','旅遊資訊',Info]];
 const isDayOneAnchor=anchor=>anchor===appleGuide.id||anchor==='day-01'||/^dinner-F\d+$/.test(anchor);
+const hakkodaLinks=[
+ ['八甲田纜車運行・山頂風速與能見度','https://hakkoda-ropeway.jp/'],
+ ['八甲田山即時遠景｜ABA 青森朝日放送','https://www.aba-net.com/livecamera/'],
+ ['道路即時影像｜青森みち情報','https://koutsu-aomori.com/Road/livecamera.html'],
+ ['八甲田周邊道路管制','https://www.koutsu-aomori.com/tukodome_map/'],
+ ['酸ヶ湯積雪觀測｜日本氣象廳','https://ds.data.jma.go.jp/stats/etrn/view/daily_a1.php?block_no=1079&day=&month=12&prec_no=31&view=a4&year=2026'],
+ ['JR 巴士冬季時刻與預約','https://www.jrbustohoku.co.jp/route/11/287/'],
+];
 const travelLinks=[
  ['東北・冬季','日本氣象廳警報','https://www.jma.go.jp/bosai/warning/'],
  ['東北・冬季','國土交通省道路資訊','https://www.road-info-prvs.mlit.go.jp/roadinfo/pc/'],
@@ -89,8 +97,8 @@ function WeatherPanel({locations,date,illustrated=false}){
 
 export default function App(){
  const [anchor,setAnchor]=useState(()=>window.location.hash.slice(1));
- const [tab,setTab]=useState(()=>isDayOneAnchor(anchor)?'daily':anchor.startsWith('stay-')?'hotels':'summary');
- const [day,setDay]=useState(0);
+ const [tab,setTab]=useState(()=>isDayOneAnchor(anchor)||anchor==='day-02'?'daily':anchor.startsWith('stay-')?'hotels':'summary');
+ const [day,setDay]=useState(()=>anchor==='day-02'?1:0);
  const [picker,setPicker]=useState(false);
  const [data,setData]=useState(null);
  const [failed,setFailed]=useState(false);
@@ -99,7 +107,7 @@ export default function App(){
    function followFragment(){
      const target=window.location.hash.slice(1);
      setAnchor(target);
-     if(isDayOneAnchor(target)){setDay(0);setTab('daily');setPicker(false);}
+     if(isDayOneAnchor(target)||target==='day-02'){setDay(target==='day-02'?1:0);setTab('daily');setPicker(false);}
      if(target.startsWith('stay-')){setTab('hotels');setPicker(false);}
    }
    window.addEventListener('hashchange',followFragment);
@@ -128,6 +136,8 @@ export default function App(){
  const stays=date=>rows(3).filter(r=>r[0]&&r[1]&&r[0]<=date&&date<r[1]);
  const dailyEvents=events(d.date);
  const splitDay=dailyEvents.some(r=>r[6]?.lane);
+ const planRows=dailyEvents.filter(r=>r[6]?.plan).sort((a,b)=>a[6].order-b[6].order);
+ const commonPlan=planRows.filter(r=>r[6].plan==='共通');
  const appleCandidates=rows(5).filter(isAppleCandidate);
  const meals=rows(5).filter(r=>!isAppleCandidate(r)&&!isDinnerCandidate(r)&&[d.date,dateText(d.date),dateText(d.date).replace(/^0/,'')].includes(r[5]));
  const plannedMeals=rows(8).filter(r=>r[0]==='D'+number(day));
@@ -165,7 +175,7 @@ export default function App(){
  {tab==='daily'&&<>
    <section className="day-controls"><button aria-label="前一天" disabled={!day} onClick={()=>selectDay(day-1)}><ChevronLeft/></button><button aria-expanded={picker} onClick={()=>setPicker(!picker)}>Day {number(day)} · {dateText(d.date)} <small>選擇日期</small></button><button aria-label="後一天" disabled={day===days.length-1} onClick={()=>selectDay(day+1)}><ChevronRight/></button></section>
    {picker&&<div className="picker">{days.map((item,i)=><button aria-pressed={day===i} key={item.date} onClick={()=>selectDay(i)}>Day {number(i)}<small>{dateText(item.date)} · {item.city}</small></button>)}</div>}
-   <section className="day-heading" id={day===0?'day-01':undefined} tabIndex={day===0?-1:undefined}>
+   <section className="day-heading" id={day<2?`day-${number(day)}`:undefined} tabIndex={day<2?-1:undefined}>
     <p className="series">Day {number(day)} · {dateText(d.date)}</p><p className="city">{d.city}</p><h1>{d.theme}</h1>
     {day===0?<figure className="day-banner"><img src="/day-01-aomori.webp" width={1774} height={887} alt="Day 01 抵達青森：飛機掠過雪山，下方是青森站、蘋果、海鮮丼和露天溫泉。"/></figure>:<figure className="art-slot" aria-label="每日插畫預留位置"><span>每日插畫待補</span></figure>}
     <WeatherPanel key={d.date} locations={d.locations} date={d.date} illustrated={day===0}/>
@@ -176,7 +186,20 @@ export default function App(){
      return <p key={target}><a href={`#${target}`} onClick={event=>openLink(event,'hotels',target)}>{name}</a><a className="day-stay-map" href={mapLink(r[8],r[7]||r[4]||name)} aria-label={`${name} Google Maps`}><MapPin size={16} aria-hidden="true"/></a></p>;
    }):<p>當晚無住宿資料</p>}</div></section>
    <h2>行程時間軸</h2>
-   {splitDay?<div className="timeline-lanes">{[['mine','我的路線'],['friends','朋友的路線']].map(([lane,label])=><section key={lane} className="timeline-lane"><h3>{label}</h3>{renderTimeline(dailyEvents.filter(row=>row[6]?.lane===lane))}</section>)}</div>:dailyEvents.length?renderTimeline(dailyEvents):<p>{empty}</p>}
+   {splitDay?<div className="timeline-lanes">{[['mine','我的路線'],['friends','朋友的路線']].map(([lane,label])=><section key={lane} className="timeline-lane"><h3>{label}</h3>{renderTimeline(dailyEvents.filter(row=>row[6]?.lane===lane))}</section>)}</div>:planRows.length>0?<>
+    <details className="appendix hakkoda-check"><summary>出發前看八甲田路況、纜車與即時影像</summary>
+     <p>先看纜車是否運行、山頂能見度和道路管制。運休或雪況不適合上山，就走 Plan B。即時遠景從青森市區拍攝，山頂狀況以纜車官方回報為準。</p>
+     <ul>{hakkodaLinks.map(([label,url])=><li key={url}><a href={url}>{label}</a></li>)}</ul>
+    </details>
+    {renderTimeline(commonPlan.filter(r=>r[6].order<2))}
+    <div className="timeline-lanes hakkoda-plans">{[['A','Plan A｜兩組到八甲田會合'],['B','Plan B｜留在市區等接送']].map(([plan,label])=><section key={plan} className="timeline-lane">
+     <h3>{label}</h3>
+     {plan==='A'&&<p className="plan-note">市區組去程巴士須事前預約。09:20 是候選班次。</p>}
+     {renderTimeline(planRows.filter(row=>row[6].plan===plan))}
+    </section>)}</div>
+    <h3 className="plan-next">會合後一起前往青森屋</h3>
+    {renderTimeline(commonPlan.filter(r=>r[6].order>=2))}
+   </>:dailyEvents.length?renderTimeline(dailyEvents):<p>{empty}</p>}
    <section className="appendix"><h2>餐食規劃</h2>
     {[...dailyEvents.filter(r=>/早餐|午餐|晚餐|下午茶|蘋果派/.test(r[3])&&!(day===0&&/蘋果甜點候選/.test(r[3]))).map(r=>r[3]),...plannedMeals.map(r=>[r[1],r[2],r[4]].filter(Boolean).join(' · '))].map((name,i)=><p key={i}>{name}</p>)}
     {day===0&&<FoodGuide foods={appleCandidates} apple expanded={anchor===appleGuide.id}/>}

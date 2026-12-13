@@ -81,3 +81,9 @@
 .prep-items label{display:flex;align-items:center;gap:9px;min-height:44px;padding:6px 4px;border-bottom:1px solid var(--line)}
 .prep-items input{width:19px;height:19px;margin:0;accent-color:var(--pine);flex:none}.prep-items input:checked+span{text-decoration:line-through;color:#615742}
 @media(max-width:620px){.dinner-guide{padding-inline:11px}.dinner-card{grid-template-columns:1fr;gap:8px}.dinner-photo{aspect-ratio:2/1}.dinner-compare th,.dinner-compare td{padding-inline:3px}}
+
+#day-02{scroll-margin-top:60px}
+.hakkoda-check{margin-top:0;padding:9px 11px;background:#eff2ee}
+.hakkoda-check p,.plan-note{font-size:.85rem;color:#615742;margin:5px 0}
+.hakkoda-plans{margin:10px 0 17px}
+.plan-next{font-size:1.1rem;margin-top:9px}

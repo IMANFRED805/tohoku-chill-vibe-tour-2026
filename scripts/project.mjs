@@ -88,6 +88,10 @@ export function project(workbook) {
         const transfer = transferGroups[row[headers.indexOf('交通ID')]];
         values.push({ lane: travelers.includes('P001') ? 'mine' : 'friends', end: String(row[headers.indexOf('結束時間')] ?? '').trim(), transfer });
       }
+      if (page === '1' && values[0] === '2026-12-25') {
+        const plan=row[headers.indexOf('行程方案')];
+        if(['A','B','共通'].includes(plan))values.push({plan,order:Number(row[headers.indexOf('順序')]),end:String(row[headers.indexOf('結束時間')]??'').trim()});
+      }
       if (page === '3') {
         const names = String(row[headers.indexOf('備註')] ?? '').split(/[&＆\r\n]+/).map(name => name.trim()).filter(Boolean);
         // Roster order conveys neither room assignments nor who paid.
