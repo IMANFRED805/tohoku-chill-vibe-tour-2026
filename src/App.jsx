@@ -8,7 +8,7 @@ import {AttractionDetail,LunchGuide,AomoriLunchGuide,SharedShopping,ItineraryDin
 import {TimelineStay,TimelineTransport} from './TimelineTravel.jsx';
 import TimelineDetail,{TimelineDetailMemory} from './TimelineDetail.jsx';
 import TripNavigation,{DateNavigation,TravelerPicker} from './TripNavigation.jsx';
-import PrepChecklist from './PrepChecklist.jsx';
+import PrepChecklist,{SharedPrep} from './PrepChecklist.jsx';
 import TransportGuide from './TransportGuide.jsx';
 import TimelineStatus,{isCancelled} from './TimelineStatus.jsx';
 import TripPhoto,{TripPhotoProvider} from './TripPhoto.jsx';
@@ -167,6 +167,7 @@ export default function App(){
  const [initialDay]=useState(()=>anchorDay(anchor)>=0?anchorDay(anchor):preferredDay(todayInJapan()));
  const [tab,setTab]=useState(()=>anchor.startsWith('stay-')?'hotels':initialDay>=0?'daily':'summary');
  const [day,setDay]=useState(()=>Math.max(0,initialDay));
+ const [travelInfo,setTravelInfo]=useState('prep');
  const [traveler,setTraveler]=useSavedChoice('tohoku-traveler',travelerChoices);
  const readingPositions=useRef(new Map());
  const pendingScroll=useRef(null);
@@ -239,7 +240,7 @@ export default function App(){
  }
  function selectDay(index){
    rememberDay(index);
-   navigate(tab==='food'?'food':'daily',index);
+   navigate('daily',index);
  }
  function chooseTraveler(value){
    setTraveler(value);
@@ -308,11 +309,20 @@ export default function App(){
  const cityDesserts=aomoriDesserts.filter(row=>row[14]!=='新青森站');
  const findFood=id=>rows(5).find(row=>row[15]===id&&!isCancelled(row[4]));
  const marketDesserts=sharedMarket?.[4]?.['推薦美食ID']?.split(',').map(id=>findFood(id.trim())).filter(Boolean)??[];
- const itineraryLunch=day===3?visibleEvents.filter(row=>row[6]?.foodId).map(event=>({row:findFood(event[6].foodId),status:event[5]})).filter(item=>item.row):[];
+ const itineraryLunchIds=day===3?new Set(visibleEvents.map(row=>row[6]?.foodId).filter(Boolean)):new Set();
  const groupDinners=plannedMeals.filter(row=>row[1]==='晚餐'&&!isCancelled(row[4])&&row[5]?.travelers&&(traveler==='all'||row[5].travelers.includes(roster.get(traveler)))).map(row=>({row:findFood(row[3]),travelers:row[5].travelers,status:row[4],bookingNote:row[5].bookingNote})).filter(item=>item.row);
  const empty=failed?'暫時無法讀取行程':data?'目前沒有可共用的資料':'讀取行程中…';
  const dinnerFoods=rows(5).filter(isDinnerCandidate);
- const extraMeals=meals.filter(row=>!itineraryLunch.some(item=>item.row[15]===row[15])&&!plannedMeals.some(item=>item[3]===row[15]&&(!['D07','D08','D09','D10'].includes(item[0])||item[4]!=='候選')));
+ const extraMeals=meals.filter(row=>!itineraryLunchIds.has(row[15])&&!plannedMeals.some(item=>item[3]===row[15]&&(!['D07','D08','D09','D10'].includes(item[0])||item[4]!=='候選')));
+ function mealOptionsForEvent(row){
+   const kind=mealKind(row);
+   if(!kind||visibleEvents.find(item=>item[6]?.meal&&mealKind(item)===kind)!==row)return [];
+   return extraMeals.filter(item=>item[6]===kind&&(day<8||item[15]!==row[6]?.foodId));
+ }
+ const placedMealIds=new Set(visibleEvents.flatMap(row=>[
+   row[6]?.foodId,...mealOptionsForEvent(row).map(food=>food[15]),
+ ]));
+ const unplacedMeals=extraMeals.filter(row=>!placedMealIds.has(row[15]));
  function renderEventExtras(row){
    const meta=row[6]??{};
    const id=meta.id;
@@ -323,7 +333,7 @@ export default function App(){
    const hasDesserts=id==='I006'||id==='I008'||id==='I058';
    const hasDinner=id==='I009'||(id==='I007'&&traveler==='all');
    const kind=mealKind(row);
-   const generic=kind&&visibleEvents.find(item=>item[6]?.meal&&mealKind(item)===kind)===row?extraMeals.filter(item=>item[6]===kind&&(day<8||item[15]!==meta.foodId)):[];
+   const generic=mealOptionsForEvent(row);
    const stay=stayForEvent(row);
    const linkedFood=findFood(meta.foodId);
    const culture=(meta.cultureIds??[]).map(key=>rows(12).find(row=>row[3]===key)).filter(Boolean);
@@ -392,7 +402,7 @@ export default function App(){
      </li>;
    })}</ol>;
  }
- const dateNavigation=(tab==='daily'||tab==='food')&&<DateNavigation days={days} day={day} selectDay={selectDay} roster={roster} traveler={traveler} chooseTraveler={chooseTraveler}/>;
+ const dateNavigation=tab==='daily'&&<DateNavigation days={days} day={day} selectDay={selectDay} roster={roster} traveler={traveler} chooseTraveler={chooseTraveler}/>;
  return <TripPhotoProvider index={images}><TimelineDetailMemory scope={`${tab}:${day}:${day===1?plan:day===0?activeRoute:''}`}>
  <div className={`journal${dateNavigation?' has-date-navigation':''}`}>
  {tab==='summary'?<OverviewHeader/>:<header className="masthead"><button onClick={()=>navigate('summary')}>{tripName}</button></header>}
@@ -455,30 +465,28 @@ export default function App(){
     {row[6].publicNote&&<p>{row[6].publicNote}</p>}
     {renderEventExtras(row)}
    </TimelineDetail>)}
+   <FoodGuide foods={unplacedMeals} id={`${dayId}-food-options`} title="其他餐食候選"/>
  </>}
- {tab==='food'&&<section aria-label="當日美食總覽">
-  <h1>{dateText(d.date)} 美食</h1>
-  {day===0&&<><FoodGuide foods={appleCandidates} apple/><DinnerGuide foods={dinnerFoods}/></>}
-  {day===1&&<>
-   <RouteSwitch choices={dayTwoPlans} value={plan} onChoose={choosePlan} label="選擇用餐方案" controls="day-02-lunch"/>
-   <AomoriLunchGuide key={plan} foods={aomoriLunch} plan={plan}/>
-   <FoodGuide foods={cityDesserts} apple shared/>
-  </>}
-  {day===2&&<LunchGuide foods={lunchCandidates}/>}
-  <ItineraryDining id="day-04-lunch" title="十和田午餐" options={itineraryLunch}/>
-  <ItineraryDining id={`${dayId}-dinner`} title="奧入瀨溪流酒店晚餐" options={groupDinners}/>
-  <FoodGuide foods={extraMeals}/>
-  <ul>{visibleEvents.filter(row=>row[6]?.meal).map(row=><li key={row[6].id}>{[row[1],row[3]].filter(Boolean).join(' · ')}</li>)}</ul>
- </section>}
  {tab==='hotels'&&<>
   <div className="hotel-travelers"><TravelerPicker roster={roster} traveler={traveler} chooseTraveler={chooseTraveler}/></div>
   <StayGuide stays={rows(3)} travelers={[]} empty={empty} guest={roster.get(traveler)??''} chooseGuest={()=>chooseTraveler('all')}/>
  </>}
  {tab==='info'&&<section className="travel-info">
    <h1>旅遊資訊</h1>
-   <PrepChecklist items={rows(7)} empty={empty}/>
+   <div className="travel-info-switch" role="group" aria-label="旅遊資訊分類">
+    {[['prep','行前準備'],['shared','旅伴共同確認'],['culture','地方文化']].map(([key,label])=><button
+     key={key} type="button" aria-pressed={travelInfo===key} aria-controls="travel-info-panel" onClick={()=>setTravelInfo(key)}
+    >{label}</button>)}
+   </div>
+   <div id="travel-info-panel">
+    {travelInfo==='prep'&&<PrepChecklist items={rows(7)} empty={empty}/>}
+    {travelInfo==='shared'&&<SharedPrep items={rows(7)} empty={empty}/>}
+    {travelInfo==='culture'&&<section className="appendix" aria-labelledby="travel-culture-title">
+     <h2 id="travel-culture-title">地方文化</h2>
+     {rows(12).length?<ul>{rows(12).map(([name,detail,url,id,background])=><li className="culture-entry" key={id}><TripPhoto ownerId={id}/><div><strong>{name}</strong>{background&&<p>{background}</p>}<p>{detail}</p>{url&&<ExternalLink href={url}>來源資訊</ExternalLink>}</div></li>)}</ul>:<p>{empty}</p>}
+    </section>}
+   </div>
    <button className="more-transport" type="button" onClick={()=>navigate('transport')}>查看交通指南</button>
-   {rows(12).length>0&&<details className="appendix"><summary>地方文化</summary><ul>{rows(12).map(([name,detail,url,id,background])=><li className="culture-entry" key={name}><TripPhoto ownerId={id}/><div><strong>{name}</strong>{background&&<p>{background}</p>}<p>{detail}</p>{url&&<ExternalLink href={url}>來源資訊</ExternalLink>}</div></li>)}</ul></details>}
  </section>}
  {tab==='transport'&&<TransportGuide rows={rows(2)} options={rows(10)} links={travelLinks} empty={empty} back={()=>navigate('info')}/>}
  </main>

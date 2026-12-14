@@ -1,8 +1,8 @@
 import React from 'react';
-import {CalendarDays,ChevronLeft,ChevronRight,Ellipsis,Home,Hotel,Utensils} from 'lucide-react';
+import {CalendarDays,ChevronLeft,ChevronRight,Ellipsis,Home,Hotel} from 'lucide-react';
 
 const mobileTabs=[
- ['summary','首頁',Home],['daily','行程',CalendarDays],['food','美食',Utensils],['hotels','住宿',Hotel],['info','更多',Ellipsis],
+ ['summary','首頁',Home],['daily','行程',CalendarDays],['hotels','住宿',Hotel],['info','更多',Ellipsis],
 ];
 
 export default function TripNavigation({tab,open,desktopTabs}){
