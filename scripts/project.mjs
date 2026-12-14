@@ -195,7 +195,7 @@ export function project(workbook) {
         values.push(row[headers.indexOf(id)]);
         const fields=['Tabelog評價','價格區間','訂位方式','價位星級','特色標籤','亮點','食べログ連結','吸菸資訊','快速選擇'];
         if(['盛岡午餐','秋田鄉土午餐','大晦日午餐','仙台元旦午餐','東京同學聚餐','東京元旦晚餐'].includes(values[14]))fields.push('停車','查核狀態','官方補充連結');
-        for (const field of ['推薦程度','電話','查核狀態','官方補充連結']) {
+        for (const field of ['推薦程度','電話','查核狀態','官方補充連結','Google評價','Tabelog評論人數','百名店及得獎紀錄','查核日期']) {
           if(row[headers.indexOf(field)]&&!fields.includes(field))fields.push(field);
         }
         values.push(Object.fromEntries(fields.map(field=>[field,String(row[headers.indexOf(field)]??'').trim()])));

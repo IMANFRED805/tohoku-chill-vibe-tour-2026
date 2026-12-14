@@ -239,7 +239,8 @@ export default function App(){
  };
  const visibleStays=stays(d.date).filter(row=>traveler==='all'||row[21]?.includes(roster.get(traveler)));
  const topStays=visibleStays.filter(stay=>!visibleEvents.some(row=>stayForEvent(row)===stay));
- const appleCandidates=rows(5).filter(isAppleCandidate);
+ const aomoriDesserts=rows(5).filter(isAppleCandidate);
+ const appleCandidates=aomoriDesserts.filter(row=>row[5]==='2026-12-24');
  const meals=rows(5).filter(r=>!isCancelled(r[4])&&!isAppleCandidate(r)&&!isDinnerCandidate(r)&&!isLunchCandidate(r)&&[d.date,dateText(d.date),dateText(d.date).replace(/^0/,'')].includes(r[5]));
  const plannedMeals=rows(8).filter(r=>r[0]==='D'+number(day));
  const lunchOverride=plannedMeals.find(r=>r[3]==='F014')?.[5];
@@ -253,7 +254,7 @@ export default function App(){
    lunch[16]={...osanai[16],'價格區間':lunchOverride['午餐預算'],'亮點':lunchOverride['午餐亮點'],'訂位方式':'尚未選定或預約。'};
    aomoriLunch.unshift(lunch);
  }
- const cityDesserts=appleCandidates.filter(row=>row[14]==='青森站・新町・海邊');
+ const cityDesserts=aomoriDesserts.filter(row=>row[14]!=='新青森站');
  const findFood=id=>rows(5).find(row=>row[15]===id&&!isCancelled(row[4]));
  const marketDesserts=sharedMarket?.[4]?.['推薦美食ID']?.split(',').map(id=>findFood(id.trim())).filter(Boolean)??[];
  const itineraryLunch=day===3?visibleEvents.filter(row=>row[6]?.foodId).map(event=>({row:findFood(event[6].foodId),status:event[5]})).filter(item=>item.row):[];
