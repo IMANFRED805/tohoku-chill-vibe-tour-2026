@@ -23,6 +23,6 @@ function PhotoFrame({photo,variant}){
   {show?<img src={photo.src} alt={photo.alt??''} loading="lazy" decoding="async" referrerPolicy="no-referrer"
     width={square?330:640} height={square?330:400} onError={()=>setFailed(true)}/>
    :<div className="trip-photo-placeholder" data-image-state={failed?'failed':'missing'}><Icon size={20} aria-hidden="true"/><span>{square?'料理照片待補':'照片待補'}</span></div>}
-  {photo?.source&&<figcaption><ExternalLink href={photo.source}>{show?(photo.credit||'圖片來源'):'查看原始圖片來源'}</ExternalLink>{show&&photo.licenseUrl&&<> · <ExternalLink href={photo.licenseUrl}>{photo.license}</ExternalLink></>}</figcaption>}
+  {(photo?.source||show&&photo?.credit)&&<figcaption>{photo.source?<ExternalLink href={photo.source}>{show?(photo.credit||'圖片來源'):'查看原始圖片來源'}</ExternalLink>:photo.credit}{show&&photo.licenseUrl&&<> · <ExternalLink href={photo.licenseUrl}>{photo.license}</ExternalLink></>}</figcaption>}
  </figure>;
 }

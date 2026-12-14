@@ -265,12 +265,15 @@ export function projectImageIndex(tab,publicData){
     const purpose=get('用途');
     const status=get('狀態');
     if(get('公開範圍')!=='公開'||!owners.has(owner)||!['料理照','代表照'].includes(purpose))continue;
-    if(!['已查核','來源待確認','待補'].includes(status))continue;
+    if(!['已查核','來源待確認','待補','已確認'].includes(status))continue;
     const key=get('image_key');
     if(!key||imageKeys.has(key)||index[owner]?.[purpose])throw new Error('Duplicate approved image: '+owner+' '+purpose);
     imageKeys.add(key);
-    const src=status==='已查核'||status==='待補'?imageUrl(get('自訂網址')||get('目前網址')):'';
-    const source=imageUrl(get('圖片來源'));
+    const image=imageUrl(get('自訂網址')||get('目前網址'));
+    const localSelection=status==='已確認'&&image.startsWith('/');
+    const src=status==='已查核'||status==='待補'||localSelection?image:'';
+    const sourceUrl=imageUrl(get('圖片來源'));
+    const source=localSelection&&sourceUrl.startsWith('https://drive.google.com/')?'':sourceUrl;
     if(!src&&!source)continue;
     index[owner]??={};
     index[owner][purpose]={

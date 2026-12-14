@@ -412,7 +412,7 @@ export default function App(){
   </>}
   {day===2&&<LunchGuide foods={lunchCandidates}/>}
   <ItineraryDining id="day-04-lunch" title="十和田午餐" options={itineraryLunch}/>
-  <ItineraryDining id={`${dayId}-dinner`} title="奧入瀨溪流酒店｜分組晚餐" options={groupDinners}/>
+  <ItineraryDining id={`${dayId}-dinner`} title="奧入瀨溪流酒店晚餐" options={groupDinners}/>
   <FoodGuide foods={extraMeals}/>
   <ul>{visibleEvents.filter(row=>row[6]?.meal).map(row=><li key={row[6].id}>{[row[1],row[3]].filter(Boolean).join(' · ')}</li>)}</ul>
  </section>}

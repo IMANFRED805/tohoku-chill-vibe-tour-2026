@@ -919,7 +919,7 @@
       "奧入瀨",
       "溪流露台早餐",
       "",
-      "已預約",
+      "已確認",
       {
         "order": 1,
         "meal": true,
@@ -930,7 +930,9 @@
         "kind": "餐飲",
         "guests": [
           "P001",
-          "P002"
+          "P002",
+          "P003",
+          "P004"
         ],
         "stayId": "H004",
         "end": "約 10:00"
@@ -942,7 +944,7 @@
       "奧入瀨",
       "溪流露台早餐",
       "",
-      "已安排",
+      "已取消",
       {
         "order": 2,
         "meal": true,
@@ -955,8 +957,7 @@
           "P003",
           "P004"
         ],
-        "stayId": "H004",
-        "statusReason": "早餐時間待確認"
+        "stayId": "H004"
       }
     ],
     [
@@ -980,7 +981,7 @@
       "奧入瀨",
       "奧入瀨溪流巴士導覽",
       "",
-      "已預約",
+      "已確認",
       {
         "order": 4,
         "spotIds": [
@@ -990,9 +991,7 @@
         "kind": "活動",
         "guests": [
           "P001",
-          "P002"
-        ],
-        "pendingGuests": [
+          "P002",
           "P003",
           "P004"
         ],
@@ -1044,7 +1043,7 @@
       "奧入瀨",
       "冰瀑下午茶",
       "",
-      "依現有行程紀錄",
+      "已確認",
       {
         "order": 7,
         "meal": true,
@@ -1054,15 +1053,11 @@
         "id": "I026",
         "kind": "餐飲",
         "guests": [
-          "P003"
-        ],
-        "pendingGuests": [
+          "P003",
           "P004"
         ],
-        "publicNote": "完整預約資訊待確認。",
         "stayId": "H004",
-        "end": "15:30",
-        "statusReason": "完整預約資訊待確認"
+        "end": "15:30"
       }
     ],
     [
@@ -1083,7 +1078,7 @@
       "2026-12-28",
       "晚餐",
       "奧入瀨",
-      "奧入瀨溪流酒店｜分組晚餐",
+      "奧入瀨溪流酒店｜四人晚餐",
       "",
       "時間待確認",
       {
@@ -1091,8 +1086,14 @@
         "meal": true,
         "id": "I027",
         "kind": "餐飲",
-        "stayId": "H004",
-        "statusReason": "晚餐時間待確認"
+        "guests": [
+          "P001",
+          "P002",
+          "P003",
+          "P004"
+        ],
+        "statusReason": "晚餐時間待確認",
+        "stayId": "H004"
       }
     ],
     [
@@ -1101,7 +1102,7 @@
       "奧入瀨",
       "奧入瀨冰瀑夜間點燈導覽",
       "",
-      "已預約",
+      "已確認",
       {
         "order": 10,
         "spotIds": [
@@ -1111,9 +1112,7 @@
         "kind": "活動",
         "guests": [
           "P001",
-          "P002"
-        ],
-        "pendingGuests": [
+          "P002",
           "P003",
           "P004"
         ],
@@ -5358,7 +5357,9 @@
       {
         "travelers": [
           "YH",
-          "Melissa"
+          "Melissa",
+          "CM",
+          "YJ"
         ]
       }
     ],
@@ -5367,13 +5368,13 @@
       "晚餐",
       "奧入瀨溪流酒店",
       "F027",
-      "用餐時間、訂位待確認",
+      "已取消",
       {
         "travelers": [
           "CM",
           "YJ"
         ],
-        "bookingNote": "12/28 用餐的官網預約截止是 12/25 13:00（日本時間），須視空位。"
+        "bookingNote": "12/28 改為與另一組同用自助餐，見 M004。"
       }
     ],
     [
@@ -6115,22 +6116,22 @@
     },
     "H003": {
       "代表照": {
-        "src": "/photos/H003.webp",
-        "source": "https://commons.wikimedia.org/wiki/File:151031_Hoshino_Resort_Aomoriya_Misawa_Aomori_pref_Japan02s.jpg",
-        "alt": "星野集團青森屋實景",
-        "credit": "663highland／Wikimedia Commons（縮圖）",
-        "license": "CC BY 2.5",
-        "licenseUrl": "https://creativecommons.org/licenses/by/2.5/"
+        "src": "/photos/h003-winter.webp",
+        "source": "",
+        "alt": "青森屋冬季睡魔燈飾",
+        "credit": "使用者提供照片；原攝影者待確認",
+        "license": "授權及網站外部載入待確認",
+        "licenseUrl": ""
       }
     },
     "H004": {
       "代表照": {
-        "src": "/photos/H004.webp",
-        "source": "https://commons.wikimedia.org/wiki/File:Oirase_Keiryu_Hotel_-_Oirase_Mountain_Stream_-_Towada%2C_Aomori_-_20170809_083532.jpg",
-        "alt": "奧入瀨溪流酒店實景",
-        "credit": "Daderot／Wikimedia Commons（縮圖）",
-        "license": "CC0 1.0",
-        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+        "src": "/photos/h004-winter.webp",
+        "source": "",
+        "alt": "奧入瀨溪流酒店雪景大廳與暖爐",
+        "credit": "使用者提供照片；原圖標示 JAPANKURU",
+        "license": "授權及網站外部載入待確認",
+        "licenseUrl": ""
       }
     },
     "F014": {
@@ -6181,6 +6182,56 @@
         "credit": "shibainu／Wikimedia Commons（裁切與縮圖）",
         "license": "CC BY 2.0",
         "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+      }
+    },
+    "H001": {
+      "代表照": {
+        "src": "/photos/h001-winter.webp",
+        "source": "",
+        "alt": "Dormy Inn 青森飯店外觀",
+        "credit": "使用者提供照片；原攝影者待確認",
+        "license": "授權及網站外部載入待確認",
+        "licenseUrl": ""
+      }
+    },
+    "H002": {
+      "代表照": {
+        "src": "/photos/h002-winter.webp",
+        "source": "",
+        "alt": "界 津輕冬季蘋果溫泉",
+        "credit": "使用者提供照片；原攝影者待確認",
+        "license": "授權及網站外部載入待確認",
+        "licenseUrl": ""
+      }
+    },
+    "H005": {
+      "代表照": {
+        "src": "/photos/h005-winter.webp",
+        "source": "",
+        "alt": "花心亭しらはま夜間玄關",
+        "credit": "使用者提供照片，原攝影者待確認",
+        "license": "授權及網站外部載入待確認",
+        "licenseUrl": ""
+      }
+    },
+    "H006": {
+      "代表照": {
+        "src": "/photos/h006-winter.webp",
+        "source": "",
+        "alt": "草木ももとせ古民家客廳",
+        "credit": "使用者提供照片；原攝影者待確認",
+        "license": "授權及網站外部載入待確認",
+        "licenseUrl": ""
+      }
+    },
+    "H007": {
+      "代表照": {
+        "src": "/photos/h007-winter.webp",
+        "source": "",
+        "alt": "銀山莊冬季雪夜外觀",
+        "credit": "使用者提供照片；原攝影者待確認",
+        "license": "授權及網站外部載入待確認",
+        "licenseUrl": ""
       }
     }
   },
