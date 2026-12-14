@@ -188,12 +188,16 @@ export function project(workbook) {
       if(page==='4'){
         const fields=['類型','特色','歷史文化','Highlights','停留分鐘','營業時間','門票','預約需求','官方連結','Google Maps','冬季注意事項','集合位置','裝備提醒'];
         if(row[headers.indexOf('類型')]==='節慶活動')fields.push('參觀方式','攝影位置','推薦程度');
+        fields.push(...['推薦美食ID','樓層指南'].filter(field=>row[headers.indexOf(field)]));
         values.push({id:row[headers.indexOf(id)],...Object.fromEntries(fields.map(field=>[field,String(row[headers.indexOf(field)]??'').trim()]))});
       }
       if (page === '5') {
         values.push(row[headers.indexOf(id)]);
         const fields=['Tabelog評價','價格區間','訂位方式','價位星級','特色標籤','亮點','食べログ連結','吸菸資訊','快速選擇'];
         if(['盛岡午餐','秋田鄉土午餐','大晦日午餐','仙台元旦午餐','東京同學聚餐','東京元旦晚餐'].includes(values[14]))fields.push('停車','查核狀態','官方補充連結');
+        for (const field of ['推薦程度','電話','查核狀態','官方補充連結']) {
+          if(row[headers.indexOf(field)]&&!fields.includes(field))fields.push(field);
+        }
         values.push(Object.fromEntries(fields.map(field=>[field,String(row[headers.indexOf(field)]??'').trim()])));
       }
       if (page === '7' || page === '9') values.push(row[headers.indexOf(id)]);

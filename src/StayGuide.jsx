@@ -1,3 +1,4 @@
+import ExternalLink from './ExternalLink.jsx';
 import React,{useState} from 'react';
 import TripPhoto from './TripPhoto.jsx';
 import TimelineStatus,{isCancelled} from './TimelineStatus.jsx';
@@ -63,8 +64,8 @@ export function StayInfo({row,foldAmenities=false,showPhoto=false}){
     {details.length>0&&<dl>{details.map(([label,value])=><div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>}
     {availableAmenities.length>0&&<ul className="stay-amenities">{availableAmenities.map(([Icon,label,i])=><li key={label}><Icon size={17} aria-hidden="true"/><span>{label} · {facility(row[i].split('\n')[0])}</span></li>)}</ul>}
    </Amenities>}
-   <a className="stay-map" href={mapLink(map,address||ja||zh||en)}><MapPin size={16} aria-hidden="true"/>Google Maps</a>
-   {row[23]?.official?.startsWith('https://')&&<a className="stay-map" href={row[23].official}>旅宿官方網站</a>}
+   <ExternalLink className="stay-map" href={mapLink(map,address||ja||zh||en)}><MapPin size={16} aria-hidden="true"/>Google Maps</ExternalLink>
+   {row[23]?.official?.startsWith('https://')&&<ExternalLink className="stay-map" href={row[23].official}>旅宿官方網站</ExternalLink>}
  </div>;
  return showPhoto?<div className="stay-preview"><TripPhoto ownerId={row[22]}/>{content}</div>:content;
 }

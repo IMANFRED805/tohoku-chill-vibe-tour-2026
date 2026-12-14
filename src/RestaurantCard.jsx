@@ -1,3 +1,4 @@
+import ExternalLink from './ExternalLink.jsx';
 import React from 'react';
 import TimelineDetail from './TimelineDetail.jsx';
 import TimelineStatus from './TimelineStatus.jsx';
@@ -19,7 +20,7 @@ export default function RestaurantCard({row,id,travelers=[],status,bookingNote,l
     <p className="dinner-type">{[type,area||address].filter(Boolean).join(' · ')}</p>
     <dl className="restaurant-ratings">
      <div><dt>食べログ</dt><dd>{meta['Tabelog評價']||'待查'}</dd></div>
-     <div><dt>價位</dt><dd>{Number.isInteger(stars)&&stars>0&&stars<=5&&<span className="price-stars" aria-label={`價位等級 ${stars} / 5`}>{'★'.repeat(stars)+'☆'.repeat(5-stars)}</span>}{price&&<span>{price}{price.includes('食事券')?'':'／人'}</span>}{!price&&!stars&&'待查'}</dd></div>
+     <div><dt>價位</dt><dd>{Number.isInteger(stars)&&stars>0&&stars<=5&&<span className="price-stars" aria-label={`價位等級 ${stars} / 5`}>{'★'.repeat(stars)+'☆'.repeat(5-stars)}</span>}{price&&<span>{price}{/食事券|／份/.test(price)?'':'／人'}</span>}{!price&&!stars&&'待查'}</dd></div>
     </dl>
     {highlight&&<p className="dinner-highlight">{highlight}</p>}
    </div>
@@ -30,6 +31,8 @@ export default function RestaurantCard({row,id,travelers=[],status,bookingNote,l
    {dishes&&<p><strong>推薦料理</strong> · {dishes}</p>}
    {meta['特色標籤']&&<p>{meta['特色標籤']}</p>}
    {hours&&<p><strong>營業時間</strong> · {hours}</p>}
+   {meta['推薦程度']&&<p><strong>推薦程度</strong> · {meta['推薦程度']}</p>}
+   {meta['電話']&&<p><strong>電話</strong> · <a href={`tel:${meta['電話']}`}>{meta['電話']}</a></p>}
    {holiday&&<p>{holiday}</p>}
    {meta['吸菸資訊']&&<p><strong>吸菸資訊</strong> · {meta['吸菸資訊']}</p>}
    {meta['訂位方式']&&<p>{meta['訂位方式']}</p>}
@@ -38,10 +41,10 @@ export default function RestaurantCard({row,id,travelers=[],status,bookingNote,l
    {bookingNote&&<p>{bookingNote}</p>}
    {address&&<p>{address}</p>}
    <div className="dinner-links">
-    <a href={mapLink(map,`${ja||name} ${address||area}`)}>Google Maps</a>
-    {tabelog?.startsWith('https://')&&<a href={tabelog}>{official===tabelog?'食べログ（店家更新）':'食べログ'}</a>}
-    {official?.startsWith('https://')&&official!==tabelog&&<a href={official}>{lunch&&meta['特色標籤']==='公開店家介紹'?'店家介紹':official.includes('aomori-tourism.com')?'官方觀光介紹':'官方網站'}</a>}
-    {meta['官方補充連結']?.split('\n').map(entry=>entry.split('｜')).filter(([label,url])=>label&&url?.startsWith('https://')).map(([label,url])=><a key={url} href={url}>{label}</a>)}
+    <ExternalLink href={mapLink(map,`${ja||name} ${address||area}`)}>Google Maps</ExternalLink>
+    {tabelog?.startsWith('https://')&&<ExternalLink href={tabelog}>{official===tabelog?'食べログ（店家更新）':'食べログ'}</ExternalLink>}
+    {official?.startsWith('https://')&&official!==tabelog&&<ExternalLink href={official}>{lunch&&meta['特色標籤']==='公開店家介紹'?'店家介紹':official.includes('aomori-tourism.com')?'官方觀光介紹':'官方網站'}</ExternalLink>}
+    {meta['官方補充連結']?.split('\n').map(entry=>entry.split('｜')).filter(([label,url])=>label&&url?.startsWith('https://')).map(([label,url])=><ExternalLink key={url} href={url}>{label}</ExternalLink>)}
    </div>
   </TimelineDetail>
  </article>;

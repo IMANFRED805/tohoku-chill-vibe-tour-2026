@@ -1,3 +1,4 @@
+import ExternalLink from './ExternalLink.jsx';
 import React from 'react';
 import TimelineDetail from './TimelineDetail.jsx';
 import {StayInfo} from './StayGuide.jsx';
@@ -17,9 +18,9 @@ export function TimelineTransport({eventId,transport,options,transfer,formatDura
   {info?.note&&<p>{info.note}</p>}
   {options.length>0&&<dl>{options.map(([,name,departure,arrival,note,url,minutes])=><div key={name}>
    <dt>{name}{departure&&<span>{departure} → {arrival}{minutes>0&&` · ${formatDuration(minutes)}`}</span>}</dt>
-   <dd>{note}{url?.startsWith('https://')&&<> <a href={url}>官方資訊</a></>}</dd>
+   <dd>{note}{url?.startsWith('https://')&&<> <ExternalLink href={url}>官方資訊</ExternalLink></>}</dd>
   </div>)}</dl>}
-  {info?.links?.length>0&&<ul>{info.links.map(([title,url])=><li key={url}><a href={url}>{title}</a></li>)}</ul>}
-  {info?.url?.startsWith('https://')&&<p><a href={info.url}>官方交通資訊</a></p>}
+  {info?.links?.length>0&&<ul>{info.links.map(([title,url])=><li key={url}><ExternalLink href={url}>{title}</ExternalLink></li>)}</ul>}
+  {info?.url?.startsWith('https://')&&<p><ExternalLink href={info.url}>官方交通資訊</ExternalLink></p>}
  </TimelineDetail>;
 }

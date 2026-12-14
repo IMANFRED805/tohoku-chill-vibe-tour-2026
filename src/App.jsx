@@ -1,3 +1,4 @@
+import ExternalLink from './ExternalLink.jsx';
 import TripOverview,{OverviewHeader,tripName} from './TripOverview.jsx';
 import StayGuide,{stayAnchor} from './StayGuide.jsx';
 import FoodGuide,{appleGuide,isAppleCandidate} from './FoodGuide.jsx';
@@ -137,7 +138,7 @@ function WeatherPanel({locations,date}){
       <p aria-live="polite">{condition?<><span aria-hidden="true">{condition[0]}</span> {condition[1]}</>:d?'當日預報':message}</p>
     </header>
     <dl className="weather-metrics" aria-live="polite">{metrics.map(([icon,label,value])=><div key={label}><dt><span aria-hidden="true">{icon}</span> {label}</dt><dd>{value||'—'}</dd></div>)}</dl>
-    <p className="weather-source">日本時間 · <a href="https://open-meteo.com/">Open-Meteo</a></p>
+    <p className="weather-source">日本時間 · <ExternalLink href="https://open-meteo.com/">Open-Meteo</ExternalLink></p>
   </section>;
 }
 
@@ -254,6 +255,7 @@ export default function App(){
  }
  const cityDesserts=appleCandidates.filter(row=>row[14]==='青森站・新町・海邊');
  const findFood=id=>rows(5).find(row=>row[15]===id&&!isCancelled(row[4]));
+ const marketDesserts=sharedMarket?.[4]?.['推薦美食ID']?.split(',').map(id=>findFood(id.trim())).filter(Boolean)??[];
  const itineraryLunch=day===3?visibleEvents.filter(row=>row[6]?.foodId).map(event=>({row:findFood(event[6].foodId),status:event[5]})).filter(item=>item.row):[];
  const groupDinners=plannedMeals.filter(row=>row[1]==='晚餐'&&!isCancelled(row[4])&&row[5]?.travelers&&(traveler==='all'||row[5].travelers.includes(roster.get(traveler)))).map(row=>({row:findFood(row[3]),travelers:row[5].travelers,status:row[4],bookingNote:row[5].bookingNote})).filter(item=>item.row);
  const empty=failed?'暫時無法讀取行程':data?'目前沒有可共用的資料':'讀取行程中…';
@@ -277,7 +279,7 @@ export default function App(){
    return <>
     {(linked.length?linked:fallback?[fallback]:[]).map(spot=><AttractionDetail key={spot[4]?.id??spot[0]} spot={spot} day={dayId} showStatus={day===6||(day===7&&spot[3]==='選配')} eventSuffix={id==='I085'?id:undefined} festivalLinks={meta.kind==='節慶活動'?culture:undefined}/>)}
     {hasDesserts&&<FoodGuide foods={id==='I058'?cityDesserts:appleCandidates} apple shared={id==='I058'}/>}
-    {hasDesserts&&<SharedShopping spot={sharedMarket} shopping={rows(11).filter(row=>!row[4]?.id)} culture={rows(12).filter(row=>row[3]==='LC022')} id={`${dayId}-shopping`}/>}
+    {hasDesserts&&<SharedShopping spot={sharedMarket} desserts={marketDesserts} shopping={rows(11).filter(row=>!row[4]?.id)} culture={rows(12).filter(row=>row[3]==='LC022')} id={`${dayId}-shopping`}/>}
     {hasDinner&&<DinnerGuide foods={dinnerFoods}/>}
     {(id==='I067'||id==='I014')&&<AomoriLunchGuide foods={aomoriLunch} plan={plan}/>}
     {id==='I017'&&<LunchGuide foods={lunchCandidates}/>}
@@ -288,7 +290,7 @@ export default function App(){
     {mainShops.length>0&&<ShoppingGuide id={`${dayId}-shopping-${id}`} shops={mainShops}/>}
     {localShops.map(([goods,location,,note,info])=><TimelineDetail key={info.id} id={`${dayId}-local-${info.id}`} title={location} summary={info['年末營業']}>
      <p>{goods}。{note}</p>
-     <a href={info['官方連結']}>店家休業公告</a>
+     <ExternalLink href={info['官方連結']}>店家休業公告</ExternalLink>
     </TimelineDetail>)}
     {stay&&<TimelineStay stay={stay} eventId={id}/>}
     <TimelineTransport eventId={id} transport={transportById.get(meta.transportId)} options={rows(10).filter(option=>option[0]===meta.transfer)} transfer={meta.transfer} formatDuration={formatDuration}/>
@@ -328,7 +330,7 @@ export default function App(){
        </div>}
        {meeting&&<p className="event-note">集合 · {meeting}</p>}
        {publicNote&&publicNote.replace(/[。；]$/,'')!==reason&&<p className="event-note">{publicNote}</p>}
-       {navigation&&<p className="event-note"><strong><a href={navigation.url}>{navigation.label}</a></strong></p>}
+       {navigation&&<p className="event-note"><strong><ExternalLink href={navigation.url}>{navigation.label}</ExternalLink></strong></p>}
        {relatedEvent&&<p className="event-note"><a href={relatedEvent.url}>{relatedEvent.label}</a></p>}
       </div>
       <div className="event-extras">{renderEventExtras(r)}</div>
@@ -361,7 +363,7 @@ export default function App(){
    {planRows.length>0&&<details className="appendix hakkoda-check">
     <summary>今日適合上八甲田山嗎？</summary>
     <p>早餐時先查山區氣象、纜車運行和道路。就算纜車正常，遇封路、路面積雪結冰或風雪不適合自駕，優先走 Plan B。</p>
-    <ul>{hakkodaLinks.map(([label,url])=><li key={url}><a href={url}>{label}</a></li>)}</ul>
+    <ul>{hakkodaLinks.map(([label,url])=><li key={url}><ExternalLink href={url}>{label}</ExternalLink></li>)}</ul>
     <p>道路攝影機看國道 103 號萱野茶屋、城ヶ倉 2，以及國道 394 號城ヶ倉。ABA 是市區遠景，道路影像是沿線畫面。</p>
     <details><summary>官方山頂能見度怎麼看？</summary>
      <dl className="visibility-guide">
@@ -376,7 +378,7 @@ export default function App(){
    <h2>行程時間軸</h2>
    {day===7&&<p className="resort-day-link">時間為建議安排，日本當地時間。午餐與館方晚餐時段依當天供應及通知調整。</p>}
    {day>=8&&<p className="resort-day-link">時間為日本當地時間。建議時段、候選店家及公開班表供規劃使用。</p>}
-   {day===4&&<p className="resort-day-link"><a href="https://hoshinoresorts.com/zh_tw/hotels/oirasekeiryu/activities/">奧入瀨溪流酒店官方活動總覽</a></p>}
+   {day===4&&<p className="resort-day-link"><ExternalLink href="https://hoshinoresorts.com/zh_tw/hotels/oirasekeiryu/activities/">奧入瀨溪流酒店官方活動總覽</ExternalLink></p>}
    {winterNote&&<p className="daily-winter-note"><strong>冬季天候備案</strong> · {winterNote}</p>}
    {splitDay?<>
     {traveler==='all'&&<RouteSwitch choices={dayOneRoutes} value={activeRoute} onChoose={chooseRoute} label="選擇 Day 1 路線" controls="day-one-route"/>}
@@ -389,7 +391,7 @@ export default function App(){
      {stays(days[0].date).filter(r=>r[21]?.length).map(r=><li key={stayAnchor(r)}><strong>{r[3]||r[4]||r[6]}</strong><span>{r[21].join('、')}</span></li>)}
     </ul>
     <section key={plan} className="timeline-lane hakkoda-plans" id="day-two-plan" aria-label={`Plan ${plan}`}>
-     {plan==='A'?<p className="plan-note">巴士尚待預約，寄放行李及自駕抵達時間也需確認。<a href="https://www.jrbustohoku.co.jp/route/11/287/">JR 巴士班表與預約</a>。延誤時優先略過下午茶與購物。</p>
+     {plan==='A'?<p className="plan-note">巴士尚待預約，寄放行李及自駕抵達時間也需確認。<ExternalLink href="https://www.jrbustohoku.co.jp/route/11/287/">JR 巴士班表與預約</ExternalLink>。延誤時優先略過下午茶與購物。</p>
       :<p className="plan-note">Dormy Inn 組寄放行李後步行散策，界 津輕組直接開車進市區。會合後依時間選擇景點。</p>}
      {renderTimeline(visiblePlan)}
     </section>
@@ -421,7 +423,7 @@ export default function App(){
    <h1>旅遊資訊</h1>
    <PrepChecklist items={rows(7)} empty={empty}/>
    <button className="more-transport" type="button" onClick={()=>navigate('transport')}>查看交通指南</button>
-   {rows(12).length>0&&<details className="appendix"><summary>地方文化</summary><ul>{rows(12).map(([name,detail,url,id,background])=><li className="culture-entry" key={name}><TripPhoto ownerId={id}/><div><strong>{name}</strong>{background&&<p>{background}</p>}<p>{detail}</p>{url&&<a href={url}>來源資訊</a>}</div></li>)}</ul></details>}
+   {rows(12).length>0&&<details className="appendix"><summary>地方文化</summary><ul>{rows(12).map(([name,detail,url,id,background])=><li className="culture-entry" key={name}><TripPhoto ownerId={id}/><div><strong>{name}</strong>{background&&<p>{background}</p>}<p>{detail}</p>{url&&<ExternalLink href={url}>來源資訊</ExternalLink>}</div></li>)}</ul></details>}
  </section>}
  {tab==='transport'&&<TransportGuide rows={rows(2)} options={rows(10)} links={travelLinks} empty={empty} back={()=>navigate('info')}/>}
  </main>

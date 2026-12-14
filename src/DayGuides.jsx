@@ -1,3 +1,4 @@
+import ExternalLink from './ExternalLink.jsx';
 import React from 'react';
 import TimelineDetail from './TimelineDetail.jsx';
 import {mapLink} from './StayGuide.jsx';
@@ -29,9 +30,9 @@ export function AttractionDetail({spot,day,eventSuffix,showStatus=false,festival
    {photos.length>0&&<section><h4>📷 攝影 Highlights</h4><ul>{photos.map(photo=><li key={photo}>{photo}</li>)}</ul></section>}
    <section><h4>❄️ 冬季活動提醒</h4><p>{info['冬季注意事項']}</p></section>
    <div className="dinner-links">
-    <a href={info['官方連結']}>官方活動公告與攤位名單</a>
-    <a href={mapLink(info['Google Maps'],ja)}>Google Maps</a>
-    {festivalLinks.map(([,,url,id])=>url&&<a key={id} href={url}>青森市冬季點燈</a>)}
+    <ExternalLink href={info['官方連結']}>官方活動公告與攤位名單</ExternalLink>
+    <ExternalLink href={mapLink(info['Google Maps'],ja)}>Google Maps</ExternalLink>
+    {festivalLinks.map(([,,url,id])=>url&&<ExternalLink key={id} href={url}>青森市冬季點燈</ExternalLink>)}
    </div>
   </TimelineDetail>;
  }
@@ -48,8 +49,8 @@ export function AttractionDetail({spot,day,eventSuffix,showStatus=false,festival
     {duration&&<p className="attraction-duration">{info['集合位置']?'體驗時間':info['類型']?.includes('表演')?'表演時間':'建議停留'}約 {duration.replace('（排隊另計）','')} 分鐘{duration.includes('排隊另計')?'（排隊另計）':''}</p>}
     {fields.map(([label,value])=><p key={label}><strong>{label}</strong> · {value}</p>)}
     <div className="dinner-links">
-     <a href={mapLink(info['Google Maps'],`${ja||name} ${area}`)}>Google Maps</a>
-     {info['官方連結']?.startsWith('https://')&&<a href={info['官方連結']}>{resort?'青森屋活動介紹・開放時間、費用與預約':'官方資訊'}</a>}
+     <ExternalLink href={mapLink(info['Google Maps'],`${ja||name} ${area}`)}>Google Maps</ExternalLink>
+     {info['官方連結']?.startsWith('https://')&&<ExternalLink href={info['官方連結']}>{resort?'青森屋活動介紹・開放時間、費用與預約':'官方資訊'}</ExternalLink>}
     </div>
    </div>
   </div>
@@ -79,17 +80,21 @@ export function AomoriLunchGuide({foods,plan}){
  </TimelineDetail>;
 }
 
-export function SharedShopping({spot,shopping,culture,id}){
+export function SharedShopping({spot,shopping,culture,desserts=[],id}){
  if(!spot)return null;
  const [name,,,,info]=spot;
  return <TimelineDetail title="伴手禮與地方風味" summary={name} id={id}>
   <TripPhoto ownerId={info.id}/>
   <p>{info['特色']}</p>
+  {desserts.length>0&&<section>
+   <h4>推薦蘋果甜點</h4>
+   <ul>{desserts.map(row=><li key={row[15]}><strong>{row[0]}</strong> · {row[13]}<br/>{row[16]?.['亮點']}</li>)}</ul>
+  </section>}
   {shopping.map(([items,location,,note])=><p key={location}>{items}。{note?.replace(/^Day 01／Day 02 共用。/,'')}</p>)}
-  {culture.map(([name,items,url])=><p key={name}>青森地方風味 · {items}{url?.startsWith('https://')&&<> · <a href={url}>蘋果甜點品牌資訊</a></>}</p>)}
+  {culture.map(([name,items,url])=><p key={name}>青森地方風味 · {items}{url?.startsWith('https://')&&<> · <ExternalLink href={url}>蘋果甜點品牌資訊</ExternalLink></>}</p>)}
   <p>{info['營業時間']}</p>
   <p>{info['冬季注意事項']}</p>
-  <div className="dinner-links"><a href={mapLink(info['Google Maps'],name+' 青森')}>Google Maps</a><a href={info['官方連結']}>A-FACTORY 官方網站</a></div>
+  <div className="dinner-links"><ExternalLink href={mapLink(info['Google Maps'],name+' 青森')}>Google Maps</ExternalLink><ExternalLink href={info['官方連結']}>A-FACTORY 官方網站</ExternalLink>{info['樓層指南']&&<ExternalLink href={info['樓層指南']}>官方樓層指南</ExternalLink>}</div>
  </TimelineDetail>;
 }
 
@@ -105,7 +110,7 @@ export function RegionalCulture({id,items}){
   {items.map(([name,detail,url,key,background])=><section key={key}>
    {background&&<p>{background}</p>}
    {detail&&<p>{detail}</p>}
-   {url?.startsWith('https://')&&<a href={url} aria-label={`${name}來源`}>來源資訊</a>}
+   {url?.startsWith('https://')&&<ExternalLink href={url} aria-label={`${name}來源`}>來源資訊</ExternalLink>}
   </section>)}
  </TimelineDetail>;
 }
@@ -117,7 +122,7 @@ export function ShoppingGuide({id,shops}){
    {items&&<p><strong>推薦</strong> · {items}</p>}
    {info['一般營業']&&<p><strong>一般營業</strong> · {info['一般營業']}</p>}
    {info['年末營業']&&<p>{info['年末營業']}</p>}
-   {info['官方連結']?.startsWith('https://')&&<a href={info['官方連結']}>店家資訊</a>}
+   {info['官方連結']?.startsWith('https://')&&<ExternalLink href={info['官方連結']}>店家資訊</ExternalLink>}
   </TimelineDetail>)}
  </TimelineDetail>;
 }

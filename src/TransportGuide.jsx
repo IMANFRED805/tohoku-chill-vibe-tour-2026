@@ -1,3 +1,4 @@
+import ExternalLink from './ExternalLink.jsx';
 import React from 'react';
 import TimelineDetail from './TimelineDetail.jsx';
 import TimelineStatus from './TimelineStatus.jsx';
@@ -27,8 +28,8 @@ function RouteDetail({row,options}){
   <TimelineStatus status={status} provisional={false}/>
   {details.note&&<p>{details.note}</p>}
   {schedules.length>0&&<ul>{schedules.map(([,name,start,end,note])=><li key={name}>{name} · {start} → {end}{note&&` · ${note}`}</li>)}</ul>}
-  {details.links?.length>0&&<ul>{details.links.map(([label,url])=><li key={url}><a href={url}>{label}</a></li>)}</ul>}
-  {details.url&&<a href={details.url}>官方資訊</a>}
+  {details.links?.length>0&&<ul>{details.links.map(([label,url])=><li key={url}><ExternalLink href={url}>{label}</ExternalLink></li>)}</ul>}
+  {details.url&&<ExternalLink href={details.url}>官方資訊</ExternalLink>}
  </TimelineDetail>;
 }
 
@@ -60,7 +61,7 @@ export default function TransportGuide({rows,options,links,empty,back}){
   })}
   {other.length>0&&<section className="transport-phase"><h2>其他交通資料</h2>{other.map(row=><RouteDetail key={row[9].id} row={row} options={options}/>)}</section>}
   <details className="appendix"><summary>即時運行、道路與天候</summary>
-   <ul>{links.map(([,label,url])=><li key={url}><a href={url}>{label}</a></li>)}</ul>
+   <ul>{links.map(([,label,url])=><li key={url}><ExternalLink href={url}>{label}</ExternalLink></li>)}</ul>
   </details>
   <button className="more-transport" type="button" onClick={back}>返回旅遊資訊</button>
  </section>;
