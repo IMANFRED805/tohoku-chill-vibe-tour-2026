@@ -223,7 +223,7 @@ export default function App(){
  const winterNote=dailyEvents.find(row=>row[6]?.weatherNote)?.[6].weatherNote;
  const lunchCandidates=rows(5).filter(row=>row[5]===d.date&&isLunchCandidate(row));
  const activeRoute=traveler==='all'?route:traveler==='P001'?'mine':'friends';
- const visibleRoute=dailyEvents.filter(row=>isVisibleEvent(row)&&(row[6]?.lane===activeRoute||(traveler!=='all'&&row[6]?.guests?.includes(traveler)))).sort((a,b)=>a[6].order-b[6].order);
+ const visibleRoute=dailyEvents.filter(row=>isVisibleEvent(row)&&(row[6]?.lane===activeRoute||row[6]?.lane==='aomori'||(traveler!=='all'&&row[6]?.guests?.includes(traveler)))).sort((a,b)=>a[6].order-b[6].order);
  const overviewDay=overview.find(row=>row[1]===d.date);
  const dayStory=overviewDay?.[6];
  const officialTitle=overviewDay?.[2]||`Day ${number(day)}`;
@@ -275,7 +275,7 @@ export default function App(){
    const localShops=day===6?shops.filter(row=>row[4]['商店類別']==='地方特色商店'):[];
    const mainShops=shops.filter(row=>!localShops.includes(row));
    return <>
-    {(linked.length?linked:fallback?[fallback]:[]).map(spot=><AttractionDetail key={spot[4]?.id??spot[0]} spot={spot} day={dayId} showStatus={day===6||(day===7&&spot[3]==='選配')} eventSuffix={id==='I085'?id:undefined}/>)}
+    {(linked.length?linked:fallback?[fallback]:[]).map(spot=><AttractionDetail key={spot[4]?.id??spot[0]} spot={spot} day={dayId} showStatus={day===6||(day===7&&spot[3]==='選配')} eventSuffix={id==='I085'?id:undefined} festivalLinks={meta.kind==='節慶活動'?culture:undefined}/>)}
     {hasDesserts&&<FoodGuide foods={id==='I058'?cityDesserts:appleCandidates} apple shared={id==='I058'}/>}
     {hasDesserts&&<SharedShopping spot={sharedMarket} shopping={rows(11).filter(row=>!row[4]?.id)} culture={rows(12).filter(row=>row[3]==='LC022')} id={`${dayId}-shopping`}/>}
     {hasDinner&&<DinnerGuide foods={dinnerFoods}/>}
@@ -283,7 +283,7 @@ export default function App(){
     {id==='I017'&&<LunchGuide foods={lunchCandidates}/>}
     {linkedFood&&id!=='I067'&&<ItineraryDining id={day===3?"day-04-lunch":`${dayId}-meal-${id}`} title={`${linkedFood[0]}・用餐資訊`} options={[{row:linkedFood}]}/>}
     {(id==='I022'||id==='I027')&&<ItineraryDining id={`${dayId}-dinner`} title="奧入瀨溪流酒店晚餐" options={groupDinners}/>}
-    {culture.length>0&&<RegionalCulture id={`${dayId}-culture-${id}`} items={culture}/>}
+    {culture.length>0&&meta.kind!=='節慶活動'&&<RegionalCulture id={`${dayId}-culture-${id}`} items={culture}/>}
     {generic.length>0&&<FoodGuide id={`${dayId}-food-${id}`} foods={generic} title={id==='I053'?'同學聚餐候選':`${kind}選擇`}/>}
     {mainShops.length>0&&<ShoppingGuide id={`${dayId}-shopping-${id}`} shops={mainShops}/>}
     {localShops.map(([goods,location,,note,info])=><TimelineDetail key={info.id} id={`${dayId}-local-${info.id}`} title={location} summary={info['年末營業']}>
@@ -296,7 +296,7 @@ export default function App(){
  }
  function renderTimeline(items){
    return <ol className="timeline">{items.map((r,i)=>{
-     const {id,end,minutes,durationNote,driving,plan:eventPlan,guests,pendingGuests,publicNote,statusReason,spotIds,navigation,relatedEvent}=r[6]??{};
+     const {id,kind,end,minutes,durationNote,driving,plan:eventPlan,guests,pendingGuests,publicNote,statusReason,spotIds,navigation,relatedEvent}=r[6]??{};
      const sharedTimes=r[1].split('（B）／');
      const time=sharedTimes.length===2?(plan==='A'?sharedTimes[1].replace(/（A）$/,''):sharedTimes[0]):r[1];
      const status=r[5];
@@ -306,14 +306,14 @@ export default function App(){
      const showParticipants=participants&&isForTraveler(guests);
      const pendingNames=pendingGuests?.length&&isForTraveler(pendingGuests)?namesFor(pendingGuests):'';
      const practical=(spotIds??[]).map(key=>spotById.get(key)?.[4]).filter(Boolean);
-     const meeting=practical.length===1?practical[0]['集合位置']:'';
+     const meeting=practical.length===1&&kind!=='節慶活動'?practical[0]['集合位置']:'';
      const statusForViewer=!guests?.length||showParticipants;
      const scopedBooking=status==='已預約'&&Boolean(pendingGuests?.length);
      const foodOptions=id==='I009'?dinnerFoods:id==='I006'?appleCandidates:id==='I067'||id==='I014'?aomoriLunch:id==='I017'?lunchCandidates:[];
      const displayStatus=foodOptions.length>1&&status==='暫定'?'候選':status;
      const title=r[3]?.replace(/(?:[｜・ ]+)?餐廳待選$|(午餐|晚餐)待定$/,'$1');
-     const subline=r[4]&&r[4]!==title?r[4]:'';
-     const eventAnchor=day>=6?`${dayId}-event-${id}`:undefined;
+     const subline=r[4]&&r[4]!==title&&kind!=='節慶活動'?r[4]:'';
+     const eventAnchor=day>=6||kind==='節慶活動'?`${dayId}-event-${id}`:undefined;
      return <li key={id??i} id={eventAnchor} tabIndex={eventAnchor?-1:undefined}>
       <span className="event-time">
        {time||'時間未定'}{end&&<small>→ {end}</small>}

@@ -157,6 +157,9 @@
 .timeline-detail-heading strong{font-family:var(--serif);font-size:.9375rem;font-weight:600}
 .timeline-detail-heading small{color:#615742;font-size:var(--size-caption)}
 .timeline-detail>summary svg{flex:none}
+.festival-detail>summary{border-left:2px solid #ae8652;padding-left:10px}
+.festival-detail>summary svg{color:var(--apple)}
+.festival-detail .timeline-detail-body section{margin-top:12px}
 .timeline-detail[open]>summary svg{transform:rotate(180deg)}
 .timeline-detail-body{padding:3px 0 9px;overflow-anchor:none;font:var(--size-detail)/1.6 var(--sans);color:#514b3e}
 .timeline-detail-body ul,.timeline-detail-body ol{padding-left:1.15rem;list-style:revert;margin:.35rem 0}

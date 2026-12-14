@@ -11,11 +11,30 @@ export const lunchGuideId='day-03-lunch';
 export const aomoriLunchGuideId='day-02-lunch';
 export const attractionAnchor=(day,id)=>`${day}-spot-${id}`;
 
-export function AttractionDetail({spot,day,eventSuffix,showStatus=false}){
+export function AttractionDetail({spot,day,eventSuffix,showStatus=false,festivalLinks=[]}){
  const [name,ja,area,status,info={}]=spot;
  const highlights=lines(info.Highlights);
  const duration=info['停留分鐘'];
  const resort=info['類型']==='館內活動';
+ if(info['類型']==='節慶活動'){
+  const sections=highlights.map(line=>line.split('｜',2));
+  const photos=lines(info['攝影位置']);
+  return <TimelineDetail id={attractionAnchor(day,info.id)} title={name} summary={info['特色']} className="festival-detail">
+   <h4>{ja}</h4>
+   <p>{info['歷史文化']}</p>
+   <p>{info['集合位置']}</p>
+   <p>{info['營業時間']} {info['門票']}入場 · 建議停留 {duration} 分鐘 · {info['推薦程度']}</p>
+   <p>{info['參觀方式']}</p>
+   {sections.map(([heading,description])=><section key={heading}><h4>{heading}</h4><p>{description}</p></section>)}
+   {photos.length>0&&<section><h4>📷 攝影 Highlights</h4><ul>{photos.map(photo=><li key={photo}>{photo}</li>)}</ul></section>}
+   <section><h4>❄️ 冬季活動提醒</h4><p>{info['冬季注意事項']}</p></section>
+   <div className="dinner-links">
+    <a href={info['官方連結']}>官方活動公告與攤位名單</a>
+    <a href={mapLink(info['Google Maps'],ja)}>Google Maps</a>
+    {festivalLinks.map(([,,url,id])=>url&&<a key={id} href={url}>青森市冬季點燈</a>)}
+   </div>
+  </TimelineDetail>;
+ }
  const summary=[info['類型']||area,duration&&`${duration.replace('（排隊另計）','')} 分鐘`].filter(Boolean).join(' · ');
  const fields=[['集合',info['集合位置']],['裝備提醒',info['裝備提醒']],['冬季注意',info['冬季注意事項']],[info['集合位置']?'費用':'門票',info['門票']],['開放時間',info['營業時間']],['預約',info['預約需求']]].filter(([,value])=>value);
  return <TimelineDetail id={info.id?attractionAnchor(day,eventSuffix?`${info.id}-${eventSuffix}`:info.id):undefined} title={<>{name}{showStatus&&<TimelineStatus status={status}/>}</>} summary={summary}>

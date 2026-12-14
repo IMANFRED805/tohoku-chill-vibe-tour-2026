@@ -148,7 +148,8 @@ export function project(workbook) {
         const travelers = String(row[headers.indexOf('適用旅客ID')] ?? '').split(',').map(code => code.trim()).filter(Boolean);
         if (!travelers.length) return [];
         const transfer = transferGroups[row[headers.indexOf('交通ID')]];
-        values.push({ ...eventMeta, lane: travelers.includes('P001') ? 'mine' : 'friends', end: String(row[headers.indexOf('結束時間')] ?? '').trim(), transfer });
+        const lane=travelers.includes('P001')&&travelers.includes('P002')?'aomori':travelers.includes('P001')?'mine':'friends';
+        values.push({...eventMeta,lane,transfer});
       }
       if (page === '1' && values[0] === '2026-12-25') {
         const plan=row[headers.indexOf('行程方案')];
@@ -171,7 +172,7 @@ export function project(workbook) {
         if(row[headers.indexOf('商店類別')])fields.push('商店類別');
         values.push({id:row[headers.indexOf(id)],...Object.fromEntries(fields.map(field=>[field,String(row[headers.indexOf(field)]??'').trim()]))});
       }
-      if(page==='12'&&!['LC022','LC010','LC028','LC029','LC030','LC032','LC034','LC040','LC041','LC042','LC043','LC044','LC045'].includes(row[headers.indexOf(id)]))return [];
+      if(page==='12'&&!['LC022','LC010','LC028','LC029','LC030','LC032','LC034','LC040','LC041','LC042','LC043','LC044','LC045','LC046'].includes(row[headers.indexOf(id)]))return [];
       if(page==='12'){
         values.push(row[headers.indexOf(id)]);
         if(row[headers.indexOf(id)]!=='LC022')values.push(String(row[headers.indexOf('文化背景與特色')]??'').trim());
@@ -186,6 +187,7 @@ export function project(workbook) {
       }
       if(page==='4'){
         const fields=['類型','特色','歷史文化','Highlights','停留分鐘','營業時間','門票','預約需求','官方連結','Google Maps','冬季注意事項','集合位置','裝備提醒'];
+        if(row[headers.indexOf('類型')]==='節慶活動')fields.push('參觀方式','攝影位置','推薦程度');
         values.push({id:row[headers.indexOf(id)],...Object.fromEntries(fields.map(field=>[field,String(row[headers.indexOf(field)]??'').trim()]))});
       }
       if (page === '5') {
