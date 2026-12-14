@@ -48,6 +48,25 @@ function anchorDay(anchor){
  const index=match?Number(match[1])-1:-1;
  return days[index]?index:-1;
 }
+const japanDate=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit'});
+const viewedDayKey='tohoku-viewed-day';
+const todayInJapan=()=>japanDate.format(new Date());
+
+function preferredDay(today){
+ const todayIndex=days.findIndex(({date})=>date===today);
+ if(todayIndex<0)return -1;
+ try{
+   const saved=JSON.parse(localStorage.getItem(viewedDayKey));
+   const savedIndex=days.findIndex(({date})=>date===saved?.date);
+   if(saved?.viewedOn===today&&savedIndex>=0)return savedIndex;
+ }catch{}
+ return todayIndex;
+}
+
+function rememberDay(index){
+ try{localStorage.setItem(viewedDayKey,JSON.stringify({viewedOn:todayInJapan(),date:days[index].date}));}catch{}
+}
+
 const dayOneGroups=[
  ['mine',['P001'],'經成田的路線'],
  ['friends',['P002','P003','P004'],'飛青森的路線'],
@@ -144,8 +163,9 @@ function WeatherPanel({locations,date}){
 
 export default function App(){
  const [anchor,setAnchor]=useState(()=>window.location.hash.slice(1));
- const [tab,setTab]=useState(()=>anchorDay(anchor)>=0?'daily':anchor.startsWith('stay-')?'hotels':'summary');
- const [day,setDay]=useState(()=>Math.max(0,anchorDay(anchor)));
+ const [initialDay]=useState(()=>anchorDay(anchor)>=0?anchorDay(anchor):preferredDay(todayInJapan()));
+ const [tab,setTab]=useState(()=>anchor.startsWith('stay-')?'hotels':initialDay>=0?'daily':'summary');
+ const [day,setDay]=useState(()=>Math.max(0,initialDay));
  const [traveler,setTraveler]=useSavedChoice('tohoku-traveler',travelerChoices);
  const readingPositions=useRef(new Map());
  const pendingScroll=useRef(null);
@@ -161,10 +181,37 @@ export default function App(){
      const index=anchorDay(target);
      if(index>=0){setDay(index);setTab('daily');}
      if(target.startsWith('stay-')){setTab('hotels');}
-     if(!target){setTab('summary');}
+     if(!target){
+       const fallback=preferredDay(todayInJapan());
+       setDay(Math.max(0,fallback));
+       setTab(fallback>=0?'daily':'summary');
+     }
    }
    window.addEventListener('hashchange',followFragment);
    return ()=>window.removeEventListener('hashchange',followFragment);
+ },[]);
+ useEffect(()=>{
+   let currentDate=todayInJapan();
+   function refreshDate(){
+     const today=todayInJapan();
+     if(today===currentDate)return;
+     currentDate=today;
+     if(window.location.hash)return;
+     const nextDay=preferredDay(today);
+     if(nextDay<0)return;
+     readingPositions.current.clear();
+     pendingScroll.current=0;
+     setDay(nextDay);
+     setTab('daily');
+   }
+   const timer=window.setInterval(refreshDate,30000);
+   window.addEventListener('focus',refreshDate);
+   document.addEventListener('visibilitychange',refreshDate);
+   return ()=>{
+     window.clearInterval(timer);
+     window.removeEventListener('focus',refreshDate);
+     document.removeEventListener('visibilitychange',refreshDate);
+   };
  },[]);
  useEffect(()=>{
    if(!anchor||!data)return;
@@ -189,7 +236,10 @@ export default function App(){
    setTab(key);
    setDay(index);
  }
- function selectDay(index){navigate(tab==='food'?'food':'daily',index);}
+ function selectDay(index){
+   rememberDay(index);
+   navigate(tab==='food'?'food':'daily',index);
+ }
  function chooseTraveler(value){
    setTraveler(value);
    if(value!=='all')chooseRoute(value==='P001'?'mine':'friends');
@@ -345,7 +395,7 @@ export default function App(){
  <TripNavigation tab={tab} open={navigate} desktopTabs={nav}/>
  {dateNavigation}
  <main className={tab==='daily'&&day<4?'daily-transport':undefined}>
- {tab==='summary'&&<TripOverview overview={overview} staysFor={stays} travelerCount={roster.size} empty={empty}/>}
+ {tab==='summary'&&<TripOverview onSelectDay={selectDay} overview={overview} staysFor={stays} travelerCount={roster.size} empty={empty}/>}
  {tab==='daily'&&<>
    <section className={banner?'day-heading day-heading-illustrated':'day-heading day-heading-text'} id={dayId} tabIndex={-1}>
     {banner?<>

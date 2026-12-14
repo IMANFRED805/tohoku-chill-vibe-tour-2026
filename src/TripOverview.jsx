@@ -54,7 +54,7 @@ function stayLabel(row,dayId){
  return name.replace(/^星野集團\s*/, '星野 ');
 }
 
-export default function TripOverview({overview,staysFor,travelerCount,empty}){
+export default function TripOverview({overview,staysFor,travelerCount,empty,onSelectDay}){
  return <div className="overview-layout">
   <RouteMap/>
   <p className="overview-facts" aria-label="旅程統計">
@@ -68,7 +68,11 @@ export default function TripOverview({overview,staysFor,travelerCount,empty}){
     const number=dayId.slice(1);
     const lodging=staysFor(date).map(row=>stayLabel(row,dayId)).filter(Boolean).join('／');
     return <li key={dayId}>
-     <a href={`#day-${number}`}>
+     <a href={`#day-${number}`} onClick={event=>{
+      if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+      event.preventDefault();
+      onSelectDay(Number(number)-1);
+     }}>
       <span className="overview-day-index"><span>Day {number}</span><time dateTime={date}>{date.slice(5).replace('-','/')}</time></span>
       <div className="overview-day-copy">
        <p className="overview-city">{city}</p>
