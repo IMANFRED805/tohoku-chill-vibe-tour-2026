@@ -1,4 +1,5 @@
 import ExternalLink from './ExternalLink.jsx';
+import RouteRestStops from './RouteRestStops.jsx';
 import TripOverview,{OverviewHeader,tripName} from './TripOverview.jsx';
 import StayGuide,{stayAnchor} from './StayGuide.jsx';
 import FoodGuide,{appleGuide,isAppleCandidate} from './FoodGuide.jsx';
@@ -315,6 +316,8 @@ export default function App(){
  function renderEventExtras(row){
    const meta=row[6]??{};
    const id=meta.id;
+   const rest=data?.routeRestStops;
+   const restRoute=rest?.routes[meta.transportId]??rest?.routes[id];
    const linked=(meta.spotIds??[]).map(key=>spotById.get(key)).filter(spot=>spot&&!isCancelled(spot[3]));
    const fallback=linked.length?null:rows(4).find(spot=>row[3]?.includes(spot[0]));
    const hasDesserts=id==='I006'||id==='I008'||id==='I058';
@@ -328,6 +331,7 @@ export default function App(){
    const localShops=day===6?shops.filter(row=>row[4]['商店類別']==='地方特色商店'):[];
    const mainShops=shops.filter(row=>!localShops.includes(row));
    return <>
+    {restRoute&&<RouteRestStops eventId={id} route={restRoute} stops={rest.stops} pass={rest.pass}/>}
     {(linked.length?linked:fallback?[fallback]:[]).map(spot=><AttractionDetail key={spot[4]?.id??spot[0]} spot={spot} day={dayId} showStatus={day===6||(day===7&&spot[3]==='選配')} eventSuffix={id==='I085'?id:undefined} festivalLinks={meta.kind==='節慶活動'?culture:undefined}/>)}
     {hasDesserts&&<FoodGuide foods={id==='I058'?cityDesserts:appleCandidates} apple shared={id==='I058'}/>}
     {hasDesserts&&<SharedShopping spot={sharedMarket} desserts={marketDesserts} shopping={rows(11).filter(row=>!row[4]?.id)} culture={rows(12).filter(row=>row[3]==='LC022')} id={`${dayId}-shopping`}/>}

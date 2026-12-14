@@ -191,6 +191,7 @@ export function project(workbook) {
         fields.push(...['推薦美食ID','樓層指南'].filter(field=>row[headers.indexOf(field)]));
         values.push({id:row[headers.indexOf(id)],...Object.fromEntries(fields.map(field=>[field,String(row[headers.indexOf(field)]??'').trim()]))});
       }
+      if(page==='6'&&row[headers.indexOf(id)]?.startsWith('RS-'))return [];
       if (page === '5') {
         values.push(row[headers.indexOf(id)]);
         const fields=['Tabelog評價','價格區間','訂位方式','價位星級','特色標籤','亮點','食べログ連結','吸菸資訊','快速選擇'];
@@ -210,7 +211,35 @@ export function project(workbook) {
   })]));
   publicData[13]=projectImageIndex(workbook['14 圖片索引'],publicData);
   publicData[14]=projectOverview(workbook['00 旅程總覽']);
+  publicData.routeRestStops=projectRestStops(workbook['07 冬季自駕']);
   return publicData;
+}
+
+export function projectRestStops(tab){
+  const [headers=[],...rows]=tab??[];
+  const routes={},stops={};
+  let pass;
+  for(const row of rows){
+    const field=name=>String(row[headers.indexOf(name)]??'').trim();
+    const id=field('自駕ID');
+    const value=field('道之驛');
+    if(field('公開範圍')!=='公開'||field('狀態')==='已取消'||!value.startsWith('{'))continue;
+    const details=JSON.parse(value);
+    const url=field('官方連結');
+    if(id.startsWith('RS-')){
+      stops[id.slice(3)]={...details,name:field('起點'),type:field('終點'),url};
+    }else if(id==='DR001'){
+      pass=details;
+    }else{
+      const {links,options}=details;
+      const route={from:field('起點'),to:field('終點'),road:field('高速公路'),url,options};
+      for(const link of links)routes[link]=route;
+    }
+  }
+  for(const route of Object.values(routes)){
+    route.options=route.options.map(option=>({...option,stops:option.stops.map(stop=>typeof stop==='string'?{id:stop}:stop).filter(stop=>stops[stop.id])}));
+  }
+  return {routes,stops,pass};
 }
 
 export function projectOverview(tab){

@@ -6371,5 +6371,892 @@
         ]
       }
     ]
-  ]
+  ],
+  "routeRestStops": {
+    "routes": {
+      "T026": {
+        "from": "草木ももとせ（湯澤）",
+        "to": "銀山莊住宿客專用停車場",
+        "road": "國道13號及主要道路，經雄勝、新庄、尾花沢。",
+        "url": "https://www.ginzanso.jp/access/",
+        "options": [
+          {
+            "label": "經雄勝、新庄及尾花沢",
+            "stops": [
+              {
+                "id": "ogachi",
+                "road": "國道 13 號・E13 雄勝側",
+                "access": "需由雄勝こまちIC離開快速路主線後進入。",
+                "via": "雄勝こまちIC"
+              },
+              {
+                "id": "nemaru",
+                "road": "國道 13 號・E13 尾花沢新庄道路",
+                "access": "需由尾花沢北IC離開快速路主線後進入。",
+                "via": "尾花沢北IC"
+              }
+            ],
+            "note": "走國道 13 號兩站可直接轉入。雄勝與真室川間仍有一般國道，勿假設 E13 全線連通。尾花沢新庄道路的新聞施工日期不代表出遊當天仍施工。"
+          }
+        ]
+      },
+      "I007": {
+        "from": "青森空港",
+        "to": "ドーミーイン青森",
+        "road": "青森空港道路／縣道・市區",
+        "url": "https://www.pref.aomori.lg.jp/soshiki/kendo/doro/toukiheisasiryou.html",
+        "options": [
+          {
+            "label": "航廈先補給",
+            "stops": [
+              {
+                "id": "airport",
+                "road": "出發點",
+                "access": "取車前使用。"
+              }
+            ],
+            "note": "機場到青森市區這段未確認有途中專用休息站。"
+          }
+        ]
+      },
+      "I070": {
+        "from": "ドーミーイン青森",
+        "to": "界 津軽",
+        "road": "E4／國道 7 號",
+        "url": "https://www.driveplaza.com/traffic/",
+        "options": [
+          {
+            "label": "E4 東北道上り",
+            "stops": [
+              {
+                "id": "takUp"
+              },
+              {
+                "id": "tsuUp"
+              }
+            ],
+            "note": ""
+          },
+          {
+            "label": "國道 7 號地面道路",
+            "stops": [
+              {
+                "id": "nami",
+                "road": "國道 7 號",
+                "access": "由主要道路直接轉入設施。"
+              }
+            ],
+            "note": "僅選國道 7 號時順路。"
+          }
+        ]
+      },
+      "T011": {
+        "from": "界 津軽",
+        "to": "八甲田ロープウェー 山麓駅",
+        "road": "E4 下り轉青森市山麓側／國道 103 號",
+        "url": "https://www.pref.aomori.lg.jp/soshiki/kendo/doro/toukiheisasiryou.html",
+        "options": [
+          {
+            "label": "從青森市側上山",
+            "stops": [
+              {
+                "id": "tsuDown"
+              },
+              {
+                "id": "takDown"
+              },
+              {
+                "id": "hako",
+                "road": "國道 103 號・山麓站",
+                "access": "抵達後使用。"
+              }
+            ],
+            "note": "僅走 E4 時經前兩站。萱野茶屋冬季可用性未確認，請在上山前先休息。勿由酸ヶ湯往谷地穿越冬季封閉段。"
+          }
+        ]
+      },
+      "I068": {
+        "from": "八甲田ロープウェー 山麓駅",
+        "to": "ドーミーイン青森",
+        "road": "國道 103 號・朝青森市區",
+        "url": "https://www.pref.aomori.lg.jp/soshiki/kendo/doro/toukiheisasiryou.html",
+        "options": [
+          {
+            "label": "下山往青森市",
+            "stops": [
+              {
+                "id": "hako",
+                "road": "出發點",
+                "access": "先使用山麓站，再下山。"
+              }
+            ],
+            "note": "山區未列可依賴的中途公廁。"
+          }
+        ]
+      },
+      "I069": {
+        "from": "界 津軽",
+        "to": "ドーミーイン青森",
+        "road": "E4／國道 7 號",
+        "url": "https://www.driveplaza.com/traffic/",
+        "options": [
+          {
+            "label": "E4 東北道下り",
+            "stops": [
+              {
+                "id": "tsuDown"
+              },
+              {
+                "id": "takDown"
+              }
+            ],
+            "note": ""
+          },
+          {
+            "label": "國道 7 號地面道路",
+            "stops": [
+              {
+                "id": "nami",
+                "road": "國道 7 號",
+                "access": "由主要道路直接轉入設施。"
+              }
+            ],
+            "note": "僅選國道 7 號時順路。"
+          }
+        ]
+      },
+      "I077": {
+        "from": "ドーミーイン青森",
+        "to": "星野リゾート 青森屋",
+        "road": "E4A／國道 4 號",
+        "url": "https://www.pref.aomori.lg.jp/soshiki/kendo/doro/toukiheisasiryou.html",
+        "options": [
+          {
+            "label": "青森道 → みちのく有料道路 → 國道 4 號／E4A 上北道（依導航）",
+            "stops": [
+              {
+                "id": "shichi",
+                "road": "國道 4 號・七戶十和田站側",
+                "access": "若走 E4A，可由七戸IC 下交流道往國道 4 號；走國道 4 號可直接轉入。"
+              },
+              {
+                "id": "ogawara",
+                "road": "縣道 8 號・上北IC 往湖畔",
+                "access": "須轉離主線往小川原湖，依時間選。"
+              }
+            ],
+            "note": "青森道、みちのく有料道路及上北道主線未列可依賴的 SA／PA。"
+          },
+          {
+            "label": "國道 4 號沿海備案",
+            "stops": [
+              {
+                "id": "asamushi",
+                "road": "國道 4 號 → 野邊地・七戶",
+                "access": "由主要道路直接轉入設施。"
+              },
+              {
+                "id": "shichi",
+                "road": "國道 4 號 → 野邊地・七戶",
+                "access": "由主要道路直接轉入設施。"
+              }
+            ],
+            "note": "僅導航走國道 4 號沿海線時經過淺蟲。"
+          }
+        ]
+      },
+      "I080": {
+        "from": "ドーミーイン青森",
+        "to": "星野リゾート 青森屋",
+        "road": "E4A／國道 4 號",
+        "url": "https://www.pref.aomori.lg.jp/soshiki/kendo/doro/toukiheisasiryou.html",
+        "options": [
+          {
+            "label": "青森道 → みちのく有料道路 → 國道 4 號／E4A 上北道（依導航）",
+            "stops": [
+              {
+                "id": "shichi",
+                "road": "國道 4 號・七戶十和田站側",
+                "access": "若走 E4A，可由七戸IC 下交流道往國道 4 號；走國道 4 號可直接轉入。"
+              },
+              {
+                "id": "ogawara",
+                "road": "縣道 8 號・上北IC 往湖畔",
+                "access": "須轉離主線往小川原湖，依時間選。"
+              }
+            ],
+            "note": "青森道、みちのく有料道路及上北道主線未列可依賴的 SA／PA。"
+          },
+          {
+            "label": "國道 4 號沿海備案",
+            "stops": [
+              {
+                "id": "asamushi",
+                "road": "國道 4 號 → 野邊地・七戶",
+                "access": "由主要道路直接轉入設施。"
+              },
+              {
+                "id": "shichi",
+                "road": "國道 4 號 → 野邊地・七戶",
+                "access": "由主要道路直接轉入設施。"
+              }
+            ],
+            "note": "僅導航走國道 4 號沿海線時經過淺蟲。"
+          }
+        ]
+      },
+      "I071": {
+        "from": "星野リゾート 青森屋",
+        "to": "種差海岸インフォメーションセンター",
+        "road": "國道 45 號／E4A 百石道路、八戶海岸",
+        "url": "https://www.pref.aomori.lg.jp/soshiki/kendo/doro/toukiheisasiryou.html",
+        "options": [
+          {
+            "label": "蕪島 → 種差海岸",
+            "stops": [
+              {
+                "id": "kabu",
+                "road": "八戶海岸・依遊覽順序",
+                "access": "由主要道路直接轉入設施。"
+              },
+              {
+                "id": "ashi",
+                "road": "八戶海岸・依遊覽順序",
+                "access": "由主要道路直接轉入設施。"
+              },
+              {
+                "id": "shirahama",
+                "road": "八戶海岸・依遊覽順序",
+                "access": "由主要道路直接轉入設施。"
+              },
+              {
+                "id": "fuka",
+                "road": "八戶海岸・依遊覽順序",
+                "access": "由主要道路直接轉入設施。"
+              },
+              {
+                "id": "tane",
+                "road": "八戶海岸・依遊覽順序",
+                "access": "由主要道路直接轉入設施。"
+              },
+              {
+                "id": "tana",
+                "road": "種差天然芝生地旁",
+                "access": "到海岸後可用；亦可先停站前。"
+              },
+              {
+                "id": "tPort",
+                "road": "種差漁港側",
+                "access": "僅仍往漁港延伸時使用。"
+              }
+            ],
+            "note": "百石道路本線未確認有 SA／PA。八戶市冬季關閉的廁所未列入。"
+          }
+        ]
+      },
+      "I072": {
+        "from": "種差海岸インフォメーションセンター",
+        "to": "星野リゾート 青森屋",
+        "road": "八戶市區 → E4A／國道 45 號北行",
+        "url": "https://www.pref.aomori.lg.jp/soshiki/kendo/doro/toukiheisasiryou.html",
+        "options": [
+          {
+            "label": "經八戶市區直接返回",
+            "stops": [
+              {
+                "id": "tane",
+                "road": "海岸出發點",
+                "access": "若仍在種差海岸可先使用。"
+              },
+              {
+                "id": "hasshoku",
+                "road": "國道 45 號接八戶市道",
+                "access": "僅午餐選八食センター時順訪。"
+              }
+            ],
+            "note": "午餐地點決定實際起點。走海岸回程才依下列逆向順序；快速路主線不安排停站。"
+          },
+          {
+            "label": "沿海岸回程（若導航仍走海岸）",
+            "stops": [
+              {
+                "id": "tane",
+                "road": "八戶海岸・北行",
+                "access": "由主要道路直接轉入設施。"
+              },
+              {
+                "id": "fuka",
+                "road": "八戶海岸・北行",
+                "access": "由主要道路直接轉入設施。"
+              },
+              {
+                "id": "shirahama",
+                "road": "八戶海岸・北行",
+                "access": "由主要道路直接轉入設施。"
+              },
+              {
+                "id": "ashi",
+                "road": "八戶海岸・北行",
+                "access": "由主要道路直接轉入設施。"
+              },
+              {
+                "id": "kabu",
+                "road": "八戶海岸・北行",
+                "access": "由主要道路直接轉入設施。"
+              },
+              {
+                "id": "tate",
+                "road": "八戶海岸・北行",
+                "access": "由主要道路直接轉入設施。"
+              }
+            ],
+            "note": ""
+          }
+        ]
+      },
+      "I082": {
+        "from": "星野リゾート 青森屋",
+        "to": "十和田市現代美術館",
+        "road": "縣道 → 國道 45 號／102 號",
+        "url": "https://www.pref.aomori.lg.jp/soshiki/kendo/doro/toukiheisasiryou.html",
+        "options": [
+          {
+            "label": "走國道 45 號六戶段",
+            "stops": [
+              {
+                "id": "roku",
+                "road": "國道 45 號・六戶",
+                "access": "由主要道路直接轉入設施。"
+              }
+            ],
+            "note": "若走其他縣道，本站未必順路。"
+          }
+        ]
+      },
+      "I083": {
+        "from": "十和田市現代美術館",
+        "to": "星野リゾート 奥入瀬渓流ホテル",
+        "road": "國道 102 號・往燒山",
+        "url": "https://www.pref.aomori.lg.jp/soshiki/kendo/doro/toukiheisasiryou.html",
+        "options": [
+          {
+            "label": "十和田 → 奧入瀨",
+            "stops": [
+              {
+                "id": "oir",
+                "road": "國道 102 號・往奧入瀨",
+                "access": "由主要道路直接轉入設施。"
+              }
+            ],
+            "note": ""
+          }
+        ]
+      },
+      "T023": {
+        "from": "星野リゾート 奥入瀬渓流ホテル",
+        "to": "盛岡駅",
+        "road": "國道 102 號 → 下田・百石IC → E4A → E4 上り",
+        "url": "https://www.driveplaza.com/traffic/",
+        "options": [
+          {
+            "label": "國道 102 號 → 八戶道 → 東北道上り",
+            "stops": [
+              {
+                "id": "oir",
+                "road": "國道 102 號・往十和田",
+                "access": "由主要道路直接轉入設施。"
+              },
+              {
+                "id": "fuku"
+              },
+              {
+                "id": "ori"
+              },
+              {
+                "id": "nino"
+              },
+              {
+                "id": "hata"
+              },
+              {
+                "id": "mae"
+              },
+              {
+                "id": "iwate"
+              },
+              {
+                "id": "taki"
+              }
+            ],
+            "note": "下田百石IC 上高速，經安代JCT轉往盛岡。勿駛入冬季封閉的國道 341 號玉川段。"
+          }
+        ]
+      },
+      "T024": {
+        "from": "盛岡駅",
+        "to": "花心亭しらはま",
+        "road": "國道 46 號・仙岩道路西行",
+        "url": "https://www2.thr.mlit.go.jp/iwate/bousai/douro/",
+        "options": [
+          {
+            "label": "國道 46 號越過仙岩",
+            "stops": [
+              {
+                "id": "anekko",
+                "road": "國道 46 號・往田澤湖",
+                "access": "由主要道路直接轉入設施。"
+              },
+              {
+                "id": "cha",
+                "road": "國道 46 號・往田澤湖",
+                "access": "由主要道路直接轉入設施。"
+              }
+            ],
+            "note": "道の駅之後的鏈條裝卸區勿當作廁所或購物站；留意仙岩施工公告。"
+          }
+        ]
+      },
+      "T025": {
+        "from": "花心亭しらはま",
+        "to": "草木ももとせ",
+        "road": "國道 46／105／13 號・E13 依採買地點",
+        "url": "https://road.pref.akita.lg.jp/",
+        "options": [
+          {
+            "label": "角館 → 國道 105 號 → 國道 13 號",
+            "stops": [
+              {
+                "id": "naka",
+                "road": "國道 105 號・往大仙",
+                "access": "由主要道路直接轉入設施。"
+              },
+              {
+                "id": "misato",
+                "road": "國道 13 號・往橫手、湯澤",
+                "access": "由主要道路直接轉入設施。"
+              },
+              {
+                "id": "jumo",
+                "road": "國道 13 號・往橫手、湯澤",
+                "access": "由主要道路直接轉入設施。"
+              }
+            ],
+            "note": ""
+          },
+          {
+            "label": "橫手後改走 E13 湯澤橫手道路",
+            "stops": [
+              {
+                "id": "jumo",
+                "road": "國道 13 號／E13 湯澤橫手道路・南行",
+                "access": "需由十文字IC離開快速路主線後進入。",
+                "via": "十文字IC"
+              }
+            ],
+            "note": "E13 這段未確認有本線 SA／PA。若需休息先在橫手、十文字離開主線。"
+          }
+        ]
+      },
+      "T028": {
+        "from": "仙峡の宿 銀山荘 宿泊者専用駐車場",
+        "to": "仙台駅 西口",
+        "road": "E13／國道 13 號 → 國道 48 號關山峠東行",
+        "url": "https://www.thr.mlit.go.jp/sendai/sp/livecamera.html",
+        "options": [
+          {
+            "label": "經村山、東根 → 關山峠 → 仙台",
+            "stops": [
+              {
+                "id": "mura",
+                "road": "國道 13 號・往村山、東根",
+                "access": "需由村山IC離開快速路主線後進入。",
+                "via": "村山IC"
+              },
+              {
+                "id": "taki48",
+                "road": "國道 48 號・往仙台",
+                "access": "由主要道路直接轉入設施。"
+              },
+              {
+                "id": "lasanta",
+                "road": "國道 48 號・往仙台",
+                "access": "由主要道路直接轉入設施。"
+              },
+              {
+                "id": "aiko",
+                "road": "國道 48 號・仙台市上愛子／往仙台",
+                "access": "由國道直接轉入站內。"
+              }
+            ],
+            "note": "若不駛離 E13 就不經道の駅むらやま。元旦請優先在出發地或むらやま使用廁所；關山案內點與作並商店不可依賴。還車前可考慮愛子街道SS，元旦如有臨時異動，依店方公告。"
+          }
+        ]
+      }
+    },
+    "stops": {
+      "airport": {
+        "flags": "tc",
+        "basic": "航廈內有廁所，取車前可先使用。停車及開放依機場公告。",
+        "name": "青森空港 旅客ターミナル",
+        "type": "機場",
+        "url": "https://www.aomori-airport.co.jp/"
+      },
+      "takUp": {
+        "flags": "t",
+        "basic": "廁所與停車場原則 24 小時，臨時管制以現場公告為準。",
+        "road": "E4 東北道 上り · 浪岡IC → 黒石IC",
+        "access": "高速公路本線直接進入，毋須下交流道。",
+        "name": "高舘PA（上り）",
+        "type": "PA",
+        "url": "https://www.driveplaza.com/sapa/1040/1040443/1/"
+      },
+      "takDown": {
+        "flags": "t",
+        "basic": "廁所與停車場原則 24 小時，臨時管制以現場公告為準。",
+        "road": "E4 東北道 下り · 黒石IC → 浪岡IC",
+        "access": "高速公路本線直接進入，毋須下交流道。",
+        "name": "高舘PA（下り）",
+        "type": "PA",
+        "url": "https://www.driveplaza.com/sapa/1040/1040443/2/"
+      },
+      "tsuUp": {
+        "flags": "tc",
+        "basic": "廁所與停車場原則 24 小時，臨時管制以現場公告為準。",
+        "road": "E4 東北道 上り · 黒石IC → 大鰐弘前IC",
+        "access": "高速公路本線直接進入，毋須下交流道。",
+        "shop": "便利商店通常 24 小時。",
+        "name": "津軽SA（上り）",
+        "type": "SA",
+        "url": "https://www.driveplaza.com/sapa/1040/1040436/1/"
+      },
+      "tsuDown": {
+        "flags": "t",
+        "basic": "廁所與停車場原則 24 小時，臨時管制以現場公告為準。",
+        "road": "E4 東北道 下り · 大鰐弘前IC → 黒石IC",
+        "access": "高速公路本線直接進入，毋須下交流道。",
+        "name": "津軽SA（下り）",
+        "type": "SA",
+        "url": "https://www.driveplaza.com/sapa/1040/1040436/2/"
+      },
+      "nami": {
+        "flags": "tcs",
+        "basic": "廁所與停車場原則 24 小時，臨時管制以現場公告為準。",
+        "tip": "青森蘋果、蘋果汁及季節特產。",
+        "shop": "冬季伴手禮 09:00–18:00、農產 08:00–17:00、餐廳 11:00–16:00（最後點餐 15:30）。",
+        "holiday": "官網列 1/1 休館。",
+        "stay": "25–40 分鐘",
+        "name": "道の駅 なみおか アップルヒル",
+        "type": "道の駅",
+        "url": "https://www.applehill.co.jp/help/about"
+      },
+      "hako": {
+        "flags": "t",
+        "basic": "使用山麓站設施，依纜車營運、冬季道路規制及現場開放。",
+        "name": "八甲田ロープウェー 山麓駅",
+        "type": "目的地設施",
+        "url": "https://hakkoda-ropeway.jp/"
+      },
+      "asamushi": {
+        "flags": "tcso",
+        "basic": "道路資訊館設 24 小時廁所。",
+        "tip": "青森黑醋栗霜淇淋、物產館、展望浴場。",
+        "shop": "各樓層與浴場營業時間依官網。",
+        "stay": "25–45 分鐘",
+        "holiday": "年末年始專屬時段未查得，以設施公告為準。",
+        "name": "道の駅 浅虫温泉 ゆ～さ浅虫",
+        "type": "道の駅",
+        "url": "https://www.yu-sa.jp/contents/?page_id=596"
+      },
+      "shichi": {
+        "flags": "tcs",
+        "basic": "道路觀光資訊館設 24 小時廁所。",
+        "tip": "七彩館農產、青森伴手禮。",
+        "stay": "25–40 分鐘",
+        "holiday": "年末年始專屬時段未查得，以設施公告為準。",
+        "name": "道の駅 しちのへ",
+        "type": "道の駅",
+        "url": "https://www.michi-no-eki.jp/stations/views/18900"
+      },
+      "ogawara": {
+        "flags": "tcs",
+        "basic": "設廁所及停車場，夜間及冬季開放以現場為準。",
+        "tip": "小川原湖蜆、佃煮與當地農產；足湯營運另查。",
+        "stay": "20–35 分鐘",
+        "holiday": "年末年始專屬時段未查得，以設施公告為準。",
+        "name": "道の駅 おがわら湖 湖遊館",
+        "type": "道の駅",
+        "url": "https://ogawarako.co.jp/"
+      },
+      "kabu": {
+        "flags": "t",
+        "basic": "八戶市列為通年可用。夜間開放及除雪狀況以現場為準。",
+        "name": "蕪島公衆トイレ",
+        "type": "公共廁所",
+        "url": "https://www.city.hachinohe.aomori.jp/shisetsuannai/sonota/24899.html"
+      },
+      "ashi": {
+        "flags": "t",
+        "basic": "八戶市列為通年可用。夜間開放及除雪狀況以現場為準。",
+        "name": "葦毛崎公衆トイレ",
+        "type": "公共廁所",
+        "url": "https://www.city.hachinohe.aomori.jp/shisetsuannai/sonota/24899.html"
+      },
+      "shirahama": {
+        "flags": "t",
+        "basic": "八戶市列為通年可用。夜間開放及除雪狀況以現場為準。",
+        "name": "白浜海水浴場公衆トイレ",
+        "type": "公共廁所",
+        "url": "https://www.city.hachinohe.aomori.jp/shisetsuannai/sonota/24899.html"
+      },
+      "fuka": {
+        "flags": "t",
+        "basic": "八戶市列為通年可用。夜間開放及除雪狀況以現場為準。",
+        "name": "深久保公衆トイレ",
+        "type": "公共廁所",
+        "url": "https://www.city.hachinohe.aomori.jp/shisetsuannai/sonota/24899.html"
+      },
+      "tane": {
+        "flags": "t",
+        "basic": "八戶市列為通年可用。夜間開放及除雪狀況以現場為準。",
+        "name": "種差海岸駅前公衆トイレ",
+        "type": "公共廁所",
+        "url": "https://www.city.hachinohe.aomori.jp/shisetsuannai/sonota/24899.html"
+      },
+      "tana": {
+        "flags": "t",
+        "basic": "館內開放依設施；閉館時改用通年的車站前公廁。",
+        "holiday": "12/29–1/3 例行休館。",
+        "name": "種差海岸インフォメーションセンター",
+        "type": "公共休息所",
+        "url": "https://tanesashi.info/"
+      },
+      "tPort": {
+        "flags": "t",
+        "basic": "八戶市列為通年可用。夜間開放及除雪狀況以現場為準。",
+        "name": "種差漁港公衆トイレ",
+        "type": "公共廁所",
+        "url": "https://www.city.hachinohe.aomori.jp/shisetsuannai/sonota/24899.html"
+      },
+      "tate": {
+        "flags": "t",
+        "basic": "八戶市列為通年可用。夜間開放及除雪狀況以現場為準。",
+        "name": "館鼻漁港公衆トイレ",
+        "type": "公共廁所",
+        "url": "https://www.city.hachinohe.aomori.jp/shisetsuannai/sonota/24899.html"
+      },
+      "hasshoku": {
+        "flags": "tcs",
+        "basic": "使用市場開放時段內的廁所；有來客停車場。",
+        "tip": "海鮮、乾貨、南部煎餅，並有餐飲區。",
+        "shop": "市場棟通常 09:00–18:00；各餐飲區有別。12/26 見營業日曆。",
+        "stay": "35–60 分鐘",
+        "holiday": "年末年始專屬時段未查得，以設施公告為準。",
+        "photo": "https://www.849net.com/shared/img/footer_photo.jpg",
+        "name": "八食センター",
+        "type": "市場",
+        "url": "https://www.849net.com/calendar/"
+      },
+      "roku": {
+        "flags": "tc",
+        "basic": "設廁所、停車場，關店後可用性依現場。",
+        "tip": "在地農產與簡單補給。",
+        "name": "道の駅 ろくのへ メイプルふれあいセンター",
+        "type": "道の駅",
+        "url": "https://rokunohe.wixsite.com/home/about"
+      },
+      "oir": {
+        "flags": "tcs*",
+        "basic": "設停車場及廁所，未確認所有建物 24 小時對外開放。",
+        "tip": "可逛 a la ringo，選蘋果點心與十和田特產。",
+        "shop": "各店時段不同，店鋪清單見官網。",
+        "stay": "25–45 分鐘",
+        "photo": "https://www.michinoeki-oirase.com/park/img/img_1.jpg",
+        "holiday": "年末年始專屬時段未查得，以設施公告為準。",
+        "name": "道の駅 奥入瀬ろまんパーク",
+        "type": "道の駅",
+        "url": "https://www.michinoeki-oirase.com/"
+      },
+      "fuku": {
+        "flags": "t",
+        "basic": "廁所與停車場原則 24 小時，臨時管制以現場公告為準。",
+        "road": "E4A 八戶道 上り · 八戸JCT → 南郷IC",
+        "access": "高速公路本線直接進入，毋須下交流道。",
+        "name": "福地PA（上り）",
+        "type": "PA",
+        "url": "https://www.driveplaza.com/sapa/1410/1410029/1/"
+      },
+      "ori": {
+        "flags": "tc",
+        "basic": "廁所與停車場原則 24 小時，臨時管制以現場公告為準。",
+        "road": "E4A 八戶道 上り · 軽米IC → 九戸IC",
+        "access": "高速公路本線直接進入，毋須下交流道。",
+        "tip": "小型 SA，提供輕食及青森、岩手伴手禮。",
+        "name": "折爪SA（上り）",
+        "type": "SA",
+        "url": "https://www.driveplaza.com/sapa/1410/1410016/1/"
+      },
+      "nino": {
+        "flags": "t",
+        "basic": "廁所與停車場原則 24 小時，臨時管制以現場公告為準。",
+        "road": "E4A 八戶道 上り · 一戸IC → 浄法寺IC",
+        "access": "高速公路本線直接進入，毋須下交流道。",
+        "name": "二戸PA（上り）",
+        "type": "PA",
+        "url": "https://www.driveplaza.com/sapa/1410/1410009/1/"
+      },
+      "hata": {
+        "flags": "t",
+        "basic": "廁所與停車場原則 24 小時，臨時管制以現場公告為準。",
+        "road": "E4 東北道 上り · 安代JCT → 松尾八幡平IC",
+        "access": "高速公路本線直接進入，毋須下交流道。",
+        "name": "畑PA（上り）",
+        "type": "PA",
+        "url": "https://www.driveplaza.com/sapa/1040/1040394/1/"
+      },
+      "mae": {
+        "flags": "t",
+        "basic": "廁所與停車場原則 24 小時，臨時管制以現場公告為準。",
+        "road": "E4 東北道 上り · 安代JCT → 松尾八幡平IC",
+        "access": "高速公路本線直接進入，毋須下交流道。",
+        "name": "前森山PA（上り）",
+        "type": "PA",
+        "url": "https://www.driveplaza.com/sapa/1040/1040392/1/"
+      },
+      "iwate": {
+        "flags": "tcs*f",
+        "basic": "廁所與停車場原則 24 小時，臨時管制以現場公告為準。",
+        "road": "E4 東北道 上り · 松尾八幡平IC → 西根IC",
+        "access": "高速公路本線直接進入，毋須下交流道。",
+        "tip": "南部煎餅、岩手及北東北伴手禮；也可買熱食及加油。",
+        "shop": "麵飯、商店及加油通常 24 小時，岩手グルメ食堂 10:00–20:00。",
+        "stay": "25–45 分鐘",
+        "photo": "https://www.driveplaza.com/sapa/1040/1040386/1/service/3/tara_don.jpg",
+        "holiday": "年末年始專屬時段未查得，以設施公告為準。",
+        "name": "岩手山SA（上り）",
+        "type": "SA",
+        "url": "https://www.driveplaza.com/sapa/1040/1040386/1/shisetsu_service.html"
+      },
+      "taki": {
+        "flags": "tc",
+        "basic": "廁所與停車場原則 24 小時，臨時管制以現場公告為準。",
+        "road": "E4 東北道 上り · 滝沢IC → 盛岡IC 區間",
+        "access": "高速公路本線直接進入，毋須下交流道。",
+        "name": "滝沢PA（上り）",
+        "type": "PA",
+        "url": "https://www.driveplaza.com/sapa/1040/1040371/1/shisetsu_service.html"
+      },
+      "anekko": {
+        "flags": "tcso*",
+        "basic": "設公共廁所及停車場。足湯冬季停開，橋場溫泉另有營業時段。",
+        "tip": "雫石米、山葵、農產與蕎麥麵；另有橋場溫泉。",
+        "shop": "物產、餐廳、溫泉各自營業；冬季變更見官網。",
+        "stay": "25–45 分鐘（泡湯另計）",
+        "photo": "https://www.michinoeki-tohoku.com/wp/wp-content/uploads/2022/03/iwate-22.jpg",
+        "holiday": "年末年始專屬時段未查得，以設施公告為準。",
+        "name": "道の駅 雫石あねっこ",
+        "type": "道の駅",
+        "url": "https://www.anekko.co.jp/"
+      },
+      "cha": {
+        "flags": "c",
+        "basic": "店家停車場。未確認有全天公共廁所。",
+        "tip": "仙岩峠關東煮，入秋田後順路。",
+        "name": "仙岩峠の茶屋",
+        "type": "餐飲休息點",
+        "url": "https://tazawako-kakunodate.com/spots/6209/"
+      },
+      "naka": {
+        "flags": "tcs",
+        "basic": "廁所與停車場原則 24 小時，臨時管制以現場公告為準。",
+        "tip": "大仙市米、農產與杜仲茶。",
+        "shop": "冬季物產 09:00–17:30。",
+        "holiday": "官網列 12/31、1/1 物販休業。",
+        "stay": "20–35 分鐘",
+        "name": "道の駅 なかせん こめこめプラザ",
+        "type": "道の駅",
+        "url": "https://www.komekome-nakasen.com/"
+      },
+      "misato": {
+        "flags": "tcs",
+        "basic": "官方介紹列休息室及廁所 24 小時。",
+        "tip": "美郷的米、地酒、味噌、醬油與地區汽水。",
+        "stay": "20–35 分鐘",
+        "holiday": "年末年始專屬時段未查得，以設施公告為準。",
+        "name": "道の駅 美郷",
+        "type": "道の駅",
+        "url": "https://akita-misato.com/gantaro/"
+      },
+      "jumo": {
+        "flags": "tcs",
+        "basic": "有廁所、停車場，便利商店與市場另計。",
+        "tip": "橫手農產、漬物與當地熟食。",
+        "shop": "餐飲、產直及便利商店各自營業。",
+        "stay": "25–40 分鐘",
+        "holiday": "年末年始專屬時段未查得，以設施公告為準。",
+        "name": "道の駅 十文字 まめでらが",
+        "type": "道の駅",
+        "url": "https://mamederaga.com/access/"
+      },
+      "ogachi": {
+        "flags": "tcs",
+        "basic": "公路管理單位列休息區 24 小時，有廁所與停車。",
+        "tip": "秋田縣南特產，適合選購稻庭烏龍麵與伴手禮。",
+        "shop": "冬季物產館一般至 18:00，餐廳冬季時段另查。",
+        "stay": "25–40 分鐘",
+        "holiday": "年末年始專屬時段未查得，以設施公告為準。",
+        "name": "道の駅 おがち 小町の郷",
+        "type": "道の駅",
+        "url": "https://www.thr.mlit.go.jp/yuZaWa/02_miti/michinoeki/index.html"
+      },
+      "nemaru": {
+        "flags": "tcs*",
+        "basic": "廁所與停車場原則 24 小時，臨時管制以現場公告為準。",
+        "tip": "新鮮農產、尾花沢加工特產與食堂。冬天可找西瓜加工品。",
+        "shop": "餐廳、伴手禮店、產直市場各自營業。",
+        "holiday": "縣指南列 1/1 休館；12/31 個別櫃位時段未確認。",
+        "stay": "25–45 分鐘",
+        "photo": "https://www.city.obanazawa.yamagata.jp/images/original/2022071610453394372e1d226.jpg",
+        "name": "道の駅 尾花沢 花笠の里ねまる",
+        "type": "道の駅",
+        "url": "https://www.city.obanazawa.yamagata.jp/kurashi/kotsu/road/517"
+      },
+      "mura": {
+        "flags": "tcs",
+        "basic": "官網列 24 小時可用廁所，兩側有停車場。",
+        "tip": "村山農產、蕎麥與山形地方特產。",
+        "shop": "店鋪、餐廳時段依官網。",
+        "stay": "20–35 分鐘",
+        "holiday": "年末年始專屬時段未查得，以設施公告為準。",
+        "name": "道の駅 むらやま",
+        "type": "道の駅",
+        "url": "https://www.rs-murayama.com/アクセス"
+      },
+      "taki48": {
+        "flags": "c",
+        "basic": "店家停車場。未確認 1/1 有獨立開放的公共廁所。",
+        "name": "大滝ドライブイン 泉や",
+        "type": "餐飲休息點",
+        "url": "https://yamagatakanko.com/attractions/detail_12875.html"
+      },
+      "lasanta": {
+        "flags": "c",
+        "basic": "有公廁設施，但 1/1 館外廁所可用性待確認。",
+        "holiday": "仙台市列年末年始休館，元旦勿依賴。",
+        "name": "湯のまち作並 観光交流館 ラサンタ",
+        "type": "公共休息所",
+        "url": "https://www.city.sendai.jp/kankokikaku/rasanta/index.html"
+      },
+      "aiko": {
+        "flags": "f",
+        "basic": "ENEOS 官方列一般 24 小時、全年無休。元旦臨時調整以店方為準，未確認對外公廁。",
+        "name": "ENEOS 愛子街道SS",
+        "type": "加油站",
+        "url": "https://eneos-ss.com/search/ss/pc/detail.php?SCODE=702331"
+      }
+    },
+    "pass": {
+      "url": "https://en.driveplaza.com/drawari/tohoku_expass/index.html",
+      "message": "訪日版 Tohoku Expressway Pass 需參與方案的租車門市與 ETC；本行程的 E4、NEXCO E4A 八戶道／百石道路屬查核對象。地方道路公社的青森空港道路、みちのく有料道路等不列入 NEXCO PASS；一般國道及免費段本身無須 PASS。E13 湯澤橫手等付費段仍須對照當期地圖與租車方案。"
+    }
+  }
 }
