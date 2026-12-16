@@ -17,7 +17,7 @@ import {CalendarDays,ChevronRight,Hotel,Info,List,Train} from 'lucide-react';
 
 const days=[
  ['青森',['青森','成田']],
- ['八甲田・青森・三澤',['八甲田山麓','青森','三澤']],
+ ['青森・三澤',['青森','三澤']],
  ['八戶・三澤',['八戶','三澤']],
  ['十和田・奧入瀨',['十和田市','奧入瀨','三澤']],
  ['奧入瀨',['奧入瀨']],
@@ -73,7 +73,7 @@ const dayOneGroups=[
  ['friends',['P002','P003','P004'],'飛青森的路線'],
 ];
 const travelerChoices=[['all'],['P001'],['P002'],['P003'],['P004']];
-const dayTwoPlans=[['A','Plan A','八甲田會合'],['B','Plan B','青森市區散策']];
+const dayTwoPlans=[['B','青森市區慢遊','青森市區散策']];
 const formatDuration=minutes=>[minutes>=60&&`${Math.floor(minutes/60)} 小時`,minutes%60>0&&`${minutes%60} 分`].filter(Boolean).join(' ');
 function useSavedChoice(key,choices){
  const [choice,setChoice]=useState(()=>{
@@ -425,7 +425,7 @@ export default function App(){
      <ul>{dayStory.highlights.map(item=><li key={item}>{item}</li>)}</ul>
     </TimelineDetail>
    </section>}
-   {planRows.length>0&&<details className="appendix hakkoda-check">
+   {planRows.some(row=>row[6]?.plan==='A')&&<details className="appendix hakkoda-check">
     <summary>今日適合上八甲田山嗎？</summary>
     <p>早餐時先查山區氣象、纜車運行和道路。就算纜車正常，遇封路、路面積雪結冰或風雪不適合自駕，優先走 Plan B。</p>
     <ul>{hakkodaLinks.map(([label,url])=><li key={url}><ExternalLink href={url}>{label}</ExternalLink></li>)}</ul>
@@ -452,7 +452,7 @@ export default function App(){
      {renderTimeline(visibleRoute)}
     </section>
    </>:planRows.length>0?<>
-    <RouteSwitch choices={dayTwoPlans} value={plan} onChoose={choosePlan} label="選擇 Day 2 方案" controls="day-two-plan"/>
+    {dayTwoPlans.length>1&&<RouteSwitch choices={dayTwoPlans} value={plan} onChoose={choosePlan} label="選擇 Day 2 方案" controls="day-two-plan"/>}
     <ul className="morning-groups" aria-label="Day 2 出發分組">
      {stays(days[0].date).filter(r=>r[21]?.length).map(r=><li key={stayAnchor(r)}><strong>{r[3]||r[4]||r[6]}</strong><span>{r[21].join('、')}</span></li>)}
     </ul>
