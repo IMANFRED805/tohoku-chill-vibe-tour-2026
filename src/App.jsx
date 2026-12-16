@@ -1,5 +1,6 @@
 import ExternalLink from './ExternalLink.jsx';
 import RouteRestStops from './RouteRestStops.jsx';
+import DrivingGuide from './DrivingGuide.jsx';
 import TripOverview,{OverviewHeader,tripName} from './TripOverview.jsx';
 import StayGuide,{stayAnchor} from './StayGuide.jsx';
 import FoodGuide,{appleGuide,isAppleCandidate} from './FoodGuide.jsx';
@@ -13,7 +14,7 @@ import TransportGuide from './TransportGuide.jsx';
 import TimelineStatus,{isCancelled} from './TimelineStatus.jsx';
 import TripPhoto,{TripPhotoProvider} from './TripPhoto.jsx';
 import React,{useEffect,useLayoutEffect,useRef,useState} from 'react';
-import {CalendarDays,ChevronRight,Hotel,Info,List,Train} from 'lucide-react';
+import {CalendarDays,CarFront,ChevronRight,Hotel,Info,List,Train} from 'lucide-react';
 
 const days=[
  ['青森',['青森','成田']],
@@ -41,7 +42,7 @@ const dayBanners=[
 const dateText=date=>date.slice(5).replace('-','/');
 const number=i=>String(i+1).padStart(2,'0');
 const mealKind=row=>row[6]?.id==='I053'?'晚餐':['午餐','晚餐','下午茶'].find(kind=>row[3].includes(kind));
-const nav=[['summary','行程總覽',List],['daily','每日行程',CalendarDays],['hotels','住宿',Hotel],['transport','交通',Train],['info','旅遊資訊',Info]];
+const nav=[['summary','行程總覽',List],['daily','每日行程',CalendarDays],['driving','冬季自駕',CarFront],['hotels','住宿',Hotel],['transport','交通',Train],['info','旅遊資訊',Info]];
 const isDayOneAnchor=anchor=>anchor===appleGuide.id||anchor===dinnerGuideId||anchor==='day-01'||/^dinner-F\d+$/.test(anchor);
 function anchorDay(anchor){
  if(isDayOneAnchor(anchor))return 0;
@@ -165,7 +166,7 @@ function WeatherPanel({locations,date}){
 export default function App(){
  const [anchor,setAnchor]=useState(()=>window.location.hash.slice(1));
  const [initialDay]=useState(()=>anchorDay(anchor)>=0?anchorDay(anchor):preferredDay(todayInJapan()));
- const [tab,setTab]=useState(()=>anchor.startsWith('stay-')?'hotels':initialDay>=0?'daily':'summary');
+ const [tab,setTab]=useState(()=>anchor==='driving'?'driving':anchor.startsWith('stay-')?'hotels':initialDay>=0?'daily':'summary');
  const [day,setDay]=useState(()=>Math.max(0,initialDay));
  const [travelInfo,setTravelInfo]=useState('prep');
  const [traveler,setTraveler]=useSavedChoice('tohoku-traveler',travelerChoices);
@@ -182,6 +183,7 @@ export default function App(){
      setAnchor(target);
      const index=anchorDay(target);
      if(index>=0){setDay(index);setTab('daily');}
+     if(target==='driving'){setTab('driving');}
      if(target.startsWith('stay-')){setTab('hotels');}
      if(!target){
        const fallback=preferredDay(todayInJapan());
@@ -233,7 +235,7 @@ export default function App(){
    if(key===tab&&index===day)return;
    readingPositions.current.set(`${tab}:${day}`,window.scrollY);
    pendingScroll.current=readingPositions.current.get(`${key}:${index}`)??0;
-   window.history.replaceState(null,'',window.location.pathname+window.location.search);
+   window.history.replaceState(null,'',window.location.pathname+window.location.search+(key==='driving'?'#driving':''));
    setAnchor('');
    setTab(key);
    setDay(index);
@@ -468,6 +470,7 @@ export default function App(){
    </TimelineDetail>)}
    <FoodGuide foods={unplacedMeals} id={`${dayId}-food-options`} title="其他餐食候選"/>
  </>}
+ {tab==='driving'&&<DrivingGuide rest={data?.routeRestStops} itinerary={rows(1)} empty={empty}/>}
  {tab==='hotels'&&<>
   <div className="hotel-travelers"><TravelerPicker roster={roster} traveler={traveler} chooseTraveler={chooseTraveler}/></div>
   <StayGuide stays={rows(3)} travelers={[]} empty={empty} guest={roster.get(traveler)??''} chooseGuest={()=>chooseTraveler('all')}/>
