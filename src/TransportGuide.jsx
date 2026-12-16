@@ -40,6 +40,7 @@ export default function TransportGuide({rows,options,links,empty,back}){
  return <section className="transport-guide">
   <h1>交通指南</h1>
   <p>先找到當天的主要路線，再展開查看班次、車程和官方資訊。</p>
+  <p><a className="more-transport" href="/winter-driving.html">🚗 冬季自駕・封路地圖（含十和田湖候選路線）</a></p>
   <nav className="transport-sections" aria-label="交通段落">{sections.map(section=><a key={section.id} href={`#${section.id}`}>{section.date}<span>{section.title.split('｜')[1]}</span></a>)}</nav>
   {highlights.length>0&&<section className="transport-priority" aria-labelledby="transport-priority">
    <h2 id="transport-priority">出發前先核對</h2>
