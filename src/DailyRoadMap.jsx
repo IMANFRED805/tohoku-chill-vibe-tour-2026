@@ -35,21 +35,21 @@ function Draw({date}){
  </>}
  {date==='2026-12-25'&&<>
  <P d="M60 208 L53 183"/><P d="M53 183 Q35 123 65 72 L109 56" t="express"/><P d="M109 56 L136 42"/><P d="M136 42 L170 72"/><P d="M170 72 Q199 97 232 115" t="toll"/><P d="M232 115 Q244 147 270 156" t="free"/><P d="M270 156 L298 182"/><P d="M232 115 L214 143" t="muted" dash/>
- <N x={60} y={208} label="界 津軽" tx={72} ty={215}/><N x={53} y={183} label="大鰐弘前 IC" tx={64} ty={176}/><N x={136} y={42} label="青森市" tx={136} ty={27} anchor="middle"/><N x={109} y={56} label="青森中央 IC" tx={14} ty={47}/><N x={232} y={115} label="七戸方向" tx={242} ty={109}/><N x={270} y={156} label="六戸三沢 IC" tx={260} ty={146} anchor="end"/><N x={298} y={182} label="青森屋" tx={298} ty={202} anchor="middle"/>
+ <N x={60} y={208} label="界 津軽" tx={72} ty={215}/><N x={53} y={183} label="大鰐弘前 IC" tx={64} ty={176}/><N x={136} y={42} label="青森市" tx={136} ty={27} anchor="middle"/><N x={109} y={56} label="青森中央 IC" tx={14} ty={47}/><N x={232} y={115} label="七戸方向" tx={242} ty={109}/><N x={270} y={156} label="六戸三沢 IC" tx={326} ty={140} anchor="end"/><N x={298} y={182} label="青森屋" tx={298} ty={202} anchor="middle"/>
  <N x={214} y={143} label="★ しちのへ（下交流道）" tx={187} ty={165} anchor="middle" star/>
- <T x={12} y={105} t="express">E4 東北道</T><T x={74} y={79} t="express">E4A 青森道</T><T x={180} y={78} t="toll">みちのく有料</T><T x={226} y={188} t="free">上北道（免費）</T>
+ <T x={76} y={112} t="express">E4 東北道</T><T x={74} y={79} t="express">E4A 青森道</T><T x={180} y={78} t="toll">みちのく有料</T><T x={226} y={188} t="free">上北道（免費）</T>
  </>}
  {date==='2026-12-26'&&<>
  <path d="M308 60 Q288 98 300 132 Q310 170 324 219" stroke="#b4d3df" strokeWidth="10" fill="none" strokeLinecap="round"/>
  <P d="M105 35 L106 69"/><P d="M106 69 L119 115" t="toll"/><P d="M119 115 Q160 127 238 153"/><P d="M238 153 Q263 172 274 205"/><P d="M274 205 Q190 211 153 168" t="muted" dash/><P d="M153 168 L119 115" t="express" dash/>
  <N x={105} y={35} label="青森屋" tx={105} ty={21} anchor="middle"/><N x={119} y={115} label="下田百石 IC" tx={16} ty={131}/><N x={238} y={153} label="蕪嶋神社" tx={250} ty={145}/><N x={274} y={205} label="種差海岸" tx={269} ty={226} anchor="middle"/>
- <T x={125} y={82} t="toll">E4A 第二みちのく</T><T x={130} y={98} t="toll">地方收費 ¥220</T><T x={176} y={123}>一般道路</T><T x={229} y={185}>縣道1</T><T x={28} y={167} t="express">百石（若走）</T><T x={90} y={199} t="muted">回程 R45／快速道候選</T>
+ <T x={125} y={82} t="toll">E4A 第二みちのく</T><T x={130} y={98} t="toll">地方收費 ¥220</T><T x={176} y={123}>一般道路</T><T x={229} y={185}>縣道1</T><T x={28} y={167} t="express">百石（若走）</T><T x={23} y={220} t="muted">回程 R45／快速道候選</T>
  <text x="313" y="118" fontSize="10" fill="#5c8c9e" transform="rotate(90 313 118)">太平洋</text>
  </>}
  {date==='2026-12-27'&&<>
  <P d="M280 45 Q229 76 200 105 L161 160 75 191 36 205"/>
  <N x={280} y={45} label="青森屋" tx={280} ty={29} anchor="middle"/><N x={200} y={105} label="十和田市現代美術館" tx={184} ty={98} anchor="end"/><N x={161} y={160} label="★ 奥入瀬ろまんパーク" tx={173} ty={150} star/><N x={36} y={205} label="奧入瀨溪流飯店" tx={45} ty={224}/>
- <T x={226} y={67}>縣道10</T><T x={104} y={192}>R102</T><T x={20} y={42}>一般道路・不必上高速</T>
+ <T x={263} y={90}>縣道10</T><T x={104} y={192}>R102</T><T x={20} y={42}>一般道路・不必上高速</T>
  </>}
  </svg>
 }
