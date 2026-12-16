@@ -440,6 +440,7 @@ export default function App(){
     </details>
    </details>}
    {topStays.length>0&&<section className="day-notes day-stays"><h2>住宿</h2>{topStays.map(stay=><TimelineStay key={stayAnchor(stay)} eventId={stayAnchor(stay)} stay={stay}/>)}</section>}
+   {day<=8&&day!==4&&<p className="resort-day-link"><a href={'/winter-driving.html#'+(day<=3?'aomori':day===5?'towada':day===6?'akita':'yamagata')}>🚗 今日道路・冬季封路示意圖</a></p>}
    <h2>行程時間軸</h2>
    {day===7&&<p className="resort-day-link">時間為建議安排，日本當地時間。午餐與館方晚餐時段依當天供應及通知調整。</p>}
    {day>=8&&<p className="resort-day-link">時間為日本當地時間。建議時段、候選店家及公開班表供規劃使用。</p>}
