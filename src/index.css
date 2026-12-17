@@ -361,3 +361,8 @@
 .local-culture-points span{display:block}
 .local-culture-sources{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:13px;font-size:.75rem}
 @media(max-width:600px){.local-culture-layout{grid-template-columns:1fr;gap:12px}.local-culture-layout .trip-photo img{max-height:180px;object-fit:cover}}
+
+/* A shared full-width accordion header, including mobile transport variants. */
+.timeline-detail>summary{box-sizing:border-box;align-self:stretch;min-width:0;width:100%;max-width:none;flex:1 1 auto;}
+.timeline-detail-heading{min-width:0;flex:1 1 auto;overflow-wrap:anywhere;}
+.timeline-detail-body>section+section{border-top:1px solid var(--line, #d8d1c1);margin-top:14px;padding-top:12px;}

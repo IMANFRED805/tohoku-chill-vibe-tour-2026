@@ -85,7 +85,7 @@
     ],
     [
       "2026-12-24",
-      "抵達後約 1 小時",
+      "約 14:20–15:20",
       "",
       "青森機場｜抵達後取車",
       "",
@@ -107,7 +107,7 @@
     ],
     [
       "2026-12-24",
-      "取車後",
+      "約 15:20–15:50",
       "",
       "青森機場 → Dormy Inn 青森｜Melissa 在飯店下車",
       "",
@@ -648,7 +648,7 @@
       "10:45",
       "十和田市",
       "十和田市現代美術館",
-      "十和田市現代美術館",
+      "",
       "已確認",
       {
         "order": 3,
@@ -666,7 +666,7 @@
       "12:15",
       "十和田市",
       "司バラ焼き大衆食堂",
-      "司バラ焼き大衆食堂",
+      "",
       "訂位中",
       {
         "order": 4,
@@ -1803,6 +1803,7 @@
         "shoppingIds": [
           "SH018",
           "SH019",
+          "SH024",
           "SH020"
         ],
         "id": "I110",
@@ -1811,7 +1812,7 @@
           "P001",
           "P002"
         ],
-        "publicNote": "東京車站 Gransta：1/2 多數伴手禮店約 09:00–20:00，個店不同；一番街各店依官方年末表（另有東京禮品廣場）。大丸東京 1/1、1/2 休館，不安排。"
+        "publicNote": "1/2 東京站購物：Gransta 甜點店多數 09:00–20:00；東京おかしランド 09:00–21:00；東京ギフトパレット（禮品廣場）09:00–18:00。大丸東京 1/1–1/2 休館。"
       }
     ],
     [
@@ -5900,14 +5901,14 @@
       }
     ],
     [
-      "東京おかしランド（零食樂園）、角色商品、東京禮品廣場",
+      "零食樂園（現做 Calbee、Glico、森永）、角色商品與東京限定點心。",
       "東京駅一番街",
       "候選",
       "八重洲側改札外，查看官方分店時段。",
       {
         "id": "SH019",
-        "年末營業": "1/2 依各店公告，角色街部分店鋪 10:00–20:00。",
-        "官方連結": "https://www.tokyoeki-1bangai.co.jp/news/detail/261211.html",
+        "年末營業": "1/2 東京おかしランド 09:00–21:00；東京みやげセンター 09:00–21:00；角色商店個別時間，以公告為準。",
+        "官方連結": "https://www.tokyoeki-1bangai.co.jp/_statics_cms/news/261211/hour1.pdf",
         "查核日期": "2026-12-18"
       }
     ],
@@ -5956,6 +5957,18 @@
         "id": "SH023",
         "年末營業": "元旦櫃位營業待確認。",
         "官方連結": "https://www.livit.jregroup.ne.jp/detail/128",
+        "查核日期": "2026-12-18"
+      }
+    ],
+    [
+      "東京香蕉、奶油甜點、東京限定禮盒",
+      "東京ギフトパレット（東京禮品廣場）",
+      "候選",
+      "八重洲北口改札外，下午先買，18:00 就結束。",
+      {
+        "id": "SH024",
+        "年末營業": "1/2 09:00–18:00（個店例外）",
+        "官方連結": "https://www.tokyoeki-1bangai.co.jp/_statics_cms/news/261211/hour2.pdf",
         "查核日期": "2026-12-18"
       }
     ]
@@ -6082,12 +6095,10 @@
     },
     "A006": {
       "代表照": {
-        "src": "https://aomori-tourism.com/lsc/api/photo/?src=5010",
-        "source": "https://aomori-tourism.com/photos/detail_5010.html",
-        "alt": "葦毛崎展望台",
-        "credit": "青森縣觀光圖庫",
-        "license": "Amazing AOMORI 圖庫使用條款",
-        "licenseUrl": "https://aomori-tourism.com/terms/index.html"
+        "src": "https://aomori-tourism.com/lsc/upfile/articleDetail/0000/2797/2797_1_l.jpg",
+        "source": "https://aomori-tourism.com/feature/detail_303.html",
+        "alt": "葦毛崎展望台冬季雪景",
+        "credit": "青森縣觀光"
       }
     },
     "A007": {
@@ -6102,12 +6113,10 @@
     },
     "A008": {
       "代表照": {
-        "src": "https://aomori-tourism.com/lsc/api/photo/?src=5011",
-        "source": "https://aomori-tourism.com/photos/detail_5011.html",
-        "alt": "種差海岸",
-        "credit": "青森縣觀光圖庫",
-        "license": "Amazing AOMORI 圖庫使用條款",
-        "licenseUrl": "https://aomori-tourism.com/terms/index.html"
+        "src": "https://d2yuneokf1xzk4.cloudfront.net/nap-camp-files/wp-uploads/mag/2026/06/pixta_134293268_S.jpg",
+        "source": "https://www.nap-camp.com/mag/spot/94516",
+        "alt": "種差海岸雪季景色",
+        "credit": "圖片來源・參考照片"
       }
     },
     "A009": {
@@ -6120,22 +6129,18 @@
     },
     "A011": {
       "代表照": {
-        "src": "https://aomori-tourism.com/lsc/api/photo/?src=54",
-        "source": "https://aomori-tourism.com/photos/detail_54.html",
-        "alt": "善知鳥神社境內的龍神水",
-        "credit": "青森縣觀光圖庫",
-        "license": "Amazing AOMORI 圖庫使用條款",
-        "licenseUrl": "https://aomori-tourism.com/terms/index.html"
+        "src": "https://poiend-pctr.c.yimg.jp/RbvIgEqcLh0WnvgGGwVVgTznkURkbN_CqctDurJdF3RMztWIeWpYC_EfTqSiNsxKZ4DrdDqka97mGtVs_eQp4ZvNea969tPkCwhL_ga13hpIA6qdGx8ByyRwTPsKicMbaWgvadg_nmAzk-baNlXXy9RjnUGKLRsy2XswynkD-eIvXx1mh2bM66jjN6EA-JbQ-xIrBcztURrVl3Q7qCuZvmXDVoUA3J2yK1WJc2NYhlj2i76kmlayFbH6ck6fsUobq9nernxvf9Hb31X90J2bKAp1eicnH749AsCf-2emMB4%3D",
+        "source": "https://map.yahoo.co.jp/v3/place/V6jJyI43_qo",
+        "alt": "善知鳥神社雪中正殿",
+        "credit": "圖片來源・參考照片"
       }
     },
     "A012": {
       "代表照": {
-        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Hirota-jinja%2C_ichinotorii.jpg/960px-Hirota-jinja%2C_ichinotorii.jpg",
-        "source": "https://commons.wikimedia.org/wiki/File:Hirota-jinja,_ichinotorii.jpg",
-        "alt": "廣田神社第一座鳥居",
-        "credit": "Saigen Jiro／Wikimedia Commons",
-        "license": "CC0 1.0",
-        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+        "src": "https://www.viewtabi.jp/content/viewtabi/ja/viewtabi/articles/26050801/_jcr_content/root/container/container_copy_413113951/image_copy.coreimg.jpeg/1776742638064/article-img-26050801-06.jpeg",
+        "source": "https://www.viewtabi.jp/articles/26050801",
+        "alt": "廣田神社冬景",
+        "credit": "圖片來源・參考照片"
       }
     },
     "A013": {
@@ -6348,10 +6353,10 @@
     },
     "A023": {
       "代表照": {
-        "src": "https://www.tohokukanko.jp/lsc/upfile/course/0000/0103/103_1_s.jpg",
-        "source": "https://www.tohokukanko.jp/itineraries/detail_108.html",
-        "credit": "圖片來源",
-        "alt": "たつこ像 田澤湖 冬 写真"
+        "src": "https://kamenoi-hotels.com/tazawako/sightseeing/img/thumb/6-3.jpg",
+        "source": "https://kamenoi-hotels.com/en/tazawako/sightseeing/",
+        "alt": "田澤湖辰子像冬季雪景",
+        "credit": "圖片來源・參考照片"
       }
     },
     "A025": {
@@ -6825,6 +6830,30 @@
         "alt": "鐘崎竹葉形魚板",
         "credit": "ANA FESTA"
       }
+    },
+    "A021": {
+      "代表照": {
+        "src": "https://imgcp.aacdn.jp/img-a/auto/auto/aa/gm/article/6/5/7/8/0/201711231921/topimg_original.jpg",
+        "source": "https://allabout.co.jp/gm/gc/65780/",
+        "alt": "十和田湖冬季乙女之像",
+        "credit": "圖片來源・參考照片"
+      }
+    },
+    "F026": {
+      "料理照": {
+        "src": "https://tblg.k-img.com/restaurant/images/Rvw/204515/640x640_rect_88745fe326c85ddcfce4ca28d0a4006d.jpg",
+        "source": "https://tabelog.com/aomori/A0201/A020101/2000480/",
+        "alt": "赤い林檎蘋果派",
+        "credit": "食べログ照片"
+      }
+    },
+    "F054": {
+      "料理照": {
+        "src": "https://cn.www.tokyo-solamachi.jp/cms-img/shopinfo/727ff9c18c70053e9efd1bce6be41b2136091420181603693.jpg",
+        "source": "https://cn.www.tokyo-solamachi.jp/shop/detail/300/",
+        "alt": "備長鰻魚飯三吃",
+        "credit": "東京 Solamachi"
+      }
     }
   },
   "14": [
@@ -6832,7 +6861,7 @@
       "D01",
       "2026-12-24",
       "蘋果之鄉・放縱序章",
-      "分批抵達青森，在蘋果之鄉展開雪國溫泉假期。Dormy Inn 青森組可到 ASPAM 逛聖誕市集，欣賞 19:00 左右的港灣冬花火。",
+      "分批抵達青森，在蘋果之鄉展開雪國溫泉假期。Dormy Inn 青森組可到 ASPAM 逛聖誕市集，欣賞 19:10的港灣冬花火。",
       "青森・大鰐",
       "/day-01-aomori.webp"
     ],
