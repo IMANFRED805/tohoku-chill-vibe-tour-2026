@@ -46,9 +46,14 @@ function Stop({stop,marker,route,order}){
  </li>;
 }
 
-export default function RouteRestStops({route,stops,pass,eventId}){
+export default function RouteRestStops({route,stops,pass,eventId,compact=false}){
  const [filter,setFilter]=useState('all');
  if(!route)return null;
+ if(compact){
+  const marks=[...new Map(route.options.flatMap(option=>option.stops).filter(marker=>/[s*]/.test(stops[marker.id]?.flags??'')).map(marker=>[marker.id,marker])).values()];
+  return <div className="daily-route-compact">{marks.length>0&&<TimelineDetail title="值得逛的沿途休息站" summary={marks.map(m=>stops[m.id].name).join('・')} className="route-stops"><ul>{marks.map(marker=><li key={marker.id}><strong>{stops[marker.id].name}</strong> {stops[marker.id].tip||stops[marker.id].basic}<br/><ExternalLink href={mapUrl('search',{query:stops[marker.id].mapQuery||stops[marker.id].name})}>Google Maps</ExternalLink></li>)}</ul><p>依實際選擇路線停靠。</p></TimelineDetail>}<a href="#driving">完整當日自駕指南 →</a></div>;
+ }
+
  const matches=stop=>filter==='all'||(filter==='shop'?/[s*]/.test(stop.flags):stop.flags.includes(filter));
  return <TimelineDetail stateKey={`${eventId}-rest-stops`} title="🚙 沿途休息站・道の駅" summary="彈性停靠｜依行車方向" className="route-stops">
   <p className="rest-route">{route.road}</p>
@@ -72,3 +77,4 @@ export default function RouteRestStops({route,stops,pass,eventId}){
   </TimelineDetail>}
  </TimelineDetail>;
 }
+
