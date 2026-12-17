@@ -39,10 +39,10 @@ export default function PrepChecklist({items,empty}){
 
 export function SharedPrep({items,empty}){
  const shared=items.filter(row=>row[3]!=='個人勾選'||!row[4]);
+ const [checked,setChecked]=useState(()=>{try{return JSON.parse(localStorage.getItem('tohoku-shared-prep')||'{}')}catch{return {}}});
+ function update(id,value){const next={...checked,[id]:value};setChecked(next);try{localStorage.setItem('tohoku-shared-prep',JSON.stringify(next))}catch{}}
  return <section className="appendix prep-shared" aria-labelledby="shared-prep-title">
-  <h2 id="shared-prep-title">旅伴共同確認</h2>
-  {shared.length?<ul>{shared.map(([title,,,,id,note])=><li key={id||title}>
-   <strong>{title}</strong>{note&&<div>{note}</div>}
-  </li>)}</ul>:<p>{empty}</p>}
+ <h2 id="shared-prep-title">旅伴共同確認</h2><p>{shared.filter(r=>checked[r[4]||r[0]]).length}／{shared.length} 已完成 · 本機瀏覽器保存，尚未跨裝置同步。</p>
+ {shared.length?<ul className="prep-items">{shared.map(([title,,,,id,note])=><li key={id||title}><label><input type="checkbox" checked={Boolean(checked[id||title])} onChange={e=>update(id||title,e.target.checked)}/><span>{title}{note&&<small>{note}</small>}</span></label></li>)}</ul>:<p>{empty}</p>}
  </section>;
 }
