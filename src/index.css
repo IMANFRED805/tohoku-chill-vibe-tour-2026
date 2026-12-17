@@ -351,3 +351,13 @@
 .culture-detail{margin-bottom:20px}
 .status-optional{display:inline-block;font-size:.7rem!important;letter-spacing:.03em;color:#44645a;background:#e4ebe0;padding:2px 6px;border-radius:4px;margin-left:6px}
 @media(max-width:560px){.timeline-detail-body{padding:11px 10px}.timeline-detail>summary{padding:10px}.restaurant-card .trip-photo figcaption{font-size:.63rem;overflow-wrap:anywhere}}
+
+/* Local knowledge — structured field guide, not a second itinerary. */
+.local-culture-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.8fr);gap:16px;align-items:start}
+.local-culture-layout .trip-photo{margin:0;min-width:0}
+.local-culture-points{margin:0!important;padding-left:1.15em!important;list-style:disc!important}
+.local-culture-points li+li{margin-top:.75em}
+.local-culture-points strong{display:block;color:var(--pine);font-weight:700}
+.local-culture-points span{display:block}
+.local-culture-sources{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:13px;font-size:.75rem}
+@media(max-width:600px){.local-culture-layout{grid-template-columns:1fr;gap:12px}.local-culture-layout .trip-photo img{max-height:180px;object-fit:cover}}
