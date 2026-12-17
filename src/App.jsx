@@ -38,6 +38,9 @@ const dayBanners=[
  ["/day-06-morioka-tazawako-v2.webp","Day 06 和牛巡味・湖畔名湯。盛岡紅磚街景、和牛與冷麵、田澤湖雪景及湖畔溫泉。","和牛巡味・湖畔名湯"],
  ["/day-07-tazawako-momotose-v1.webp","Day 07 湖光雪色・古民家假日。冬季田澤湖、雪路、採買食材、古民家與洗衣。","湖光雪色・古民家假日"],
  ["/day-08-ginzan-onsen-v1.webp","Day 08 大正浪漫・跨年名湯。雪夜的銀山溫泉街、木造旅館、瓦斯燈、覆雪橋梁與露天風呂。","大正浪漫・跨年名湯"],
+ ["/day-09-sendai-tokyo-v1.webp","Day 09 新年巡味・旅途續章。銀山溫泉、仙台車站、牛舌與東京晴空塔。","新年巡味・旅途續章"],
+ ["/day-10-tokyo-v1.webp","Day 10 東京番外・新春放縱。淺草拉麵、東京車站、丸之內點燈與燒肉。","東京番外・新春放縱"],
+ ["/day-11-narita-v1.webp","Day 11 放縱計畫・完美收官。押上、京成電車、成田機場及旅途返航。","放縱計畫・完美收官"],
 ];
 const dateText=date=>date.slice(5).replace('-','/');
 const number=i=>String(i+1).padStart(2,'0');
