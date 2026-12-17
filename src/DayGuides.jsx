@@ -38,7 +38,7 @@ export function AttractionDetail({spot,day,eventSuffix,showStatus=false,festival
  }
  const summary=[info['類型']||area,duration&&`${duration.replace('（排隊另計）','')} 分鐘`].filter(Boolean).join(' · ');
  const fields=[['集合',info['集合位置']],['裝備提醒',info['裝備提醒']],['冬季注意',info['冬季注意事項']],[info['集合位置']?'費用':'門票',info['門票']],['開放時間',info['營業時間']],['預約',info['預約需求']]].filter(([,value])=>value);
- return <TimelineDetail id={info.id?attractionAnchor(day,eventSuffix?`${info.id}-${eventSuffix}`:info.id):undefined} title={<>{name}{showStatus&&<TimelineStatus status={status}/>}</>} summary={info['特色']||summary} className="attraction-detail">
+ return <TimelineDetail id={info.id?attractionAnchor(day,eventSuffix?`${info.id}-${eventSuffix}`:info.id):undefined} title={<>{name}{showStatus&&<TimelineStatus status={status}/>}</>} summary={info['特色']||summary} className={`attraction-detail${info['類型']?.includes('購物')?' shopping-attraction':''}`}>
   <div className="attraction-content has-photo">
    <TripPhoto ownerId={info.id}/>
    <div>
