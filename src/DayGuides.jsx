@@ -20,7 +20,7 @@ export function AttractionDetail({spot,day,eventSuffix,showStatus=false,festival
  if(info['類型']==='節慶活動'){
   const sections=highlights.map(line=>line.split('｜',2));
   const photos=lines(info['攝影位置']);
-  return <TimelineDetail id={attractionAnchor(day,info.id)} title={name} summary={info['特色']} className="festival-detail">
+  return <TimelineDetail id={attractionAnchor(day,info.id)} title={name} summary={info['特色']} className="festival-detail attraction-detail">
    <h4>{ja}</h4>
    <p>{info['歷史文化']}</p>
    <p>{info['集合位置']}</p>
@@ -38,12 +38,12 @@ export function AttractionDetail({spot,day,eventSuffix,showStatus=false,festival
  }
  const summary=[info['類型']||area,duration&&`${duration.replace('（排隊另計）','')} 分鐘`].filter(Boolean).join(' · ');
  const fields=[['集合',info['集合位置']],['裝備提醒',info['裝備提醒']],['冬季注意',info['冬季注意事項']],[info['集合位置']?'費用':'門票',info['門票']],['開放時間',info['營業時間']],['預約',info['預約需求']]].filter(([,value])=>value);
- return <TimelineDetail id={info.id?attractionAnchor(day,eventSuffix?`${info.id}-${eventSuffix}`:info.id):undefined} title={<>{name}{showStatus&&<TimelineStatus status={status}/>}</>} summary={summary}>
+ return <TimelineDetail id={info.id?attractionAnchor(day,eventSuffix?`${info.id}-${eventSuffix}`:info.id):undefined} title={<>{name}{showStatus&&<TimelineStatus status={status}/>}</>} summary={info['特色']||summary} className="attraction-detail">
   <div className="attraction-content has-photo">
    <TripPhoto ownerId={info.id}/>
    <div>
     {ja&&ja!==name&&<p className="attraction-ja">{ja}</p>}
-    {info['特色']&&<p>{info['特色']}</p>}
+    
     {info['歷史文化']&&<p>{info['歷史文化']}</p>}
     {highlights.length>0&&<><h4>{resort?'館內活動選擇':'Highlights'}</h4><ul>{highlights.map(item=><li key={item}>{item}</li>)}</ul></>}
     {duration&&<p className="attraction-duration">{info['集合位置']?'體驗時間':info['類型']?.includes('表演')?'表演時間':'建議停留'}約 {duration.replace('（排隊另計）','')} 分鐘{duration.includes('排隊另計')?'（排隊另計）':''}</p>}
@@ -126,3 +126,4 @@ export function ShoppingGuide({id,shops}){
   </TimelineDetail>)}
  </TimelineDetail>;
 }
+
