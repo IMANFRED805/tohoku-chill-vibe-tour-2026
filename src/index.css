@@ -24,7 +24,7 @@
 .timeline-lane .event-time small{display:block;color:#615742;font-size:.82em}
 
 .transfer-options{margin:6px 0 3px;font-size:.85rem}
-.transfer-options summary{width:fit-content;cursor:pointer;color:var(--pine);font-weight:700}
+.transfer-options summary{width:100%;cursor:pointer;color:var(--pine);font-weight:700}
 .transfer-options dl{margin:5px 0 0;padding:0 10px;background:#eff2ee}
 .transfer-options dl>div{padding:6px 0}
 .transfer-options dl>div+div{border-top:1px solid #d5dddb}
@@ -157,8 +157,8 @@
 .timeline-detail-heading strong{font-family:var(--serif);font-size:.9375rem;font-weight:600}
 .timeline-detail-heading small{color:#615742;font-size:var(--size-caption)}
 .timeline-detail>summary svg{flex:none}
-.festival-detail>summary{border-left:2px solid #ae8652;padding-left:10px}
-.festival-detail>summary svg{color:var(--apple)}
+.festival-detail>summary{border-left:0}
+.festival-detail>summary svg{color:inherit}
 .festival-detail .timeline-detail-body section{margin-top:12px}
 .timeline-detail[open]>summary svg{transform:rotate(180deg)}
 .timeline-detail-body{padding:3px 0 9px;overflow-anchor:none;font:var(--size-detail)/1.6 var(--sans);color:#514b3e}
@@ -327,14 +327,14 @@
 
 /* Daily guide: distinguish parent and detail levels without excess decoration. */
 .timeline-detail{border:1px solid #d9d3c6;border-radius:8px;margin:9px 0;overflow:visible}
-.timeline-detail>summary{padding:11px 13px;min-height:50px;background:#eae7de;border-radius:7px;display:flex!important;justify-content:space-between!important}
+.timeline-detail>summary{padding:11px 13px;min-height:50px;width:100%;background:#eae7de;border-radius:7px;display:flex!important;justify-content:space-between!important}
 .timeline-detail>summary>svg{margin-left:auto;flex-shrink:0}
 .timeline-detail[open]>summary{border-radius:7px 7px 0 0;border-bottom:1px solid #d8d1c1}
 .timeline-detail-body{padding:12px 13px;background:#fbf9f2;border-radius:0 0 7px 7px}
 .timeline-detail.detail-food>summary{background:#eee2d2;color:#75583c}
 .timeline-detail.detail-transport>summary{background:#e1e9ed;color:#416479}
 .timeline-detail.detail-culture>summary,.timeline-detail.attraction-detail>summary{background:#ece4e8;color:#76576b}
-.timeline-detail.detail-shop>summary{background:#e3ebdf;color:#4d6850}
+.timeline-detail.detail-shop>summary,.timeline-detail.shopping-attraction>summary{background:#e3ebdf;color:#4d6850}
 .restaurant-card{padding:12px 0}
 .restaurant-more.timeline-detail{border:0;border-left:3px solid #d7cbb7;margin:7px 0 0 4px;border-radius:0}
 .restaurant-more.timeline-detail>summary{background:#f2ede2;color:#725d43;border-radius:0;min-height:44px;padding:6px 10px}
