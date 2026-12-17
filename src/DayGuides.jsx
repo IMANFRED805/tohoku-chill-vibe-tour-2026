@@ -115,15 +115,15 @@ export function RegionalCulture({id,items}){
  </TimelineDetail>;
 }
 
-export function ShoppingGuide({id,shops}){
- return <TimelineDetail id={id} title="購物與伴手禮" summary={`${shops.length} 個選項・擇一停留`}>
-  {shops.map(([items,name,,note,info])=><TimelineDetail key={info.id} id={`${id}-${info.id}`} title={name} summary={[info['停留分鐘']&&`約 ${info['停留分鐘']} 分鐘`,info['搭配']].filter(Boolean).join(' · ')}>
+export function ShoppingGuide({id,shops,title='購物與伴手禮'}){
+ return <TimelineDetail id={id} title={title} summary={`${shops.length} 項資訊`}>
+  {shops.map(([items,name,,note,info])=><section key={info.id} id={`${id}-${info.id}`}><h4>{name}</h4>{info['停留分鐘']&&<p>約 {info['停留分鐘']} 分鐘</p>}{['SH021','SH022','SH023'].includes(info.id)&&<TripPhoto ownerId={info.id}/>}
    {note&&<p>{note}</p>}
    {items&&<p><strong>推薦</strong> · {items}</p>}
    {info['一般營業']&&<p><strong>一般營業</strong> · {info['一般營業']}</p>}
    {info['年末營業']&&<p>{info['年末營業']}</p>}
    {info['官方連結']?.startsWith('https://')&&<ExternalLink href={info['官方連結']}>店家資訊</ExternalLink>}
-  </TimelineDetail>)}
+  </section>)}
  </TimelineDetail>;
 }
 

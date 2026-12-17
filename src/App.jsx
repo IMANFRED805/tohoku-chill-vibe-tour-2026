@@ -169,7 +169,7 @@ function WeatherPanel({locations,date}){
 export default function App(){
  const [anchor,setAnchor]=useState(()=>window.location.hash.slice(1));
  const [initialDay]=useState(()=>anchorDay(anchor)>=0?anchorDay(anchor):preferredDay(todayInJapan()));
- const [tab,setTab]=useState(()=>anchor==='driving'?'driving':anchor.startsWith('stay-')?'hotels':initialDay>=0?'daily':'summary');
+ const [tab,setTab]=useState(()=>anchor==='driving'?'driving':anchor==='hotels'||anchor.startsWith('stay-')?'hotels':anchor==='more'?'info':anchor==='transport'?'transport':anchor==='home'?'summary':initialDay>=0?'daily':'summary');
  const [day,setDay]=useState(()=>Math.max(0,initialDay));
  const [travelInfo,setTravelInfo]=useState('prep');
  const [dayNineRoute,setDayNineRoute]=useState('tokyo');
@@ -188,7 +188,10 @@ export default function App(){
      const index=anchorDay(target);
      if(index>=0){setDay(index);setTab('daily');}
      if(target==='driving'){setTab('driving');}
-     if(target.startsWith('stay-')){setTab('hotels');}
+     if(target==='hotels'||target.startsWith('stay-')){setTab('hotels');}
+     if(target==='more'){setTab('info');}
+     if(target==='transport'){setTab('transport');}
+     if(target==='home'){setTab('summary');}
      if(!target){
        const fallback=preferredDay(todayInJapan());
        setDay(Math.max(0,fallback));
@@ -196,7 +199,8 @@ export default function App(){
      }
    }
    window.addEventListener('hashchange',followFragment);
-   return ()=>window.removeEventListener('hashchange',followFragment);
+   window.addEventListener('popstate',followFragment);
+   return ()=>{window.removeEventListener('hashchange',followFragment);window.removeEventListener('popstate',followFragment);};
  },[]);
  useEffect(()=>{
    let currentDate=todayInJapan();
@@ -239,7 +243,8 @@ export default function App(){
    if(key===tab&&index===day)return;
    readingPositions.current.set(`${tab}:${day}`,window.scrollY);
    pendingScroll.current=readingPositions.current.get(`${key}:${index}`)??0;
-   window.history.replaceState(null,'',window.location.pathname+window.location.search+(key==='driving'?'#driving':''));
+   const fragment=key==='daily'?`day-${number(index)}`:key==='summary'?'home':key==='info'?'more':key;
+   window.history.pushState(null,'',window.location.pathname+window.location.search+'#'+fragment);
    setAnchor('');
    setTab(key);
    setDay(index);
@@ -319,7 +324,7 @@ export default function App(){
  const groupDinners=plannedMeals.filter(row=>row[1]==='晚餐'&&!isCancelled(row[4])&&row[5]?.travelers&&(traveler==='all'||row[5].travelers.includes(roster.get(traveler)))).map(row=>({row:findFood(row[3]),travelers:row[5].travelers,status:row[4],bookingNote:row[5].bookingNote})).filter(item=>item.row);
  const empty=failed?'暫時無法讀取行程':data?'目前沒有可共用的資料':'讀取行程中…';
  const dinnerFoods=rows(5).filter(isDinnerCandidate);
- const extraMeals=meals.filter(row=>!itineraryLunchIds.has(row[15])&&!plannedMeals.some(item=>item[3]===row[15]&&(!['D07','D08','D09','D10'].includes(item[0])||item[4]!=='候選')));
+ const extraMeals=meals.filter(row=>row[15]!=='F045'&&!itineraryLunchIds.has(row[15])&&!plannedMeals.some(item=>item[3]===row[15]&&(!['D07','D08','D09','D10'].includes(item[0])||item[4]!=='候選')));
  function mealOptionsForEvent(row){
    const kind=mealKind(row);
    if(!kind||visibleEvents.find(item=>item[6]?.meal&&mealKind(item)===kind)!==row)return [];
@@ -336,8 +341,8 @@ export default function App(){
    const restRoute=rest?.routes[meta.transportId]??rest?.routes[id];
    const linked=(meta.spotIds??[]).map(key=>spotById.get(key)).filter(spot=>spot&&!isCancelled(spot[3]));
    const fallback=linked.length||meta.driving||meta.kind!=='景點'?null:rows(4).find(spot=>row[3]?.includes(spot[0]));
-   const hasDesserts=id==='I006'||id==='I008'||id==='I058';
-   const hasDinner=id==='I009'||(id==='I007'&&traveler==='all');
+   const hasDesserts=id==='I008'||id==='I058';
+   const hasDinner=id==='I009';
    const kind=mealKind(row);
    const generic=mealOptionsForEvent(row);
    const stay=stayForEvent(row);
@@ -347,24 +352,25 @@ export default function App(){
    const localShops=day===6?shops.filter(row=>row[4]['商店類別']==='地方特色商店'):[];
    const mainShops=shops.filter(row=>!localShops.includes(row));
    return <>
+    <TimelineTransport eventId={id} transport={transportById.get(meta.transportId)} options={rows(10).filter(option=>option[0]===meta.transfer)} transfer={meta.transfer} formatDuration={formatDuration}/>
     {restRoute&&<RouteRestStops eventId={id} route={restRoute} stops={rest.stops} compact/>}
     {(linked.length?linked:fallback?[fallback]:[]).map(spot=><AttractionDetail key={spot[4]?.id??spot[0]} spot={spot} day={dayId} showStatus={day===6||(day===7&&spot[3]==='選配')} eventSuffix={id==='I085'?id:undefined} festivalLinks={meta.kind==='節慶活動'?culture:undefined}/>)}
     {hasDesserts&&<FoodGuide foods={id==='I058'?cityDesserts:appleCandidates} apple shared={id==='I058'}/>}
-    {hasDesserts&&<SharedShopping spot={sharedMarket} desserts={marketDesserts} shopping={rows(11).filter(row=>!row[4]?.id)} culture={rows(12).filter(row=>row[3]==='LC022')} id={`${dayId}-shopping`}/>}
+    {id==='I058'&&<SharedShopping spot={sharedMarket} desserts={marketDesserts} shopping={rows(11).filter(row=>!row[4]?.id)} culture={rows(12).filter(row=>row[3]==='LC022')} id={`${dayId}-shopping`}/>}
     {hasDinner&&<DinnerGuide foods={dinnerFoods}/>}
     {(id==='I067'||id==='I014')&&<AomoriLunchGuide foods={aomoriLunch} plan={plan}/>}
     {id==='I017'&&<LunchGuide foods={lunchCandidates}/>}
     {linkedFood&&id!=='I067'&&<ItineraryDining id={day===3?"day-04-lunch":`${dayId}-meal-${id}`} title={`${linkedFood[0]}・用餐資訊`} options={[{row:linkedFood,status:linkedFood[4]}]}/>}
     {(id==='I022'||id==='I027')&&<ItineraryDining id={`${dayId}-dinner`} title="奧入瀨溪流酒店晚餐" options={groupDinners}/>}
     
-    {generic.length>0&&<FoodGuide id={`${dayId}-food-${id}`} foods={generic} title={id==='I053'?'其他燒肉備選':id==='I030'?'盛岡燒肉與冷麵':id==='I052'?'淺草早午餐候選':`${kind}選擇`}/>}
-    {mainShops.length>0&&<ShoppingGuide id={`${dayId}-shopping-${id}`} shops={mainShops}/>}
+    {generic.length>0&&<FoodGuide id={`${dayId}-food-${id}`} foods={generic} title={id==='I053'?'其他燒肉備選':id==='I030'?'盛岡燒肉與冷麵':id==='I052'?'淺草早午餐候選':id==='I050'?'鰻魚飯候選':`${kind}選擇`}/>}
+    {mainShops.length>0&&<ShoppingGuide id={`${dayId}-shopping-${id}`} shops={mainShops} title={id==='I036'?'沿途超市候選':id==='I046'?'仙台名產清單':id==='I110'?'東京車站購物區與營業時間':undefined}/>}
     {localShops.filter(row=>!/(休業|休息)/.test(row[4]['年末營業']||'')).map(([goods,location,,note,info])=><TimelineDetail key={info.id} id={`${dayId}-local-${info.id}`} title={location} summary={info['年末營業']}>
      <p>{goods}。{note}</p>
      <ExternalLink href={info['官方連結']}>店家休業公告</ExternalLink>
     </TimelineDetail>)}
     
-    <TimelineTransport eventId={id} transport={transportById.get(meta.transportId)} options={rows(10).filter(option=>option[0]===meta.transfer)} transfer={meta.transfer} formatDuration={formatDuration}/>
+    
    </>;
  }
  function renderTimeline(items){
@@ -400,7 +406,7 @@ export default function App(){
         {pendingNames&&<p><strong>{pendingNames}</strong><TimelineStatus reason="參加待確認"/></p>}
        </div>}
        {meeting&&<p className="event-note">集合 · {meeting}</p>}
-       {publicNote&&publicNote.replace(/[。；]$/,'')!==reason&&<p className="event-note">{publicNote}</p>}
+       {id==='I036'&&<p className="event-note"><strong>必買：今晚晚餐＋明天早餐＋跨年日備用午餐</strong></p>}{publicNote&&publicNote.replace(/[。；]$/,'')!==reason&&<p className="event-note">{publicNote}</p>}
        {id==='I055'&&<button className="more-transport" onClick={()=>{setTravelInfo('tax');navigate('info');}}>日本購物與退稅指南</button>}{navigation&&<p className="event-note"><strong><ExternalLink href={navigation.url}>{navigation.label}</ExternalLink></strong></p>}
        {relatedEvent&&<p className="event-note"><a href={relatedEvent.url}>{relatedEvent.label}</a></p>}
       </div>

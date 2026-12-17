@@ -11,7 +11,10 @@ export function TimelineStay({stay,eventId}){
 
 export function TimelineTransport({eventId,transport,options,transfer,formatDuration}){
  if(!transport&&!options.length)return null;
+ if(eventId==='I005')return null;
  const [,type,origin,destination,service,,,,,info]=transport??[];
+ if(!options.length&&!info?.note&&!info?.url&&!info?.links?.length)return null;
+ if(type==='航空'&&!options.length&&(!info?.note||info.note.length<25)&&!info?.links?.length)return null;
  const title=transfer==='G005'?'Skyliner 候選班次':transfer==='G006'?'新青森 → 青森站交通選項':`${type||'交通'}詳情`;
  return <TimelineDetail stateKey={`transport-${eventId}`} title={title} summary={options.length?`${options.length} 項選擇`:service} className="transfer-options">
   {origin&&destination&&<p>{origin} → {destination}</p>}
