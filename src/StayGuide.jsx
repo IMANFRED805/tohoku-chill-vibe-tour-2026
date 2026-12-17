@@ -29,10 +29,12 @@ export default function StayGuide({stays,travelers,empty,guest,chooseGuest}){
  const setActive=chooseGuest??setLocalGuest;
  const visibleStays=stays.filter(row=>!isCancelled(row[5])&&(!active||guestsForStay(row).includes(active)));
  visibleStays.sort((a,b)=>a[0].localeCompare(b[0])||a[1].localeCompare(b[1]));
+ const dates=Array.from({length:10},(_,i)=>new Date(Date.UTC(2026,11,24+i)).toISOString().slice(0,10));
  const groups=Object.entries(Object.groupBy(visibleStays,row=>JSON.stringify(row.slice(0,2))));
  return <div className="stay-guide">
   <header className="stay-intro"><h1>雪國旅宿選集</h1><p>依入住日期查閱住宿、供餐與旅宿設備。</p></header>
   {guest===undefined&&<div className="stay-filters" aria-label="依旅客查看住宿">{['',...travelers.map(row=>row[0]).filter(Boolean)].map(name=><button type="button" key={name} aria-pressed={active===name} onClick={()=>setActive(name)}>{name||'全員'}</button>)}</div>}
+  <nav className="stay-date-picker" aria-label="住宿日期">{dates.map(date=><button key={date} disabled={!visibleStays.some(r=>r[0]<=date&&date<r[1])} onClick={()=>{const row=visibleStays.find(r=>r[0]<=date&&date<r[1]);document.getElementById(stayAnchor(row))?.scrollIntoView({behavior:'smooth',block:'start'});}}>{shortDate(date)}</button>)}</nav>
   <div aria-live="polite">{!groups.length?<p className="stay-empty">{active?`目前沒有 ${active} 的住宿資料。`:empty}</p>:groups.map(([period,items])=><section key={period} className="stay-date">
    <h2>{stayPeriod(items[0])}</h2>
    {items.map((row,index)=>{
@@ -69,3 +71,4 @@ export function StayInfo({row,foldAmenities=false,showPhoto=false}){
  </div>;
  return showPhoto?<div className="stay-preview"><TripPhoto ownerId={row[22]}/>{content}</div>:content;
 }
+
