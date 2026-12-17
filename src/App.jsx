@@ -405,21 +405,7 @@ export default function App(){
      </li>;
    })}</ol>;
  }
- const cultureFallback=[
- ['青森蘋果','青森是日本重要的蘋果產地，市區甜點店可品嚐不同品種的蘋果派。'],
- ['青森・三澤','青森的睡魔祭以大型燈籠聞名；三澤則以航空與多元文化特色聞名。'],
- ['八戶港灣','八戶是漁港城市，蕪嶋神社以海鳥及港灣景色聞名。'],
- ['十和田藝術','十和田市現代美術館讓藝術融入街道與城市空間。'],
- ['奧入瀨溪流','奧入瀨是十和田湖流出的溪流，冬季有冰瀑與雪景。'],
- ['盛岡冷麵與南部鐵器','盛岡冷麵與南部鐵器是盛岡代表性的飲食及工藝。'],
- ['日本最深的湖泊','田澤湖最深423.4公尺，是日本最深的湖泊。'],
- ['銀山溫泉','銀礦帶動昔日聚落發展，木造旅館與瓦斯燈延續大正浪漫風貌。'],
- ['仙台地方風味','炭烤牛舌、毛豆甜點與笹かまぼこ是仙台代表性名物。'],
- ['東京下町與丸之內','淺草保留江戶下町風貌；丸之內是東京車站旁的商業與建築街區。'],
- ['返程實用知識','新版退稅制度需在托運前完成海關確認。']
- ];
- const cultureIds=[['LC022','LC046'],['LC022'],[],[],[],['LC010','LC028','LC029'],['LC040','LC041','LC042'],['LC045','LC043','LC044'],[],[],[]][day];
- const todaysCulture=rows(12).filter(r=>cultureIds.includes(r[3]));
+ const dailyCulture=data?.dailyCulture?.[day];
  const dateNavigation=tab==='daily' &&<DateNavigation days={days} day={day} selectDay={selectDay} roster={roster} traveler={traveler} chooseTraveler={chooseTraveler}/>;
  return <TripPhotoProvider index={images}><TimelineDetailMemory scope={`${tab}:${day}:${day===1?plan:day===0?activeRoute:''}`}>
  <div className={`journal${dateNavigation?' has-date-navigation':''}`}>
@@ -438,10 +424,13 @@ export default function App(){
     <section className="today-stay"><strong>今晚住宿</strong>{topStays.length?topStays.map(stay=><TimelineStay key={stayAnchor(stay)} eventId={stayAnchor(stay)} stay={stay}/>):<p>{day===10?'返台・無住宿':'依旅伴安排'}</p>}</section>
     <WeatherPanel key={d.date} locations={d.locations} date={d.date}/>
    </section>
-   <TimelineDetail id={`${dayId}-local-culture`} className="culture-detail" title="今日地方小知識" summary={cultureFallback[day][1]}>
-    <strong>{cultureFallback[day][0]}</strong>
-    {todaysCulture.map(([name,detail,url,id,background])=><section key={id}><h4>{name}</h4>{background&&<p>{background}</p>}<p>{detail}</p>{url&&<ExternalLink href={url}>來源資訊</ExternalLink>}</section>)}
-   </TimelineDetail>
+   {dailyCulture&&<TimelineDetail id={`${dayId}-local-culture`} className="culture-detail" title="今日地方小知識" summary={dailyCulture.summary}>
+    <div className="local-culture-layout">
+     {dailyCulture.photo&&<TripPhoto ownerId={dailyCulture.photo}/>}
+     <ul className="local-culture-points">{dailyCulture.items.map(item=><li key={item.title}><strong>{item.title}</strong><span>{item.text}</span></li>)}</ul>
+    </div>
+    <div className="local-culture-sources">{dailyCulture.sources.map(([label,url])=><ExternalLink key={url} href={url}>{label}</ExternalLink>)}</div>
+   </TimelineDetail>}
    {day===1&&<TimelineDetail title="八甲田山・下次旅行" summary="本次不安排，保留原研究" className="attraction-detail"><TripPhoto ownerId="A004"/><p>八甲田樹冰與纜車；本次改為市區慢遊。</p><ul>{hakkodaLinks.map(([label,url])=><li key={url}><ExternalLink href={url}>{label}</ExternalLink></li>)}</ul></TimelineDetail>}
    {planRows.some(row=>row[6]?.plan==='A')&&<details className="appendix hakkoda-check">
     <summary>今日適合上八甲田山嗎？</summary>
