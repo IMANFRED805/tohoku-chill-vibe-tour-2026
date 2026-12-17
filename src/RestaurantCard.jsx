@@ -11,19 +11,19 @@ export default function RestaurantCard({row,id,travelers=[],status,bookingNote,l
  const price=meta['價格區間'];
  const tabelog=meta['食べログ連結'];
  const tabelogRating=[meta['Tabelog評價'],meta['Tabelog評論人數']&&`${meta['Tabelog評論人數']} 人`].filter(Boolean).join('／');
- const googleRating=meta['Google評價'];
+ const googleRating=[meta['Google評價'],meta['Google評論人數']&&`${meta['Google評論人數']} 人`].filter(Boolean).join('／');
  const mapHref=mapLink(map,`${ja||name} ${address||area}`);
  const highlight=meta['亮點']||description?.split(/[。\n]/)[0]||dishes;
  return <article className="restaurant-card" id={id} tabIndex={id?-1:undefined}>
   <div className="restaurant-overview">
    <TripPhoto ownerId={foodId} purpose="料理照" variant="food"/>
    <div>
-    <h4>{name} <TimelineStatus status={status}/></h4>
+    <h4>{name} <TimelineStatus status={status||row[4]}/></h4>
     {travelers.length>0&&<p className="restaurant-guests">{travelers.join('、')}</p>}
     <p className="dinner-type">{[type,area||address].filter(Boolean).join(' · ')}</p>
     <dl className="restaurant-ratings">
-     {(tabelogRating||tabelog?.startsWith('https://'))&&<div><dt>{tabelog?.startsWith('https://')?<ExternalLink href={tabelog}>食べログ</ExternalLink>:'食べログ'}</dt>{tabelogRating&&<dd>{tabelogRating}</dd>}</div>}
-     {googleRating&&<div><dt><ExternalLink href={mapHref}>Google Maps</ExternalLink></dt><dd>{googleRating}</dd></div>}
+     {<div><dt>{tabelog?.startsWith('https://')?<ExternalLink href={tabelog}>食べログ</ExternalLink> :<ExternalLink href={`https://tabelog.com/rstLst/?sk=${encodeURIComponent(ja||name)}`}>食べログ</ExternalLink>}</dt><dd>{tabelogRating||'評分待核對'}</dd></div>}
+     {<div><dt><ExternalLink href={mapHref}>Google Maps</ExternalLink></dt><dd>{googleRating||"評分待核對"}</dd></div>}
      {(price||(Number.isInteger(stars)&&stars>0&&stars<=5))&&<div><dt>價位</dt><dd>{Number.isInteger(stars)&&stars>0&&stars<=5&&<span className="price-stars" aria-label={`價位等級 ${stars} / 5`}>{'★'.repeat(stars)+'☆'.repeat(5-stars)}</span>}{price&&<span>{price}{/食事券|／份/.test(price)?'':'／人'}</span>}</dd></div>}
     </dl>
     {meta['百名店及得獎紀錄']&&<p className="dinner-type">{meta['百名店及得獎紀錄']}</p>}
@@ -54,3 +54,4 @@ export default function RestaurantCard({row,id,travelers=[],status,bookingNote,l
   </TimelineDetail>
  </article>;
 }
+
