@@ -169,6 +169,7 @@ export default function App(){
  const [tab,setTab]=useState(()=>anchor==='driving'?'driving':anchor.startsWith('stay-')?'hotels':initialDay>=0?'daily':'summary');
  const [day,setDay]=useState(()=>Math.max(0,initialDay));
  const [travelInfo,setTravelInfo]=useState('prep');
+ const [dayNineRoute,setDayNineRoute]=useState('tokyo');
  const [traveler,setTraveler]=useSavedChoice('tohoku-traveler',travelerChoices);
  const readingPositions=useRef(new Map());
  const pendingScroll=useRef(null);
@@ -280,7 +281,7 @@ export default function App(){
  const activeRoute=traveler==='all'?route:traveler==='P001'?'mine':'friends';
  const visibleRoute=dailyEvents.filter(row=>isVisibleEvent(row)&&(row[6]?.lane===activeRoute||row[6]?.lane==='aomori'||(traveler!=='all'&&row[6]?.guests?.includes(traveler)))).sort((a,b)=>a[6].order-b[6].order);
  const overviewDay=overview.find(row=>row[1]===d.date);
- const dayStory=overviewDay?.[6];
+ 
  const officialTitle=overviewDay?.[2]||`Day ${number(day)}`;
  const overviewBanner=overviewDay?.[5];
  const banner=overviewBanner?(dayBanners.find(([path])=>path===overviewBanner)??[overviewBanner,officialTitle]):data?.[14]?null:dayBanners[day];
@@ -292,7 +293,7 @@ export default function App(){
    return meta.kind==='住宿'||/前往入住|在飯店下車/.test(row[3])?stayById.get(meta.stayId):undefined;
  };
  const visibleStays=stays(d.date).filter(row=>traveler==='all'||row[21]?.includes(roster.get(traveler)));
- const topStays=visibleStays.filter(stay=>!visibleEvents.some(row=>stayForEvent(row)===stay));
+ const topStays=visibleStays;
  const aomoriDesserts=rows(5).filter(isAppleCandidate);
  const appleCandidates=aomoriDesserts.filter(row=>row[5]==='2026-12-24');
  const meals=rows(5).filter(r=>!isCancelled(r[4])&&!isAppleCandidate(r)&&!isDinnerCandidate(r)&&!isLunchCandidate(r)&&[d.date,dateText(d.date),dateText(d.date).replace(/^0/,'')].includes(r[5]));
@@ -319,7 +320,7 @@ export default function App(){
  function mealOptionsForEvent(row){
    const kind=mealKind(row);
    if(!kind||visibleEvents.find(item=>item[6]?.meal&&mealKind(item)===kind)!==row)return [];
-   return extraMeals.filter(item=>item[6]===kind&&(day<8||item[15]!==row[6]?.foodId));
+   return extraMeals.filter(item=>item[6]===kind&&(day<8||item[15]!==row[6]?.foodId)).sort((a,b)=>Number(b[4]==='已訂位')-Number(a[4]==='已訂位'));
  }
  const placedMealIds=new Set(visibleEvents.flatMap(row=>[
    row[6]?.foodId,...mealOptionsForEvent(row).map(food=>food[15]),
@@ -331,7 +332,7 @@ export default function App(){
    const rest=data?.routeRestStops;
    const restRoute=rest?.routes[meta.transportId]??rest?.routes[id];
    const linked=(meta.spotIds??[]).map(key=>spotById.get(key)).filter(spot=>spot&&!isCancelled(spot[3]));
-   const fallback=linked.length?null:rows(4).find(spot=>row[3]?.includes(spot[0]));
+   const fallback=linked.length||meta.driving||meta.kind!=='景點'?null:rows(4).find(spot=>row[3]?.includes(spot[0]));
    const hasDesserts=id==='I006'||id==='I008'||id==='I058';
    const hasDinner=id==='I009'||(id==='I007'&&traveler==='all');
    const kind=mealKind(row);
@@ -343,23 +344,23 @@ export default function App(){
    const localShops=day===6?shops.filter(row=>row[4]['商店類別']==='地方特色商店'):[];
    const mainShops=shops.filter(row=>!localShops.includes(row));
    return <>
-    {restRoute&&<RouteRestStops eventId={id} route={restRoute} stops={rest.stops} pass={rest.pass}/>}
+    {restRoute&&<RouteRestStops eventId={id} route={restRoute} stops={rest.stops} compact/>}
     {(linked.length?linked:fallback?[fallback]:[]).map(spot=><AttractionDetail key={spot[4]?.id??spot[0]} spot={spot} day={dayId} showStatus={day===6||(day===7&&spot[3]==='選配')} eventSuffix={id==='I085'?id:undefined} festivalLinks={meta.kind==='節慶活動'?culture:undefined}/>)}
     {hasDesserts&&<FoodGuide foods={id==='I058'?cityDesserts:appleCandidates} apple shared={id==='I058'}/>}
     {hasDesserts&&<SharedShopping spot={sharedMarket} desserts={marketDesserts} shopping={rows(11).filter(row=>!row[4]?.id)} culture={rows(12).filter(row=>row[3]==='LC022')} id={`${dayId}-shopping`}/>}
     {hasDinner&&<DinnerGuide foods={dinnerFoods}/>}
     {(id==='I067'||id==='I014')&&<AomoriLunchGuide foods={aomoriLunch} plan={plan}/>}
     {id==='I017'&&<LunchGuide foods={lunchCandidates}/>}
-    {linkedFood&&id!=='I067'&&<ItineraryDining id={day===3?"day-04-lunch":`${dayId}-meal-${id}`} title={`${linkedFood[0]}・用餐資訊`} options={[{row:linkedFood}]}/>}
+    {linkedFood&&id!=='I067'&&<ItineraryDining id={day===3?"day-04-lunch":`${dayId}-meal-${id}`} title={`${linkedFood[0]}・用餐資訊`} options={[{row:linkedFood,status:linkedFood[4]}]}/>}
     {(id==='I022'||id==='I027')&&<ItineraryDining id={`${dayId}-dinner`} title="奧入瀨溪流酒店晚餐" options={groupDinners}/>}
-    {culture.length>0&&meta.kind!=='節慶活動'&&<RegionalCulture id={`${dayId}-culture-${id}`} items={culture}/>}
-    {generic.length>0&&<FoodGuide id={`${dayId}-food-${id}`} foods={generic} title={id==='I053'?'同學聚餐候選':`${kind}選擇`}/>}
+    
+    {generic.length>0&&<FoodGuide id={`${dayId}-food-${id}`} foods={generic} title={id==='I053'?'其他燒肉備選':id==='I030'?'盛岡燒肉與冷麵':id==='I052'?'淺草早午餐候選':`${kind}選擇`}/>}
     {mainShops.length>0&&<ShoppingGuide id={`${dayId}-shopping-${id}`} shops={mainShops}/>}
-    {localShops.map(([goods,location,,note,info])=><TimelineDetail key={info.id} id={`${dayId}-local-${info.id}`} title={location} summary={info['年末營業']}>
+    {localShops.filter(row=>!/(休業|休息)/.test(row[4]['年末營業']||'')).map(([goods,location,,note,info])=><TimelineDetail key={info.id} id={`${dayId}-local-${info.id}`} title={location} summary={info['年末營業']}>
      <p>{goods}。{note}</p>
      <ExternalLink href={info['官方連結']}>店家休業公告</ExternalLink>
     </TimelineDetail>)}
-    {stay&&<TimelineStay stay={stay} eventId={id}/>}
+    
     <TimelineTransport eventId={id} transport={transportById.get(meta.transportId)} options={rows(10).filter(option=>option[0]===meta.transfer)} transfer={meta.transfer} formatDuration={formatDuration}/>
    </>;
  }
@@ -397,14 +398,29 @@ export default function App(){
        </div>}
        {meeting&&<p className="event-note">集合 · {meeting}</p>}
        {publicNote&&publicNote.replace(/[。；]$/,'')!==reason&&<p className="event-note">{publicNote}</p>}
-       {navigation&&<p className="event-note"><strong><ExternalLink href={navigation.url}>{navigation.label}</ExternalLink></strong></p>}
+       {id==='I055'&&<button className="more-transport" onClick={()=>{setTravelInfo('tax');navigate('info');}}>日本購物與退稅指南</button>}{navigation&&<p className="event-note"><strong><ExternalLink href={navigation.url}>{navigation.label}</ExternalLink></strong></p>}
        {relatedEvent&&<p className="event-note"><a href={relatedEvent.url}>{relatedEvent.label}</a></p>}
       </div>
       <div className="event-extras">{renderEventExtras(r)}</div>
      </li>;
    })}</ol>;
  }
- const dateNavigation=tab==='daily'&&<DateNavigation days={days} day={day} selectDay={selectDay} roster={roster} traveler={traveler} chooseTraveler={chooseTraveler}/>;
+ const cultureFallback=[
+ ['青森蘋果','青森是日本重要的蘋果產地，市區甜點店可品嚐不同品種的蘋果派。'],
+ ['青森・三澤','青森的睡魔祭以大型燈籠聞名；三澤則以航空與多元文化特色聞名。'],
+ ['八戶港灣','八戶是漁港城市，蕪嶋神社以海鳥及港灣景色聞名。'],
+ ['十和田藝術','十和田市現代美術館讓藝術融入街道與城市空間。'],
+ ['奧入瀨溪流','奧入瀨是十和田湖流出的溪流，冬季有冰瀑與雪景。'],
+ ['盛岡冷麵與南部鐵器','盛岡冷麵與南部鐵器是盛岡代表性的飲食及工藝。'],
+ ['日本最深的湖泊','田澤湖最深423.4公尺，是日本最深的湖泊。'],
+ ['銀山溫泉','銀礦帶動昔日聚落發展，木造旅館與瓦斯燈延續大正浪漫風貌。'],
+ ['仙台地方風味','炭烤牛舌、毛豆甜點與笹かまぼこ是仙台代表性名物。'],
+ ['東京下町與丸之內','淺草保留江戶下町風貌；丸之內是東京車站旁的商業與建築街區。'],
+ ['返程實用知識','新版退稅制度需在托運前完成海關確認。']
+ ];
+ const cultureIds=[['LC022','LC046'],['LC022'],[],[],[],['LC010','LC028','LC029'],['LC040','LC041','LC042'],['LC045','LC043','LC044'],[],[],[]][day];
+ const todaysCulture=rows(12).filter(r=>cultureIds.includes(r[3]));
+ const dateNavigation=tab==='daily' &&<DateNavigation days={days} day={day} selectDay={selectDay} roster={roster} traveler={traveler} chooseTraveler={chooseTraveler}/>;
  return <TripPhotoProvider index={images}><TimelineDetailMemory scope={`${tab}:${day}:${day===1?plan:day===0?activeRoute:''}`}>
  <div className={`journal${dateNavigation?' has-date-navigation':''}`}>
  {tab==='summary'?<OverviewHeader/>:<header className="masthead"><button onClick={()=>navigate('summary')}>{tripName}</button></header>}
@@ -419,14 +435,14 @@ export default function App(){
       <h1 className={banner[2]===officialTitle?"sr-only":"day-official-title"}>{officialTitle}</h1>
     </>:<h1>{officialTitle}</h1>}
     <p className="day-region">{d.city}</p>
+    <section className="today-stay"><strong>今晚住宿</strong>{topStays.length?topStays.map(stay=><TimelineStay key={stayAnchor(stay)} eventId={stayAnchor(stay)} stay={stay}/>):<p>{day===10?'返台・無住宿':'依旅伴安排'}</p>}</section>
     <WeatherPanel key={d.date} locations={d.locations} date={d.date}/>
    </section>
-   {dayStory&&<section className="appendix" aria-label="今日行程介紹">
-    {dayStory.introduction.split('\n').filter(Boolean).map(paragraph=><p key={paragraph}>{paragraph}</p>)}
-    <TimelineDetail id={`${dayId}-highlights`} title="今日 Highlights">
-     <ul>{dayStory.highlights.map(item=><li key={item}>{item}</li>)}</ul>
-    </TimelineDetail>
-   </section>}
+   <TimelineDetail id={`${dayId}-local-culture`} className="culture-detail" title="今日地方小知識" summary={cultureFallback[day][1]}>
+    <strong>{cultureFallback[day][0]}</strong>
+    {todaysCulture.map(([name,detail,url,id,background])=><section key={id}><h4>{name}</h4>{background&&<p>{background}</p>}<p>{detail}</p>{url&&<ExternalLink href={url}>來源資訊</ExternalLink>}</section>)}
+   </TimelineDetail>
+   {day===1&&<TimelineDetail title="八甲田山・下次旅行" summary="本次不安排，保留原研究" className="attraction-detail"><TripPhoto ownerId="A004"/><p>八甲田樹冰與纜車；本次改為市區慢遊。</p><ul>{hakkodaLinks.map(([label,url])=><li key={url}><ExternalLink href={url}>{label}</ExternalLink></li>)}</ul></TimelineDetail>}
    {planRows.some(row=>row[6]?.plan==='A')&&<details className="appendix hakkoda-check">
     <summary>今日適合上八甲田山嗎？</summary>
     <p>早餐時先查山區氣象、纜車運行和道路。就算纜車正常，遇封路、路面積雪結冰或風雪不適合自駕，優先走 Plan B。</p>
@@ -441,14 +457,16 @@ export default function App(){
      </dl>
     </details>
    </details>}
-   {topStays.length>0&&<section className="day-notes day-stays"><h2>住宿</h2>{topStays.map(stay=><TimelineStay key={stayAnchor(stay)} eventId={stayAnchor(stay)} stay={stay}/>)}</section>}
-   {day<=8&&day!==4&&<p className="resort-day-link"><a href={'/winter-driving.html#'+(day<=3?'aomori':day===5?'towada':day===6?'akita':'yamagata')}>🚗 今日道路・冬季封路示意圖</a></p>}
+
+   {day<=8&&day!==4&&<p className="resort-day-link"><button onClick={()=>navigate('driving')}>🚗 今日自駕路線及冬季封路 →</button></p>}
    <h2>行程時間軸</h2>
    {day===7&&<p className="resort-day-link">時間為建議安排，日本當地時間。午餐與館方晚餐時段依當天供應及通知調整。</p>}
    {day>=8&&<p className="resort-day-link">時間為日本當地時間。建議時段、候選店家及公開班表供規劃使用。</p>}
    {day===4&&<p className="resort-day-link"><ExternalLink href="https://hoshinoresorts.com/zh_tw/hotels/oirasekeiryu/activities/">奧入瀨溪流酒店官方活動總覽</ExternalLink></p>}
    {winterNote&&<p className="daily-winter-note"><strong>冬季天候備案</strong> · {winterNote}</p>}
-   {splitDay?<>
+   {day===8?<><h3>全員共同行程</h3>{renderTimeline(visibleEvents.filter(r=>!r[6]?.guests?.length))}
+    <RouteSwitch choices={[[ 'tokyo','YH、Melissa｜東京'],['nagoya','CM、YJ｜名古屋']]} value={traveler==='P003'||traveler==='P004'?'nagoya':traveler==='P001'||traveler==='P002'?'tokyo':dayNineRoute} onChoose={setDayNineRoute} label="分組交通" controls="day-nine-route"/>
+    <section id="day-nine-route">{renderTimeline(visibleEvents.filter(r=>r[6]?.guests?.some(g=>(traveler==='P003'||traveler==='P004'||(traveler==='all'&&dayNineRoute==='nagoya')?['P003','P004']:['P001','P002']).includes(g))))}</section></>:splitDay?<>
     {traveler==='all'&&<RouteSwitch choices={dayOneRoutes} value={activeRoute} onChoose={chooseRoute} label="選擇 Day 1 路線" controls="day-one-route"/>}
     <section key={activeRoute} className="timeline-lane" id="day-one-route" aria-label={dayOneRoutes.find(([key])=>key===activeRoute)[1]}>
      {renderTimeline(visibleRoute)}
@@ -470,7 +488,7 @@ export default function App(){
    </TimelineDetail>)}
    <FoodGuide foods={unplacedMeals} id={`${dayId}-food-options`} title="其他餐食候選"/>
  </>}
- {tab==='driving'&&<DrivingGuide rest={data?.routeRestStops} itinerary={rows(1)} empty={empty}/>}
+ {tab==='driving'&&<DrivingGuide initialDate={d.date} rest={data?.routeRestStops} itinerary={rows(1)} empty={empty}/>}
  {tab==='hotels'&&<>
   <div className="hotel-travelers"><TravelerPicker roster={roster} traveler={traveler} chooseTraveler={chooseTraveler}/></div>
   <StayGuide stays={rows(3)} travelers={[]} empty={empty} guest={roster.get(traveler)??''} chooseGuest={()=>chooseTraveler('all')}/>
@@ -478,17 +496,14 @@ export default function App(){
  {tab==='info'&&<section className="travel-info">
    <h1>旅遊資訊</h1>
    <div className="travel-info-switch" role="group" aria-label="旅遊資訊分類">
-    {[['prep','行前準備'],['shared','旅伴共同確認'],['culture','地方文化']].map(([key,label])=><button
+    {[['prep','行前準備'],['shared','旅伴共同確認'],['tax','日本購物與退稅']].map(([key,label])=><button
      key={key} type="button" aria-pressed={travelInfo===key} aria-controls="travel-info-panel" onClick={()=>setTravelInfo(key)}
     >{label}</button>)}
    </div>
    <div id="travel-info-panel">
     {travelInfo==='prep'&&<PrepChecklist items={rows(7)} empty={empty}/>}
     {travelInfo==='shared'&&<SharedPrep items={rows(7)} empty={empty}/>}
-    {travelInfo==='culture'&&<section className="appendix" aria-labelledby="travel-culture-title">
-     <h2 id="travel-culture-title">地方文化</h2>
-     {rows(12).length?<ul>{rows(12).map(([name,detail,url,id,background])=><li className="culture-entry" key={id}><TripPhoto ownerId={id}/><div><strong>{name}</strong>{background&&<p>{background}</p>}<p>{detail}</p>{url&&<ExternalLink href={url}>來源資訊</ExternalLink>}</div></li>)}</ul>:<p>{empty}</p>}
-    </section>}
+    {travelInfo==='tax'&&<section className="appendix tax-guide"><h2>日本購物與退稅指南</h2><p>2026 年 11 月 1 日起改採離境確認後退款制度。</p><ol><li>購物時出示護照，依合資格免稅店流程支付含稅價格。</li><li>離境時準備護照及所有免稅商品，於成田出境大廳使用 Visit Japan Web 或退稅機台完成海關確認。</li><li>按海關指示出示商品，務必在航空公司托運行李之前完成。</li><li>完成確認後再報到、托運及安檢；退稅款依商家或服務商方式返還。</li></ol><p><ExternalLink href="https://www.narita-airport.jp/en/service/exchange/taxrefund/">成田機場官方退稅流程</ExternalLink></p></section>}
    </div>
    <button className="more-transport" type="button" onClick={()=>navigate('transport')}>查看交通指南</button>
  </section>}
@@ -496,3 +511,4 @@ export default function App(){
  </main>
  </div></TimelineDetailMemory></TripPhotoProvider>;
 }
+
