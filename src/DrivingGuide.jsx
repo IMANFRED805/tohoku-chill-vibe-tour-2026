@@ -103,13 +103,13 @@ function Segment({item,stops}){
  <StopTable markers={other} stops={stops}/>
  </section>;
 }
-export default function DrivingGuide({rest,itinerary,empty}){
+export default function DrivingGuide({rest,itinerary,empty,initialDate}){
  const days=useMemo(()=>rest?makeDays(itinerary,rest.routes):[],[rest,itinerary]);
- const [selected,setSelected]=useState('2026-12-29');
+ const [selected,setSelected]=useState(initialDate||'2026-12-29');
  const current=days.find(d=>d.date===selected)||days[0];
  return <section className="drive-guide" id="driving" tabIndex={-1}>
  <header className="drive-intro"><p className="drive-kicker">冬季東北・自駕指南</p><h1>雪國自駕路線</h1><p>沿途方向、重要休息站與冬季封路，一起看。</p></header>
- <p className="drive-preview">試做版｜最新路線仍待確認，正式行程未變動。</p>
+ <p className="drive-preview">候選路線依即時天氣及道路公告決定。</p>
  {current?<><div className="drive-date-tabs" role="group" aria-label="選擇自駕日期">{days.map(d=><button key={d.date} type="button" aria-pressed={d.date===current.date} onClick={()=>setSelected(d.date)}>{shortDate(d.date)}</button>)}</div>
  <div className="drive-day-title"><h2>{shortDate(current.date)} 行車路線</h2><span>{current.segments.length} 段</span></div>
  <Legend/>
@@ -126,3 +126,4 @@ export default function DrivingGuide({rest,itinerary,empty}){
  </ul>{rest?.pass&&<details><summary>高速公路 Pass</summary><p>{rest.pass.message}</p><ExternalLink href={rest.pass.url}>官方方案</ExternalLink></details>}</section>
  </section>;
 }
+
