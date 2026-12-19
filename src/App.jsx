@@ -10,6 +10,7 @@ import {TimelineStay,TimelineTransport} from './TimelineTravel.jsx';
 import TimelineDetail,{TimelineDetailMemory} from './TimelineDetail.jsx';
 import TripNavigation,{DateNavigation,TravelerPicker} from './TripNavigation.jsx';
 import PrepChecklist,{SharedPrep} from './PrepChecklist.jsx';
+import UniqloGuide from './UniqloGuide.jsx';
 import TransportGuide from './TransportGuide.jsx';
 import TimelineStatus,{isCancelled} from './TimelineStatus.jsx';
 import TripPhoto,{TripPhotoProvider} from './TripPhoto.jsx';
@@ -169,9 +170,9 @@ function WeatherPanel({locations,date}){
 export default function App(){
  const [anchor,setAnchor]=useState(()=>window.location.hash.slice(1));
  const [initialDay]=useState(()=>anchorDay(anchor)>=0?anchorDay(anchor):preferredDay(todayInJapan()));
- const [tab,setTab]=useState(()=>anchor==='driving'?'driving':anchor==='hotels'||anchor.startsWith('stay-')?'hotels':anchor==='more'?'info':anchor==='transport'?'transport':anchor==='home'?'summary':initialDay>=0?'daily':'summary');
+ const [tab,setTab]=useState(()=>anchor==='driving'?'driving':anchor==='hotels'||anchor.startsWith('stay-')?'hotels':(anchor==='more'||anchor==='more-uniqlo')?'info':anchor==='transport'?'transport':anchor==='home'?'summary':initialDay>=0?'daily':'summary');
  const [day,setDay]=useState(()=>Math.max(0,initialDay));
- const [travelInfo,setTravelInfo]=useState('prep');
+ const [travelInfo,setTravelInfo]=useState(()=>anchor==='more-uniqlo'?'uniqlo':'prep');
  const [dayNineRoute,setDayNineRoute]=useState('tokyo');
  const [traveler,setTraveler]=useSavedChoice('tohoku-traveler',travelerChoices);
  const readingPositions=useRef(new Map());
@@ -190,6 +191,7 @@ export default function App(){
      if(target==='driving'){setTab('driving');}
      if(target==='hotels'||target.startsWith('stay-')){setTab('hotels');}
      if(target==='more'){setTab('info');}
+     if(target==='more-uniqlo'){setTab('info');setTravelInfo('uniqlo');}
      if(target==='transport'){setTab('transport');}
      if(target==='home'){setTab('summary');}
      if(!target){
@@ -494,11 +496,12 @@ export default function App(){
  {tab==='info'&&<section className="travel-info">
    <h1>旅遊資訊</h1>
    <div className="travel-info-switch" role="group" aria-label="旅遊資訊分類">
-    {[['prep','行前準備'],['shared','旅伴共同確認'],['tax','日本購物與退稅']].map(([key,label])=><button
-     key={key} type="button" aria-pressed={travelInfo===key} aria-controls="travel-info-panel" onClick={()=>setTravelInfo(key)}
+    {[['prep','行前準備'],['shared','旅伴共同確認'],['tax','日本購物與退稅'],['uniqlo','沿途 UNIQLO']].map(([key,label])=><button
+     key={key} type="button" aria-pressed={travelInfo===key} aria-controls="travel-info-panel" onClick={()=>{setTravelInfo(key);window.history.replaceState(null,'',window.location.pathname+window.location.search+(key==='uniqlo'?'#more-uniqlo':'#more'));}}
     >{label}</button>)}
    </div>
    <div id="travel-info-panel">
+    {travelInfo==='uniqlo'&&<UniqloGuide guide={data?.uniqloGuide}/> }
     {travelInfo==='prep'&&<PrepChecklist items={rows(7)} empty={empty}/>}
     {travelInfo==='shared'&&<SharedPrep items={rows(7)} empty={empty}/>}
     {travelInfo==='tax'&&<section className="appendix tax-guide"><h2>日本購物與退稅指南</h2><p>2026 年 11 月 1 日起改採離境確認後退款制度。</p><ol><li>購物時出示護照，依合資格免稅店流程支付含稅價格。</li><li>離境時準備護照及所有免稅商品，於成田出境大廳使用 Visit Japan Web 或退稅機台完成海關確認。</li><li>按海關指示出示商品，務必在航空公司托運行李之前完成。</li><li>完成確認後再報到、托運及安檢；退稅款依商家或服務商方式返還。</li></ol><p><ExternalLink href="https://www.narita-airport.jp/en/service/exchange/taxrefund/">成田機場官方退稅流程</ExternalLink></p></section>}

@@ -5339,6 +5339,14 @@
       "共用參考",
       "P044",
       "共用聯絡表可離線備份。車內清點分工及飯店確認文件留在各自手機。"
+    ],
+    [
+      "手機吸盤",
+      "通訊",
+      "待辦",
+      "個人勾選",
+      "P045",
+      "旅行拍照、錄影用。"
     ]
   ],
   "8": [
@@ -8162,5 +8170,124 @@
         ]
       ]
     }
-  ]
+  ],
+  "uniqloGuide": {
+    "checked": "2026/12/20",
+    "official": "https://www.uniqlo.com/jp/ja/special-feature/nenmatsu-nenshi",
+    "locator": "https://map.uniqlo.com/jp/ja/",
+    "stores": [
+      {
+        "day": "D02",
+        "date": "12/25",
+        "short": "青森浜田",
+        "name": "ユニクロ ドリームタウン青森浜田店",
+        "address": "青森県青森市浜田3-1-1",
+        "parking": "商場一樓・共用停車 515 格",
+        "hours": "10:00–21:00",
+        "note": "青森市區出發前備案，商場共用停車場；不必進百貨。",
+        "rank": "backup",
+        "x": 118,
+        "y": 48,
+        "tx": 23,
+        "ty": 74,
+        "map": "https://www.google.com/maps/search/?api=1&query=%E3%83%A6%E3%83%8B%E3%82%AF%E3%83%AD%20%E3%83%89%E3%83%AA%E3%83%BC%E3%83%A0%E3%82%BF%E3%82%A6%E3%83%B3%E9%9D%92%E6%A3%AE%E6%B5%9C%E7%94%B0%E5%BA%97%20%E9%9D%92%E6%A3%AE%E7%9C%8C%E9%9D%92%E6%A3%AE%E5%B8%82%E6%B5%9C%E7%94%B03-1-1"
+      },
+      {
+        "day": "D03",
+        "date": "12/26",
+        "short": "八戶沼館",
+        "name": "ユニクロ シンフォニープラザ八戸沼館店",
+        "address": "青森県八戸市沼館4丁目4-8",
+        "parking": "商場一樓・共用停車",
+        "hours": "10:00–20:00",
+        "note": "八戶半日往返青森屋時可選；不是必停。",
+        "rank": "backup",
+        "x": 278,
+        "y": 140,
+        "tx": 286,
+        "ty": 144,
+        "map": "https://www.google.com/maps/search/?api=1&query=%E3%83%A6%E3%83%8B%E3%82%AF%E3%83%AD%20%E3%82%B7%E3%83%B3%E3%83%95%E3%82%A9%E3%83%8B%E3%83%BC%E3%83%97%E3%83%A9%E3%82%B6%E5%85%AB%E6%88%B8%E6%B2%BC%E9%A4%A8%E5%BA%97%20%E9%9D%92%E6%A3%AE%E7%9C%8C%E5%85%AB%E6%88%B8%E5%B8%82%E6%B2%BC%E9%A4%A84%E4%B8%81%E7%9B%AE4-8"
+      },
+      {
+        "day": "D04",
+        "date": "12/27",
+        "short": "十和田",
+        "name": "ユニクロ 十和田店",
+        "address": "青森県十和田市大字相坂字小林22",
+        "parking": "路面商業區・有停車",
+        "hours": "週日 10:00–19:00",
+        "note": "看完美術館後，往奧入瀨前可考慮小繞路。",
+        "rank": "priority",
+        "x": 215,
+        "y": 185,
+        "tx": 229,
+        "ty": 190,
+        "map": "https://www.google.com/maps/search/?api=1&query=%E3%83%A6%E3%83%8B%E3%82%AF%E3%83%AD%20%E5%8D%81%E5%92%8C%E7%94%B0%E5%BA%97%20%E9%9D%92%E6%A3%AE%E7%9C%8C%E5%8D%81%E5%92%8C%E7%94%B0%E5%B8%82%E5%A4%A7%E5%AD%97%E7%9B%B8%E5%9D%82%E5%AD%97%E5%B0%8F%E6%9E%9722"
+      },
+      {
+        "day": "D06",
+        "date": "12/29",
+        "short": "盛岡IC",
+        "name": "ユニクロ 盛岡インター店",
+        "address": "岩手県盛岡市",
+        "parking": "路面店・有停車",
+        "hours": "10:00–20:00",
+        "note": "吃完冷麵往田澤湖方向時較合適；入口禁止右轉。",
+        "rank": "priority",
+        "x": 230,
+        "y": 325,
+        "tx": 244,
+        "ty": 330,
+        "map": "https://www.google.com/maps/search/?api=1&query=%E3%83%A6%E3%83%8B%E3%82%AF%E3%83%AD%20%E7%9B%9B%E5%B2%A1%E3%82%A4%E3%83%B3%E3%82%BF%E3%83%BC%E5%BA%97%20%E5%B2%A9%E6%89%8B%E7%9C%8C%E7%9B%9B%E5%B2%A1%E5%B8%82"
+      },
+      {
+        "day": "D07",
+        "date": "12/30",
+        "short": "橫手",
+        "name": "ユニクロ フレスポ横手店",
+        "address": "秋田県横手市安田字向田185",
+        "parking": "路面型購物區・共用停車",
+        "hours": "10:00–20:00",
+        "note": "田澤湖往湯澤途中，優先選橫手；12/30 新一輪優惠及贈品。",
+        "rank": "priority",
+        "x": 100,
+        "y": 442,
+        "tx": 114,
+        "ty": 447,
+        "map": "https://www.google.com/maps/search/?api=1&query=%E3%83%A6%E3%83%8B%E3%82%AF%E3%83%AD%20%E3%83%95%E3%83%AC%E3%82%B9%E3%83%9D%E6%A8%AA%E6%89%8B%E5%BA%97%20%E7%A7%8B%E7%94%B0%E7%9C%8C%E6%A8%AA%E6%89%8B%E5%B8%82%E5%AE%89%E7%94%B0%E5%AD%97%E5%90%91%E7%94%B0185"
+      },
+      {
+        "day": "D08",
+        "date": "12/31",
+        "short": "新庄",
+        "name": "ユニクロ 新庄店",
+        "address": "山形県新庄市五日町字清水川1286-3",
+        "parking": "路面型購物區・共用停車",
+        "hours": "11:00–19:00（平日通常）",
+        "note": "湯澤往銀山溫泉途中可選；需確認跨年縮短營業時間，不能耽誤入住。",
+        "rank": "priority",
+        "x": 98,
+        "y": 550,
+        "tx": 112,
+        "ty": 555,
+        "map": "https://www.google.com/maps/search/?api=1&query=%E3%83%A6%E3%83%8B%E3%82%AF%E3%83%AD%20%E6%96%B0%E5%BA%84%E5%BA%97%20%E5%B1%B1%E5%BD%A2%E7%9C%8C%E6%96%B0%E5%BA%84%E5%B8%82%E4%BA%94%E6%97%A5%E7%94%BA%E5%AD%97%E6%B8%85%E6%B0%B4%E5%B7%9D1286-3"
+      },
+      {
+        "day": "D09–10",
+        "date": "1/1–2",
+        "short": "東京押上",
+        "name": "ユニクロ 東京ソラマチ店",
+        "address": "東京都墨田区押上1丁目1-2 東京ソラマチ3F",
+        "parking": "商場・步行補貨",
+        "hours": "10:00–21:00",
+        "note": "入住押上後步行即可，無須開車。商場官方年始安排為 10:00–21:00。",
+        "rank": "backup",
+        "x": 245,
+        "y": 720,
+        "tx": 258,
+        "ty": 725,
+        "map": "https://www.google.com/maps/search/?api=1&query=%E3%83%A6%E3%83%8B%E3%82%AF%E3%83%AD%20%E6%9D%B1%E4%BA%AC%E3%82%BD%E3%83%A9%E3%83%9E%E3%83%81%E5%BA%97%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%A2%A8%E7%94%B0%E5%8C%BA%E6%8A%BC%E4%B8%8A1%E4%B8%81%E7%9B%AE1-2%20%E6%9D%B1%E4%BA%AC%E3%82%BD%E3%83%A9%E3%83%9E%E3%83%813F"
+      }
+    ]
+  }
 }
