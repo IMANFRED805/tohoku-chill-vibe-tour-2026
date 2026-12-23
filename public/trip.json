@@ -8483,7 +8483,7 @@
       },
       {
         "label": "東京晚餐待選",
-        "text": "備長鰻魚飯優先，元旦不接受預約，先吃再逛 Solamachi。"
+        "text": "備長鰻魚飯優先（元旦不接受預約）；Solamachi BT21 快閃、寶可夢、史努比，自由購物視打烊時間，逛不完隔天再去。"
       },
       {
         "label": "UNIQLO｜1/1 新年祭首輪",
@@ -8492,6 +8492,11 @@
       }
     ],
     "D10": [
+      {
+        "label": "順路日雜",
+        "text": "淺草 ROX 2F 有 3COINS+plus，普通營業 10:30–21:00；新年個店異動待確認。",
+        "link": "https://rox.co.jp/shop/detail.html?shop_id=1303"
+      },
       {
         "label": "早午餐待選",
         "text": "淺草拉麵／蕎麥麵看現場營業及排隊，之後自由採買。"
@@ -8520,44 +8525,77 @@
   },
   "solamachiGuide": {
     "checked": "2026-12-23",
-    "official": "https://www.tokyo-solamachi.jp/pdf/floorguide/floorguide_ja.pdf",
+    "official": "https://www.tokyo-solamachi.jp/floorguide/solamachi_cn_261026.pdf",
     "holiday": "https://www.tokyo-solamachi.jp/news/2026_nenmatsunenshi/",
     "hotel": "https://richmondhotel.jp/tokyo-oshiage/access/",
-    "route": "押上飯店 → 押上站 B3 出入口／東側商場 → 6F 備長鰻魚 → 4F 寶可夢與伴手禮 → 3F UNIQLO → 2F 甜點及食品；依排隊與打烊時間自由調整。",
+    "route": "押上飯店 → 押上站 B3／東區 → 2F BT21・吉卜力 → 3F UNIQLO・吉伊卡哇 → 4F 寶可夢・Sanrio → 6F 備長鰻魚飯；若排隊或商店接近打烊，優先用餐／改隔天再逛。想逛史努比，走到3F西區。",
     "rows": [
       {
         "floor": "6F",
         "west": "—",
-        "east": "★ 備長鰻魚飯・11番地｜餐廳區",
-        "highlight": true
+        "east": "★ 備長鰻魚飯・11番地｜餐廳區"
+      },
+      {
+        "floor": "5F",
+        "west": "SKYTREE SHOP・5番地",
+        "east": "—"
       },
       {
         "floor": "4F",
         "west": "電視角色商品・晴空塔入口",
-        "east": "★ 寶可夢中心・11番地｜日本名產、雜貨（9–12番地）",
-        "highlight": true
+        "east": "★ 寶可夢中心・11｜JUMP SHOP・11；Sanrio・10；STRICT-G 鋼彈・10；DAISO・12"
       },
       {
         "floor": "3F",
-        "west": "美食廣場・角色雜貨",
-        "east": "★ UNIQLO・8番地｜ちいかわらんど・12番地；Loft・11番地",
-        "highlight": true
+        "west": "★ SNOOPY TOWN・3；Miffy・3；Tomica・4；Disney Store・7",
+        "east": "★ UNIQLO・8；吉伊卡哇・12；Loft・11；Smith 文具・10；MARKS&WEB・10"
       },
       {
         "floor": "2F",
-        "west": "★ 食品・甜點（東京ミルクチーズ工場・6番地、熟食）",
-        "east": "服飾・美妝",
-        "highlight": true
+        "west": "★ 東京牛奶起司工房・6；212 Kitchen Store・7；中川政七商店・8",
+        "east": "★ BT21 快閃・11（12/11–1/11）；吉卜力橡子共和國・12；美妝服飾"
       },
       {
         "floor": "1F",
-        "west": "星巴克、松本清・2番地",
-        "east": "ソラマチ商店街（甜點、咖啡、空の小町・10番地）"
+        "west": "松本清・2；NATURAL KITCHEN &・2",
+        "east": "私の部屋・9（日雜）；空の小町・10；商店街"
       },
       {
         "floor": "B3F",
         "west": "—",
         "east": "★ 押上站連絡層／B3出口・飯店側"
+      }
+    ],
+    "threeCoins": "館內最新店舖清單未查到 3COINS；1/2 淺草 ROX 2F 的 3COINS+plus 可順路逛，普通營業 10:30–21:00，年末年始個店異動待確認。",
+    "threeCoinsLink": "https://rox.co.jp/shop/detail.html?shop_id=1303",
+    "popup": "https://www.tokyo-solamachi.jp/",
+    "pokemon": "https://www.tokyo-solamachi.jp/shop/detail/483/",
+    "snoopy": "https://town.snoopy.co.jp/shoplist/shop36"
+  },
+  "sendaiLimited": {
+    "checked": "2026-12-23",
+    "note": "1/1 元旦個店營業與庫存尚須現場確認；不為購物犧牲新幹線時間。",
+    "items": [
+      {
+        "name": "ずんだかすてら（毛豆卡斯提拉）",
+        "label": "仙台站限定",
+        "note": "把宮城名物毛豆餡風味做成長崎蛋糕，適合常溫伴手禮。",
+        "where": "仙台站2F南側・仙台ひとくちずんだ餅本舗",
+        "url": "https://www.livit.jregroup.ne.jp/detail/776"
+      },
+      {
+        "name": "仙台伊達サンド（伊達夾心餅乾）",
+        "label": "仙台限定・2026新品",
+        "note": "塩竃藻鹽搭配馬達加斯加香草奶油餅乾，伊達家文化主題。",
+        "where": "JR仙台站 おみやげ処せんだい等",
+        "url": "https://www.colombin.co.jp/news/new/"
+      },
+      {
+        "name": "仙台いちご日和（仙台草莓夾心）",
+        "label": "宮城限定",
+        "note": "草莓果醬與牛奶風味夾心，給不愛毛豆的人。",
+        "where": "仙台站3F新幹線改札內 おみやげ処せんだい6号",
+        "url": "https://www.livit.jregroup.ne.jp/detail/138"
       }
     ]
   }
