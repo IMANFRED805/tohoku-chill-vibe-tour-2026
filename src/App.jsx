@@ -441,14 +441,20 @@ export default function App(){
      {data.dayReminders[`D${number(day)}`].map((item,i)=><li key={i} style={{marginBottom:'0.45rem'}}><strong>{item.label}</strong> · {item.text}{item.link&&<>　<ExternalLink href={item.link}>官方資訊</ExternalLink></>}</li>)}
     </ul>
    </section>}
-   {(day===8||day===9)&&data.solamachiGuide&&<TimelineDetail id={`${dayId}-solamachi-guide`} title="晴空塔 Solamachi 逛街地圖" summary="從押上飯店出發｜鰻魚、UNIQLO、寶可夢與甜點">
+   {day===8&&data.sendaiLimited&&<TimelineDetail id={`${dayId}-sendai-limited`} title="仙台限定・伴手禮" summary="車站限定・2026新品・宮城限定">
+    <ul style={{paddingInlineStart:'1.2rem'}}>{data.sendaiLimited.items.map(item=><li key={item.name} style={{marginBottom:'0.8rem'}}><strong>{item.name}｜{item.label}</strong><br/>{item.note}<br/>{item.where}　<ExternalLink href={item.url}>官方資訊</ExternalLink></li>)}</ul>
+    <p>{data.sendaiLimited.note}</p>
+   </TimelineDetail>}
+   {(day===8||day===9)&&data.solamachiGuide&&<TimelineDetail id={`${dayId}-solamachi-guide`} title="晴空塔 Solamachi 逛街地圖" summary="BT21 快閃・寶可夢・史努比・日雜・UNIQLO">
     <p><strong>建議動線</strong> · {data.solamachiGuide.route}</p>
     <div aria-label="東京 Solamachi 樓層簡圖" style={{display:'grid',gridTemplateColumns:'minmax(2.2rem,.32fr) minmax(0,1fr) minmax(0,1.25fr)',gap:'3px',fontSize:'0.88rem',lineHeight:1.55}}>
      <strong aria-hidden="true">樓層</strong><strong>西側・塔區</strong><strong>東側・押上站</strong>
      {data.solamachiGuide.rows.map(row=><React.Fragment key={row.floor}><strong style={{background:'#e4e9df',padding:'0.45rem 0.25rem',textAlign:'center',alignContent:'center'}}>{row.floor}</strong><div style={{background:row.west.includes('★')?'#eee1cd':'#ede9df',padding:'0.45rem',overflowWrap:'anywhere'}}>{row.west}</div><div style={{background:row.east.includes('★')?'#eee1cd':'#ede9df',padding:'0.45rem',overflowWrap:'anywhere'}}>{row.east}</div></React.Fragment>)}
     </div>
     <p style={{fontSize:'0.87rem',marginTop:'0.65rem'}}>★ 優先逛｜示意圖不按比例，番地是館內區號。一般商場 10:00–21:00、餐廳 11:00–23:00，個店與元旦例外請看公告。</p>
-    <p><ExternalLink href={data.solamachiGuide.official}>官方完整樓層地圖（PDF）</ExternalLink>　<ExternalLink href={data.solamachiGuide.holiday}>年末年始營業異動</ExternalLink>　<ExternalLink href={data.solamachiGuide.hotel}>飯店位置</ExternalLink></p>
+    <p><strong>3COINS：</strong>{data.solamachiGuide.threeCoins} <ExternalLink href={data.solamachiGuide.threeCoinsLink}>淺草 ROX 門市</ExternalLink></p>
+    <p><ExternalLink href={data.solamachiGuide.popup}>BT21／期間限定活動</ExternalLink>　<ExternalLink href={data.solamachiGuide.pokemon}>寶可夢</ExternalLink>　<ExternalLink href={data.solamachiGuide.snoopy}>史努比</ExternalLink></p>
+    <p><ExternalLink href={data.solamachiGuide.official}>官方完整樓層地圖（中文 PDF）</ExternalLink>　<ExternalLink href={data.solamachiGuide.holiday}>年末年始營業異動</ExternalLink>　<ExternalLink href={data.solamachiGuide.hotel}>飯店位置</ExternalLink></p>
    </TimelineDetail>}
    {dailyCulture&&<TimelineDetail id={`${dayId}-local-culture`} className="culture-detail" title="今日地方小知識" summary={dailyCulture.summary}>
     <div className="local-culture-layout">
