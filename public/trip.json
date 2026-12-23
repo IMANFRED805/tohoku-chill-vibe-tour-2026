@@ -39,7 +39,7 @@
         "end": "",
         "lane": "mine",
         "transfer": "G005",
-        "publicNote": "出發前於京成官方 e-ticket 購票、付款並註冊臉部辨識；備份兌換 QR Code。抵達後刷臉，系統自動分配最近有空位且距發車超過2分鐘的班次，依票面搭乘；京成上野走人工窗口出站。13:22、13:42僅作轉乘參考。"
+        "publicNote": "京成 Skyliner e-ticket 購票後請備份兌換 QR Code。刷臉為選配：相機無法開啟可改 Safari 並允許相機，或用電腦註冊；仍失敗則憑兌換號碼／QR Code 到京成指定櫃台或特急券售票機換票，不需重新購票。刷臉成功者自動分配最近可乘班次，京成上野走人工窗口出站；一般換票則依票面及自動驗票機通行。13:22、13:42僅供轉乘參考。"
       }
     ],
     [
@@ -1777,11 +1777,11 @@
     ],
     [
       "2027-01-02",
-      "19:00 預計",
+      "19:00",
       "",
       "牛印（飯田橋／神樂坂）｜同學燒肉聚餐",
       "",
-      "尚未訂位",
+      "已訂位",
       {
         "order": 6,
         "meal": true,
@@ -1791,7 +1791,7 @@
           "P001",
           "P002"
         ],
-        "publicNote": "晚餐與大學同學聚餐，預計19:00；尚未訂位。其他燒肉研究保留為備選。",
+        "publicNote": "1/2（六）19:00 已訂位，3位。其他燒肉研究保留為備選。",
         "foodId": "F050"
       }
     ],
@@ -2062,10 +2062,10 @@
       {
         "id": "T002",
         "url": "https://www.keisei.co.jp/keisei/tetudou/skyliner/jp/traffic/skyliner_timetable_1213.php",
-        "note": "出發前於京成官方 e-ticket 購票、付款並註冊臉部辨識；備份兌換 QR Code。抵達後刷臉，系統自動分配最近有空位且距發車超過2分鐘的班次，依票面搭乘；京成上野走人工窗口出站。13:22、13:42僅作轉乘參考。",
+        "note": "京成 Skyliner e-ticket 購票後請備份兌換 QR Code。刷臉為選配：相機無法開啟可改 Safari 並允許相機，或用電腦註冊；仍失敗則憑兌換號碼／QR Code 到京成指定櫃台或特急券售票機換票，不需重新購票。刷臉成功者自動分配最近可乘班次，京成上野走人工窗口出站；一般換票則依票面及自動驗票機通行。13:22、13:42僅供轉乘參考。",
         "links": [
           [
-            "刷臉搭車步驟",
+            "刷臉／QR Code 換票步驟",
             "https://www.keisei.co.jp/keisei/tetudou/skyliner/e-ticket/zht/usage/"
           ],
           [
@@ -4771,13 +4771,13 @@
       "焼肉牛印 神楽坂店",
       "飯田橋・神樂坂",
       "和牛燒肉",
-      "尚未訂位",
+      "已訂位",
       "2027-01-02",
       "晚餐",
       "",
-      "使用者選定，預計19:00與大學同學聚餐。",
+      "2027/1/2 19:00 已訂位，3位。",
       "一般17:00–23:30",
-      "1/2營業與訂位待確認",
+      "1/2 19:00 訂位已確認",
       "",
       "https://ushijirushi.com/shops/",
       "東京都新宿区神楽坂3-6-3 ヒルトップビル1階",
@@ -4789,8 +4789,8 @@
         "Tabelog評論人數": "",
         "Google評價": "",
         "Google評論人數": "",
-        "亮點": "使用者選定，預計19:00與大學同學聚餐。",
-        "訂位方式": "尚未訂位",
+        "亮點": "1/2 19:00 已訂位，3位。",
+        "訂位方式": "已訂位（3位，19:00）",
         "查核日期": "2026-12-18",
         "百名店及得獎紀錄": "食べログ 焼肉 TOKYO 百名店 2026",
         "價格區間": "¥10,000–14,999（官網一般晚間參考，實際套餐待確認）"
@@ -5414,12 +5414,12 @@
       "旅行拍照、錄影用。"
     ],
     [
-      "Skyliner 購票及臉部辨識",
+      "Skyliner 電子票及兌換 QR Code",
       "通訊",
       "待辦",
       "個人勾選",
       "P046",
-      "出發前於京成官方 e-ticket 購票、付款並註冊臉部辨識；備份兌換 QR Code。抵達後刷臉，系統自動分配最近有空位且距發車超過2分鐘的班次，依票面搭乘；京成上野走人工窗口出站。13:22、13:42僅作轉乘參考。"
+      "京成 Skyliner e-ticket 購票後請備份兌換 QR Code。刷臉為選配：相機無法開啟可改 Safari 並允許相機，或用電腦註冊；仍失敗則憑兌換號碼／QR Code 到京成指定櫃台或特急券售票機換票，不需重新購票。刷臉成功者自動分配最近可乘班次，京成上野走人工窗口出站；一般換票則依票面及自動驗票機通行。13:22、13:42僅供轉乘參考。"
     ]
   ],
   "8": [
@@ -8245,7 +8245,7 @@
     }
   ],
   "uniqloGuide": {
-    "checked": "2026/12/20",
+    "checked": "2026/12/23",
     "official": "https://www.uniqlo.com/jp/ja/special-feature/nenmatsu-nenshi",
     "locator": "https://map.uniqlo.com/jp/ja/",
     "stores": [
@@ -8360,6 +8360,204 @@
         "tx": 258,
         "ty": 725,
         "map": "https://www.google.com/maps/search/?api=1&query=%E3%83%A6%E3%83%8B%E3%82%AF%E3%83%AD%20%E6%9D%B1%E4%BA%AC%E3%82%BD%E3%83%A9%E3%83%9E%E3%83%81%E5%BA%97%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%A2%A8%E7%94%B0%E5%8C%BA%E6%8A%BC%E4%B8%8A1%E4%B8%81%E7%9B%AE1-2%20%E6%9D%B1%E4%BA%AC%E3%82%BD%E3%83%A9%E3%83%9E%E3%83%813F"
+      }
+    ]
+  },
+  "dayReminders": {
+    "D01": [
+      {
+        "label": "交通｜Skyliner",
+        "text": "如刷臉相機無法開啟，改用兌換 QR Code 在京成特急售票機或櫃台換票；確認上野14:50新幹線，不必重新購票。",
+        "link": "https://www.keisei.co.jp/keisei/tetudou/skyliner/e-ticket/zht/usage/"
+      },
+      {
+        "label": "晚餐待選",
+        "text": "看完19:10煙火後擇一；若轉乘延誤，依營業時間決定。"
+      },
+      {
+        "label": "UNIQLO｜今晚20:00",
+        "text": "明天（12/25）換檔的電子傳單先行公開。",
+        "link": "https://www.uniqlo.com/jp/ja/special-feature/nenmatsu-nenshi"
+      }
+    ],
+    "D02": [
+      {
+        "label": "午餐・景點待選",
+        "text": "青森市景點與午餐當場決定；18:00 已安排青森屋晚餐。"
+      },
+      {
+        "label": "UNIQLO｜12/25 換檔",
+        "text": "青森浜田店可作備案；先看優惠，視時間順路停留。",
+        "link": "https://www.uniqlo.com/jp/ja/special-feature/nenmatsu-nenshi"
+      }
+    ],
+    "D03": [
+      {
+        "label": "午餐待選",
+        "text": "八戶鴨肉麵、其他地方美食依排隊及營業決定；留足回青森屋晚餐19:15的時間。"
+      }
+    ],
+    "D04": [
+      {
+        "label": "午餐待確認",
+        "text": "司バラ焼き大衆食堂尚未訂到，抵達前確認營業與排隊；備案依現場選擇。"
+      },
+      {
+        "label": "入住時確認",
+        "text": "Sonore 法餐已預約；兩組晚餐時段入住後確認。法餐約2.5–3小時，宜選早場。"
+      },
+      {
+        "label": "UNIQLO｜今晚20:00",
+        "text": "12/28 新傳單先行公開；十和田店今日可選停留。",
+        "link": "https://www.uniqlo.com/jp/ja/special-feature/nenmatsu-nenshi"
+      }
+    ],
+    "D05": [
+      {
+        "label": "晚餐時段待選",
+        "text": "依原安排確認兩組晚餐時段；若當晚法餐，預留2.5–3小時，若參加21:00夜間導覽宜提早用餐。"
+      },
+      {
+        "label": "午餐備案",
+        "text": "飯店內自理，備泡麵、麵包或零食，配合雪鞋活動。"
+      },
+      {
+        "label": "UNIQLO｜12/28 換檔",
+        "text": "全天奧入瀨活動，不必專程外出；先看優惠，次日盛岡路面店再買。",
+        "link": "https://www.uniqlo.com/jp/ja/special-feature/nenmatsu-nenshi"
+      }
+    ],
+    "D06": [
+      {
+        "label": "行程取捨",
+        "text": "十和田湖看路況決定是否停留；12:30大同苑已訂位，盛岡購物為選配，優先安全抵達花心亭。"
+      },
+      {
+        "label": "入住時確認",
+        "text": "請旅館確認今晚晚餐及翌日早餐時段。"
+      },
+      {
+        "label": "UNIQLO｜今晚20:00",
+        "text": "12/30 最後一輪年末祭傳單先行公開。今天可視路況在盛岡インター店補貨。",
+        "link": "https://www.uniqlo.com/jp/ja/special-feature/nenmatsu-nenshi"
+      }
+    ],
+    "D07": [
+      {
+        "label": "午餐待選",
+        "text": "依沿途營業、雪況及時間，從秋田鄉土午餐候選擇一。"
+      },
+      {
+        "label": "必買｜跨年食材",
+        "text": "今晚自炊晚餐＋隔天早餐＋12/31備用午餐，三項一起準備。"
+      },
+      {
+        "label": "民宿入住",
+        "text": "確認烘衣設備，安排洗衣、整理行李。"
+      },
+      {
+        "label": "UNIQLO｜12/30 換檔",
+        "text": "最後一輪年末祭優惠；橫手店順路可選。12/30–31 單筆税込¥10,000以上有靠墊毛毯贈品，送完為止。",
+        "link": "https://www.uniqlo.com/jp/ja/special-feature/nenmatsu-nenshi"
+      }
+    ],
+    "D08": [
+      {
+        "label": "午餐待選",
+        "text": "跨年日先確認供餐，必要時改便利商店或使用前晚備餐。"
+      },
+      {
+        "label": "入住時確認",
+        "text": "銀山莊晚餐及翌日早餐時段；詢問最早可供餐時間以配合元旦出發。"
+      },
+      {
+        "label": "UNIQLO｜年末祭最後一天",
+        "text": "新庄店可選，確認跨年縮短營業；勿為購物延誤入住。¥10,000以上贈品依庫存。",
+        "link": "https://www.uniqlo.com/jp/ja/special-feature/nenmatsu-nenshi"
+      }
+    ],
+    "D09": [
+      {
+        "label": "交通・午餐待選",
+        "text": "優先中午前後還車、寄行李；牛舌與伴手禮視營業和時間選擇。東京組14:57新幹線尚待購票，建議14:20前取行李。"
+      },
+      {
+        "label": "東京晚餐待選",
+        "text": "備長鰻魚飯優先，元旦不接受預約，先吃再逛 Solamachi。"
+      },
+      {
+        "label": "UNIQLO｜1/1 新年祭首輪",
+        "text": "換檔；元旦不少門市休業，東京押上店視商場及個店公告。1/1–3 税込¥10,000以上有風呂敷＋毛巾贈品（送完為止）。",
+        "link": "https://www.uniqlo.com/jp/ja/special-feature/nenmatsu-nenshi"
+      }
+    ],
+    "D10": [
+      {
+        "label": "早午餐待選",
+        "text": "淺草拉麵／蕎麥麵看現場營業及排隊，之後自由採買。"
+      },
+      {
+        "label": "已訂位｜19:00",
+        "text": "牛印 神楽坂店，3位；丸之內點燈依交通時間安排。"
+      },
+      {
+        "label": "UNIQLO｜今晚20:00",
+        "text": "1/3 新春優惠傳單先行公開；東京今日可把握購物時間。",
+        "link": "https://www.uniqlo.com/jp/ja/special-feature/nenmatsu-nenshi"
+      }
+    ],
+    "D11": [
+      {
+        "label": "機場優先",
+        "text": "早餐、最後採買視時間；依已確認回程航班，保留抵達機場後報到、海關確認及購物時間。"
+      },
+      {
+        "label": "UNIQLO｜1/3 新年祭換檔",
+        "text": "最後一波行程中的換檔日，不為購物影響赴成田機場。",
+        "link": "https://www.uniqlo.com/jp/ja/special-feature/nenmatsu-nenshi"
+      }
+    ]
+  },
+  "solamachiGuide": {
+    "checked": "2026-12-23",
+    "official": "https://www.tokyo-solamachi.jp/pdf/floorguide/floorguide_ja.pdf",
+    "holiday": "https://www.tokyo-solamachi.jp/news/2026_nenmatsunenshi/",
+    "hotel": "https://richmondhotel.jp/tokyo-oshiage/access/",
+    "route": "押上飯店 → 押上站 B3 出入口／東側商場 → 6F 備長鰻魚 → 4F 寶可夢與伴手禮 → 3F UNIQLO → 2F 甜點及食品；依排隊與打烊時間自由調整。",
+    "rows": [
+      {
+        "floor": "6F",
+        "west": "—",
+        "east": "★ 備長鰻魚飯・11番地｜餐廳區",
+        "highlight": true
+      },
+      {
+        "floor": "4F",
+        "west": "電視角色商品・晴空塔入口",
+        "east": "★ 寶可夢中心・11番地｜日本名產、雜貨（9–12番地）",
+        "highlight": true
+      },
+      {
+        "floor": "3F",
+        "west": "美食廣場・角色雜貨",
+        "east": "★ UNIQLO・8番地｜ちいかわらんど・12番地；Loft・11番地",
+        "highlight": true
+      },
+      {
+        "floor": "2F",
+        "west": "★ 食品・甜點（東京ミルクチーズ工場・6番地、熟食）",
+        "east": "服飾・美妝",
+        "highlight": true
+      },
+      {
+        "floor": "1F",
+        "west": "星巴克、松本清・2番地",
+        "east": "ソラマチ商店街（甜點、咖啡、空の小町・10番地）"
+      },
+      {
+        "floor": "B3F",
+        "west": "—",
+        "east": "★ 押上站連絡層／B3出口・飯店側"
       }
     ]
   }
