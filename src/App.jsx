@@ -435,6 +435,21 @@ export default function App(){
     <section className="today-stay"><strong>今晚住宿</strong>{topStays.length?topStays.map(stay=><TimelineStay key={stayAnchor(stay)} eventId={stayAnchor(stay)} stay={stay}/>):<p>{day===10?'返台・無住宿':'依旅伴安排'}</p>}</section>
     <WeatherPanel key={d.date} locations={d.locations} date={d.date}/>
    </section>
+   {data?.dayReminders?.[`D${number(day)}`]?.length>0&&<section className="daily-winter-note" aria-label="今日注意事項" style={{marginTop:'1rem',marginBottom:'1rem',background:'#f1eadb',borderInlineStart:'3px solid #a88b60',padding:'0.8rem 1rem',borderRadius:'5px'}}>
+    <strong>今日注意事項</strong>
+    <ul style={{margin:'0.55rem 0 0',paddingInlineStart:'1.25rem'}}>
+     {data.dayReminders[`D${number(day)}`].map((item,i)=><li key={i} style={{marginBottom:'0.45rem'}}><strong>{item.label}</strong> · {item.text}{item.link&&<>　<ExternalLink href={item.link}>官方資訊</ExternalLink></>}</li>)}
+    </ul>
+   </section>}
+   {(day===8||day===9)&&data.solamachiGuide&&<TimelineDetail id={`${dayId}-solamachi-guide`} title="晴空塔 Solamachi 逛街地圖" summary="從押上飯店出發｜鰻魚、UNIQLO、寶可夢與甜點">
+    <p><strong>建議動線</strong> · {data.solamachiGuide.route}</p>
+    <div aria-label="東京 Solamachi 樓層簡圖" style={{display:'grid',gridTemplateColumns:'minmax(2.2rem,.32fr) minmax(0,1fr) minmax(0,1.25fr)',gap:'3px',fontSize:'0.88rem',lineHeight:1.55}}>
+     <strong aria-hidden="true">樓層</strong><strong>西側・塔區</strong><strong>東側・押上站</strong>
+     {data.solamachiGuide.rows.map(row=><React.Fragment key={row.floor}><strong style={{background:'#e4e9df',padding:'0.45rem 0.25rem',textAlign:'center',alignContent:'center'}}>{row.floor}</strong><div style={{background:row.west.includes('★')?'#eee1cd':'#ede9df',padding:'0.45rem',overflowWrap:'anywhere'}}>{row.west}</div><div style={{background:row.east.includes('★')?'#eee1cd':'#ede9df',padding:'0.45rem',overflowWrap:'anywhere'}}>{row.east}</div></React.Fragment>)}
+    </div>
+    <p style={{fontSize:'0.87rem',marginTop:'0.65rem'}}>★ 優先逛｜示意圖不按比例，番地是館內區號。一般商場 10:00–21:00、餐廳 11:00–23:00，個店與元旦例外請看公告。</p>
+    <p><ExternalLink href={data.solamachiGuide.official}>官方完整樓層地圖（PDF）</ExternalLink>　<ExternalLink href={data.solamachiGuide.holiday}>年末年始營業異動</ExternalLink>　<ExternalLink href={data.solamachiGuide.hotel}>飯店位置</ExternalLink></p>
+   </TimelineDetail>}
    {dailyCulture&&<TimelineDetail id={`${dayId}-local-culture`} className="culture-detail" title="今日地方小知識" summary={dailyCulture.summary}>
     <div className="local-culture-layout">
      {dailyCulture.photo&&<TripPhoto ownerId={dailyCulture.photo}/>}
